@@ -4,7 +4,7 @@
 |---|---|
 | VPS | azvps `42.96.2.64` (dùng chung với dự án khác), thư mục `/opt/payroll` |
 | Web | container `payroll-web` (nginx) → cổng `127.0.0.1:8090`, domain `payroll.ketoan.net.vn` |
-| Database | container `payroll-db` (PostgreSQL 17) → cổng `127.0.0.1:5433`, DB `payroll` |
+| Database | container `payroll-db` (PostgreSQL 17) → cổng `127.0.0.1:5434`, DB `payroll` |
 | Ưu tiên tài nguyên | `oom_score_adj` âm + `cpu_shares 2048`: thiếu RAM thì container khác bị tắt trước, CPU được chia gấp đôi |
 | Khóa SSH | `~/.ssh/payroll_deploy` + `~/.ssh/payroll_known_hosts` |
 | Mật khẩu | `deploy/.env` và `D:/VideWeb02/backup/payroll/tai-khoan.local.md` (chỉ trên máy, không commit) |
@@ -17,7 +17,7 @@
 | Đưa gói lên lại server | `bash deploy/upload-bundle.sh` (gói mới nhất) hoặc `bash deploy/upload-bundle.sh <file.tar.gz>` |
 | Chỉ cập nhật giao diện web | `bash deploy/deploy.sh` |
 | Sao lưu database về máy | `bash deploy/backup-db.sh` (giữ 30 bản) |
-| Mở DB từ máy (DBeaver/pgAdmin) | `ssh -i ~/.ssh/payroll_deploy -L 5433:127.0.0.1:5433 root@42.96.2.64` rồi kết nối `localhost:5433` |
+| Mở DB từ máy (DBeaver/pgAdmin) | `ssh -i ~/.ssh/payroll_deploy -L 5434:127.0.0.1:5434 root@42.96.2.64` rồi kết nối `localhost:5434` |
 
 ## Dựng lại trên server MỚI (không có repo)
 

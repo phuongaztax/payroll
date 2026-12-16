@@ -35,7 +35,7 @@ services:
       - payroll-pgdata:/var/lib/postgresql/data
     # Chỉ nghe trong VPS. Từ máy cá nhân dùng SSH tunnel (xem deploy/README.md)
     ports:
-      - "127.0.0.1:${DB_PORT:-5433}:5432"
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 10s
