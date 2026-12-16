@@ -1,0 +1,48 @@
+/* Biến màu, bố cục, nút, bảng, form */
+:root{--g1:#ea580c;--g2:#f59e0b;--navy:#0b3a8f;--bg:#fff4e8;--card:#fff;--line:#f3dcc6;--tx:#1f2937;--mu:#6b5e53;--acc:#c2410c;--warn:#b45309;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--tx);background:var(--bg)}
+header{background:linear-gradient(120deg,var(--g2),var(--g1));color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:19px;margin:0;font-weight:700}
+header small{opacity:.85;display:block;font-size:12px}
+.hctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hctl select,.hctl input{border:0;border-radius:6px;padding:7px 9px;font-size:14px}
+nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 12px;overflow-x:auto}
+nav button{border:0;background:none;padding:11px 14px;font-size:14px;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--acc);border-bottom-color:var(--g2);font-weight:600}
+main{padding:14px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 12px;cursor:pointer;font-size:13px;color:var(--tx)}
+.btn:hover{border-color:var(--g2)}
+.btn.pri{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;border:0}
+.btn.red{color:var(--red)}
+.btn.sm{padding:3px 8px;font-size:12px}
+.tag{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;background:#ffedd5;color:var(--acc)}
+.tag.w{background:#fff3e0;color:var(--warn)}
+.tw{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap;font-size:13px}
+th{background:#ffedd5;position:sticky;top:0;z-index:2;font-weight:600;color:#7c2d12;text-align:center}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.c{text-align:center}
+tr.tot td{background:#fff7ed;font-weight:700}
+td.out{background:#fffbf7}
+td.net{background:#ffedd5;font-weight:700}
+td.sticky,th.sticky{position:sticky;left:0;z-index:3;background:#fff}
+th.sticky{z-index:4;background:#ffedd5}
+td input,td select{width:100%;min-width:62px;border:1px solid transparent;background:#fffbea;padding:3px 4px;font-size:13px;text-align:right;border-radius:4px}
+td input.mn{min-width:108px}
+td input:focus{border-color:var(--g2);outline:0;background:#fff}
+td input:disabled{background:#f3f3f3;color:#aaa}
+.grp{background:#fed7aa!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}
+label.f input,label.f select,label.f textarea{border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:14px;color:var(--tx)}
+label.ck{display:flex;gap:6px;align-items:center;font-size:13px}
+/* Logo thương hiệu trên header */
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:54px;width:auto;display:block;background:#fff;border-radius:10px;padding:3px 6px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.brand small{font-size:13px;opacity:.95;max-width:340px}
+@media (max-width:600px){.brand small{display:none}.brand img{height:44px}}

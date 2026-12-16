@@ -1,0 +1,30 @@
+/* features/data.js
+ * Tab Dữ liệu: sao lưu, khôi phục, công ty mẫu, xóa toàn bộ.
+ * Phụ thuộc: core/state, core/sample-data
+ */
+/* ================= TAB DỮ LIỆU ================= */
+function vData(v){
+  v.innerHTML = `<div class="card"><h3>Sao lưu & khôi phục</h3>
+    <p class="note">Dữ liệu được lưu ngay trên trình duyệt của máy này. Hãy sao lưu định kỳ ra file để không mất dữ liệu khi xóa lịch sử trình duyệt hoặc chuyển sang máy khác.</p>
+    <div class="bar"><button class="btn pri" onclick="backup()">Tải file sao lưu (.json)</button>
+    <label class="btn">Khôi phục từ file<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label>
+    <button class="btn" onclick="addSample()">Thêm công ty mẫu để dùng thử</button>
+    <button class="btn red" onclick="wipe()">Xóa toàn bộ dữ liệu</button></div></div>
+    <div class="card"><h3>Hướng dẫn nhanh</h3><ol class="note" style="font-size:13px">
+    <li><b>Thiết lập công ty</b>: nhập tên, MST, vùng, ngày công chuẩn; khai danh mục phụ cấp (tính BH hay không, miễn thuế hay không) và đơn giá sản phẩm.</li>
+    <li><b>Nhân viên</b>: thêm tay hoặc nhập từ Excel. Chọn loại HĐ (tự quyết định BH và cách tính thuế), hình thức lương, NPT, làm nhiều nơi, cam kết 08…</li>
+    <li><b>Chấm công</b> (không bắt buộc): bấm ô theo ngày rồi "Chuyển sang bảng lương".</li>
+    <li><b>Bảng lương</b>: chọn kỳ ở góc trên, lập bảng, nhập tăng ca, sản phẩm, doanh số, KPI, thưởng, tạm ứng. Kiểm tra xong bấm "Chốt".</li>
+    <li><b>Phiếu lương</b>, <b>Báo cáo</b>: in phiếu, xuất Excel bảng lương + bảo hiểm, tổng hợp thuế quý và dữ liệu quyết toán TNCN cả năm.</li></ol></div>`;
+}
+function backup(){
+  const blob = new Blob([JSON.stringify(S, null, 1)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Sao_luu_Bang_luong_AZ_'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+}
+function restore(inp){
+  const f = inp.files[0]; if(!f) return; const rd = new FileReader();
+  rd.onload = e => { try{ const d = JSON.parse(e.target.result); if(!d.companies) throw 0; if(!confirm('Thay toàn bộ dữ liệu hiện tại bằng file sao lưu?')) return; S = d; load2(); render(); toast('Đã khôi phục'); }catch(x){ alert('File không hợp lệ'); } };
+  rd.readAsText(f);
+}
+function addSample(){ const c = sampleCompany(); S.companies.push(c); S.cur = c.id; S.per='2026-12'; S.tab='payroll'; render(); }
+function wipe(){ if(prompt('Gõ XOA để xóa toàn bộ dữ liệu')!=='XOA') return; S = {settings:defSettings(), companies:[], cur:null, per:S.per, tab:'company'}; render(); }

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(node tests/run.js)",
+      "Bash(node tests/run.js --dist)",
+      "Bash(node scripts/build.js)",
+      "Bash(npm test)",
+      "Bash(npm run build)"
+    ],
+    "deny": [
+      "Edit(dist/**)",
+      "Write(dist/**)",
+      "Edit(_archive/**)",
+      "Write(_archive/**)",
+      "Edit(tests/golden/**)",
+      "Write(tests/golden/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/after-edit.js\"", "timeout": 60 }
+        ]
+      }
+    ]
+  }
+}

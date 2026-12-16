@@ -1,0 +1,12 @@
+{
+  "name": "bang-luong-az",
+  "private": true,
+  "description": "Bảng Lương AZ – phần mềm lập bảng lương, BHXH, thuế TNCN (chạy trên trình duyệt, không cần server)",
+  "scripts": {
+    "test": "node tests/run.js",
+    "test:dist": "node tests/run.js --dist",
+    "build": "node scripts/build.js",
+    "check": "node tests/run.js && node scripts/build.js && node tests/run.js --dist",
+    "serve": "node scripts/serve.js"
+  }
+}

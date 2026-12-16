@@ -1,0 +1,149 @@
+/*
+ * Harness chạy code trình duyệt trong Node (vm) với DOM giả lập tối thiểu.
+ * Dùng chung cho: tạo ảnh chuẩn (golden) và chạy test hồi quy.
+ * Không phụ thuộc thư viện ngoài. XLSX không được nạp (các hàm Excel không chạy trong test).
+ */
+'use strict';
+const vm = require('vm');
+
+function fakeEl(sel){
+  return {
+    _sel: sel, innerHTML: '', value: '', textContent: '', className: '', dataset: {},
+    classList: { add(){}, remove(){}, contains(){ return false; } },
+    addEventListener(){}, querySelector(){ return fakeEl('?'); }, querySelectorAll(){ return []; },
+    closest(){ return null; }
+  };
+}
+
+function makeContext(){
+  const els = {};
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const store = {};
+  const ctx = {
+    console,
+    localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
+    document: {
+      querySelector: s => (els[s] = els[s] || fakeEl(s)),
+      querySelectorAll: () => [],
+      getElementById: id => (els['#' + id] = els['#' + id] || fakeEl('#' + id)),
+      createElement: t => fakeEl(t)
+    },
+    alert(){}, confirm(){ return true; }, prompt(){ return null; },
+    setTimeout(){ return 0; }, clearTimeout(){},
+    URL: { createObjectURL(){ return ''; } }, Blob: function(){}, FileReader: function(){}
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  // Math.random có seed cố định -> uid() ổn định giữa các lần chạy
+  vm.runInContext('Math.random = __rnd;', Object.assign(ctx, { __rnd: rnd }));
+  return { ctx, els, store };
+}
+
+/** Nạp danh sách mã nguồn [{name, code}] theo đúng thứ tự vào cùng một context. */
+function loadSources(sources){
+  const env = makeContext();
+  for(const s of sources) vm.runInContext(s.code, env.ctx, { filename: s.name });
+  env.run = code => vm.runInContext(code, env.ctx);
+  return env;
+}
+
+/** Thu thập toàn bộ kết quả cần bảo vệ khỏi hồi quy. Trả về object JSON thuần. */
+function collect(env){
+  return JSON.parse(env.run(String.raw`(() => {
+  const out = {};
+  const clone = o => JSON.parse(JSON.stringify(o));
+  // ---- Trạng thái khởi tạo với công ty mẫu
+  load();
+  const c = co();
+  const byName = lines => Object.fromEntries(lines.map(L => [L.emp.name, L.k]));
+
+  // ---- 1. Bảng lương kỳ mẫu 12/2026
+  out.payroll_2026_12 = byName(payrollLines(c, '2026-12'));
+  out.sum_2026_12 = sumLines(payrollLines(c, '2026-12'));
+
+  // ---- 2. Cùng số liệu ở các kỳ có tham số luật khác nhau
+  const rows12 = c.payrolls['2026-12'].rows;
+  ['2025-12', '2026-03', '2026-06', '2026-07', '2027-02'].forEach(per => {
+    const pr = getPayroll(c, per, true);
+    Object.keys(pr.rows).forEach(id => { if(rows12[id]) pr.rows[id] = clone(rows12[id]); });
+    out['payroll_' + per.replace('-', '_')] = byName(payrollLines(c, per));
+  });
+
+  // ---- 3. Biến thể tham số luật
+  const s = S.settings;
+  s.otFull = false; out.payroll_otFull_off = byName(payrollLines(c, '2026-12')); s.otFull = true;
+  s.floorMin = false; out.payroll_floorMin_off = byName(payrollLines(c, '2026-12')); s.floorMin = true;
+  c.stdMode = 'fixed'; out.payroll_stdFixed = byName(payrollLines(c, '2026-12'));
+  c.stdMode = 't2t6'; out.payroll_stdT2T6 = byName(payrollLines(c, '2026-12')); c.stdMode = 't2t7';
+  c.region = 'III'; out.payroll_region3 = byName(payrollLines(c, '2026-12')); c.region = 'I';
+  // NV đặc thù: cam kết 08, không cư trú, không BH, không tính thuế
+  const e0 = c.employees;
+  const variants = {};
+  [['commit08', e => { e.contract = 'ctv'; e.commit08 = true; }], ['nonres', e => { e.contract = 'khongcutru'; }],
+   ['none', e => { e.taxMethod = 'none'; }], ['flatForced', e => { e.taxMethod = 'flat'; }], ['noBHYT', e => { e.bhyt = false; e.union = true; }]]
+  .forEach(([k, fn]) => { const bak = clone(e0[1]); fn(e0[1]); variants[k] = calc(c, e0[1], rows12[e0[1].id], '2026-12'); Object.assign(e0[1], bak); delete e0[1].commit08; e0[1].commit08 = bak.commit08; e0[1].taxMethod = bak.taxMethod; });
+  out.calc_variants = variants;
+
+  // ---- 4. Hàm thuần
+  out.progTax = [0, 1, 5e6, 10e6, 10000001, 25e6, 30e6, 45e6, 60e6, 80e6, 100e6, 150e6, 500e6].map(v => progTax(v));
+  out.progTaxOld7 = [0, 4e6, 9e6, 17e6, 30e6, 50e6, 70e6, 120e6].map(v => progTaxWith(v, OLD7));
+  out.stdOf = ['2026-01','2026-02','2026-12','2027-02','2028-02'].map(per => ['fixed','t2t7','t2t6'].map(m => stdOf({stdMode:m, stdDays:26}, per)));
+  out.tsSum = ['XXXXX', 'XNPLOK ', 'NNNNXXKKKKKKKKKKKKKKOO', ''].map(tsSum);
+  out.parse = ['1.234.567', '1,5', '12,345', '  8 ', 'abc', '-2.000', 7.5, '0,5'].map(x => [pm(x), pq(x)]);
+  out.fmt = [0, 1, 999, 1000, 1234567.4, -2500, 0.5, 2.25].map(x => [money(x), m0(x), fmtIn(x)]);
+  out.text = ['Công ty TNHH Á Đông', 'Đỗ Minh Phúc', '<b>"x"&</b>'].map(x => [slug(x), nz(x), esc(x)]);
+  out.periods = [prevPer('2026-01'), prevPer('2026-12'), periodsInRange('2025-11', '2026-02'), perLabel('2026-07'), daysIn('2028-02')];
+  out.activeIn = [{}, {active:false}, {start:'2027-01-05'}, {end:'2026-11-30'}, {start:'2026-12-31', end:'2026-12-31'}].map(e => activeIn(e, '2026-12'));
+  out.P = ['2025-01', '2026-01', '2026-06', '2026-07', '2030-01'].map(P);
+
+  // ---- 5. Nhận diện cột Excel của DN
+  out.guessRole = ['STT', 'Họ và tên', 'Số CCCD', 'Mã NV', 'Lương cơ bản', 'Ngày công thực tế', 'Ngày công chuẩn', 'Lương thực tế',
+    'Phụ cấp / Trách nhiệm', 'Phụ cấp / Ăn ca', 'Xăng xe', 'Tiền tăng ca', 'Tổng thu nhập', 'Lương đóng BH', 'BHXH 8%', 'BHYT 1,5%',
+    'BHTN 1%', 'Cộng các khoản trích', 'Số người phụ thuộc', 'Giảm trừ gia cảnh', 'Thu nhập chịu thuế', 'Thu nhập tính thuế',
+    'Thuế TNCN', 'Tạm ứng', 'Thực lĩnh', 'Ký nhận', 'Đoàn phí', 'Từ thiện', 'Thưởng KPI', 'Nghỉ phép', 'Phạt', ''].map(guessRole);
+  out.isNumLike = ['12', '1.000', 'a1', '', 5, ' - '].map(isNumLike);
+  out.simSig = simSig(['a','b','c'], ['a','b','d']);
+
+  // ---- 6. Đối chiếu bảng lương DN (impCalc) với dữ liệu tổng hợp
+  S.tol = 1000;
+  const p12 = P('2026-12'), minW = p12.min.I;
+  const mkSal = o => Object.assign({base:20000000, std:26, days:26, leave:0, bhSalary:null, deps:1, incomes:[], ot:0, advance:0, dedOther:0, charity:0, dn:{}}, o);
+  const cases = {
+    ok: {code:'001', name:'Người Khớp', sal: mkSal({}), bonus: []},
+    oldGT: {code:'002', name:'Người GT Cũ', sal: mkSal({deps:2, dn:{giamTru:19800000, tax:999999}}), bonus: []},
+    taxOT: {code:'003', name:'Người OT', sal: mkSal({ot:2000000, dn:{tnct:22000000}}), bonus: []},
+    lowBH: {code:'004', name:'Người BH thấp', sal: mkSal({base:4500000, bhSalary:4500000, dn:{bhxh:360000}}), bonus: []},
+    anca: {code:'005', name:'Người ăn ca', sal: mkSal({incomes:[{label:'Ăn ca', amt:1200000, bh:false, tax:'anca'}], dn:{tnct:21200000}}), bonus: []},
+    bonus: {code:'006', name:'Người thưởng', sal: mkSal({base:30000000}), bonus: [{incomes:[{label:'KPI', amt:10000000, tax:'full'}], ot:0, dn:{tax:0}, sheet:'Thưởng'}]},
+    bonusOnly: {code:'', name:'Chỉ có thưởng', sal: null, bonus: [{incomes:[{label:'KPI', amt:3000000, tax:'full'}], ot:0, dn:{}, sheet:'Thưởng'}]},
+    matchEmp: {code:'079190002345', name:'Trần Thị Bình', sal: mkSal({base:12000000, dn:{net:1}}), bonus: []}
+  };
+  out.impCalc = Object.fromEntries(Object.entries(cases).map(([k, P0]) => {
+    P0.key = keyOf(P0.code, P0.name);
+    const r = impCalc(c, clone(P0), S.settings, p12, minW);
+    return [k, {pm:r.pm, diffs:r.diffs, reasons:r.reasons, bad:r.bad, taxB:r.taxB, taxAll:r.taxAll, method:r.method, emp:!!r.emp, bonus:r.bonus.map(b=>b.pm)}];
+  }));
+
+  // ---- 7. Báo cáo tổng hợp
+  out.aggregate = aggregate(c, periodsInRange('2026-01', '2026-12')).map(a => Object.assign({}, a, {emp:a.emp.name, methods:[...a.methods]}));
+
+  // ---- 8. HTML của từng tab (giao diện không được đổi ngoài ý muốn)
+  S.per = '2026-12';
+  out.views = {};
+  TABS.forEach(([k]) => { S.tab = k; render(); out.views[k] = document.querySelector('#view').innerHTML; });
+  out.header = { co: document.querySelector('#selCo').innerHTML, tabs: document.querySelector('#tabs').innerHTML };
+  out.slip = slipHTML(c, payrollLines(c, '2026-12')[0]);
+
+  // ---- 9. Thao tác: chốt / mở chốt / chép kỳ trước / đồng bộ chấm công
+  S.per = '2026-12'; S.tab = 'payroll';
+  lockPayroll(); out.locked = { locked: c.payrolls['2026-12'].locked, snapLen: c.payrolls['2026-12'].snap.length };
+  unlockPayroll(); out.unlocked = { locked: c.payrolls['2026-12'].locked, hasSnap: 'snap' in c.payrolls['2026-12'] };
+  S.per = '2027-01'; createPayroll(true); out.copied = byName(payrollLines(c, '2027-01'));
+  S.per = '2026-12'; syncTimesheet(false); out.synced = byName(payrollLines(c, '2026-12'));
+  out.saved = JSON.parse(localStorage.getItem(LS)).companies.length;
+  return JSON.stringify(out);
+})()`));
+}
+
+module.exports = { loadSources, collect };
