@@ -1,0 +1,48 @@
+# Bảng Lương AZ – triển khai trên VPS (thư mục /opt/payroll)
+# Gồm: web tĩnh (nginx phục vụ dist/) + PostgreSQL. Bí mật nằm trong .env (không commit).
+name: payroll
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: payroll-web
+    restart: unless-stopped
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8090}:80"
+    mem_limit: 64m
+    networks: [payroll]
+
+  db:
+    image: postgres:17-alpine
+    container_name: payroll-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-payroll}
+      TZ: Asia/Ho_Chi_Minh
+    # VPS 1GB RAM dùng chung: cấu hình tiết kiệm bộ nhớ
+    command: >
+      postgres -c shared_buffers=64MB -c effective_cache_size=192MB -c work_mem=4MB
+               -c maintenance_work_mem=32MB -c max_connections=30 -c timezone=Asia/Ho_Chi_Minh
+    volumes:
+      - payroll-pgdata:/var/lib/postgresql/data
+    # Chỉ nghe trong VPS. Từ máy cá nhân dùng SSH tunnel (xem deploy/README.md)
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+    networks: [payroll]
+
+volumes:
+  payroll-pgdata:
+
+networks:
+  payroll:
