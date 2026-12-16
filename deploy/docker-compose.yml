@@ -13,6 +13,9 @@ services:
     ports:
       - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8090}:80"
     mem_limit: 64m
+    # Ưu tiên payroll trên VPS dùng chung: hết RAM thì hệ thống tắt container khác trước
+    oom_score_adj: -500
+    cpu_shares: 2048
     networks: [payroll]
 
   db:
@@ -26,7 +29,7 @@ services:
       TZ: Asia/Ho_Chi_Minh
     # VPS 1GB RAM dùng chung: cấu hình tiết kiệm bộ nhớ
     command: >
-      postgres -c shared_buffers=64MB -c effective_cache_size=192MB -c work_mem=4MB
+      postgres -c shared_buffers=96MB -c effective_cache_size=256MB -c work_mem=4MB
                -c maintenance_work_mem=32MB -c max_connections=30 -c timezone=Asia/Ho_Chi_Minh
     volumes:
       - payroll-pgdata:/var/lib/postgresql/data
@@ -38,7 +41,11 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    mem_limit: 256m
+    mem_limit: 384m
+    mem_reservation: 192m
+    # Ưu tiên cao nhất: database payroll được giữ lại khi thiếu RAM, giành CPU gấp đôi mặc định
+    oom_score_adj: -800
+    cpu_shares: 2048
     networks: [payroll]
 
 volumes:
