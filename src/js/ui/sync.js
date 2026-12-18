@@ -45,7 +45,7 @@ function syncOfferLocal(){
 }
 
 function syncSave(){
-  const ui = {}; ['cur','per','tab','rep','tol','board','incEmp'].forEach(k => { if(S[k] !== undefined) ui[k] = S[k]; });
+  const ui = {}; ['cur','per','tab','rep','tol','board','incEmp','cliF'].forEach(k => { if(S[k] !== undefined) ui[k] = S[k]; });
   try{ localStorage.setItem(LS_UI, JSON.stringify(ui)); }catch(e){}
   SYNC.dirty = true; syncStatus('Chưa lưu…', 'w');
   clearTimeout(SYNC.timer); SYNC.timer = setTimeout(syncFlush, 1000);

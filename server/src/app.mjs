@@ -10,7 +10,7 @@ import {
   createSession, getSession, dropSession, dropUserSessions, locked, noteFail, clearFails,
 } from './auth.mjs';
 import { loginPage, passwordPage, accountsPage, injectUser } from './pages.mjs';
-import { loadAll, getCompany, saveCompany, deleteCompany, saveSettings, StoreError, ID_RE } from './store.mjs';
+import { loadAll, getCompany, saveCompany, deleteCompany, saveSettings, listBackups, getBackup, StoreError, ID_RE } from './store.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(HERE, '..', 'public');
@@ -166,6 +166,15 @@ async function apiData(req, res, me, p, m) {
     const b = await readJson(req);
     return json(res, 200, { version: await saveSettings(+b.version || 0, b.data, me.id) });
   }
+  if (p === '/api/backups' || p.startsWith('/api/backups/')) {
+    if (me.role !== 'admin') throw new HttpError(403, 'Chỉ quản trị viên được xem bản sao');
+    if (m !== 'GET') throw new HttpError(405, 'Method not allowed');
+    if (p === '/api/backups') return json(res, 200, { backups: await listBackups() });
+    const bm = p.match(/^\/api\/backups\/([^/]+)\/(\d{4}-\d{2}-\d{2})$/);
+    if (!bm) throw new HttpError(404, 'Không có API này');
+    const t = await getBackup(bm[1], bm[2]);
+    return t ? sendRaw(res, 200, t) : json(res, 404, { error: 'Không có bản sao này' });
+  }
   const mm = p.match(/^\/api\/companies\/([^/]+)$/);
   if (!mm || !ID_RE.test(mm[1])) throw new HttpError(404, 'Không có API này');
   const id = mm[1];
@@ -200,7 +209,7 @@ export async function handle(req, res) {
       if (p === '/api/me' && m === 'GET') return json(res, 200, { user: { id: me.id, username: me.username, name: me.name, role: me.role, mustChange: me.mustChange } });
       if (p === '/api/password' && m === 'POST') return await apiPassword(req, res, me);
       if (me.mustChange) throw new HttpError(403, 'Cần đổi mật khẩu trước');
-      if (p === '/api/data' || p === '/api/settings' || p.startsWith('/api/companies/')) return await apiData(req, res, me, p, m);
+      if (p === '/api/data' || p === '/api/settings' || p.startsWith('/api/companies/') || p === '/api/backups' || p.startsWith('/api/backups/')) return await apiData(req, res, me, p, m);
       if (p.startsWith('/api/users')) {
         if (me.role !== 'admin') throw new HttpError(403, 'Chỉ quản trị viên');
         if (p === '/api/users' && m === 'GET') return await apiUsersList(res);

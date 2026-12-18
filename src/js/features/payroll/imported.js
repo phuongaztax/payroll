@@ -22,7 +22,7 @@ function vPayrollImported(v, c, pr){
     <div>Thuế TNCN (DN)<b>${m0(tot.tax)}</b></div><div>Thuế theo luật<b style="${Math.abs(lawTax-tot.tax)>1000?'color:#b91c1c':''}">${m0(lawTax)}</b></div><div>Thực lĩnh<b>${m0(tot.net)}</b></div></div>
   <div class="card"><div class="bar"><h3 style="margin:0;flex:1">Bảng lương tháng ${perLabel(S.per)} <span class="tag w">Đã chốt</span> <span class="tag">Nhập từ file DN</span></h3>
     <button class="btn" onclick="openBoardSplit()" title="Chọn các khoản thu nhập chuyển sang Bảng thưởng">Tách bảng Lương / Thưởng…</button>
-    <button class="btn" onclick="exportPayroll()">Xuất Excel</button><button class="btn red" onclick="deletePayroll()">Xóa kỳ</button></div>
+    <button class="btn" onclick="openCompare()" title="Rà biến động so với tháng trước">So với tháng trước</button><button class="btn" onclick="exportPayroll()">Xuất Excel</button><button class="btn red" onclick="deletePayroll()">Xóa kỳ</button></div>
     ${split ? `<div class="bar seg">${[['all','Cả tháng'],['salary',BOARDS.salary],['bonus',BOARDS.bonus]].map(([k,t]) => `<button class="btn ${bd===k?'pri':''}" onclick="S.board='${k}';render()">${t}</button>`).join('')}
       <span class="note">Bảng thưởng gồm: <b>${pr.split.map(esc).join(', ')}</b> · thuế thưởng = thuế DN cả tháng − thuế tính riêng phần lương</span></div>` : ''}
     <p class="note">Số liệu giữ nguyên như file ${pr.file?'<b>'+esc(pr.file)+'</b>':'của doanh nghiệp'}. Muốn sửa: sửa file rồi nhập lại (tab Nhập &amp; kiểm tra mẫu DN). Cột <b>Lệch</b> = số DN − số tính theo luật hiện hành (đỏ khi lệch quá 1.000 đ); rê chuột vào ô ghi chú để xem nguyên nhân. ${nDiff?`<b>${nDiff}</b> người có chênh lệch.`:''}</p>

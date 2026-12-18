@@ -28,6 +28,7 @@ function vPayroll(v, c){
     <div>Thuế TNCN khấu trừ<b>${m0(tot.tax)}</b></div><div>Thực lĩnh<b>${m0(tot.net)}</b></div></div>
   <div class="card"><div class="bar"><h3 style="margin:0;flex:1">Bảng thanh toán tiền lương tháng ${perLabel(S.per)} ${locked?'<span class="tag w">Đã chốt</span>':''}</h3>
     ${locked ? `<button class="btn" onclick="unlockPayroll()">Mở chốt</button>` : `<button class="btn" onclick="syncTimesheet()">Lấy công từ bảng chấm công</button><button class="btn" onclick="addMissing()">Cập nhật danh sách NV</button><button class="btn pri" onclick="lockPayroll()">Chốt bảng lương</button>`}
+    <button class="btn" onclick="openCompare()" title="Rà biến động so với tháng trước: người mới, nghỉ, thay đổi lớn">So với tháng trước</button>
     <button class="btn" onclick="exportPayroll()">Xuất Excel</button>
     <button class="btn red" onclick="deletePayroll()">Xóa kỳ</button></div>
   <p class="note">Ô nền vàng là ô nhập. Công chuẩn: <b>${stdOf(c, S.per)}</b> ngày • Vùng ${c.region} (lương tối thiểu ${m0(p.min[c.region])}) • Trần BHXH/BHYT ${m0(20*p.ref)} • Trần BHTN ${m0(20*p.min[c.region])} • Ăn ca miễn thuế tối đa ${m0(p.anCa)} • Ngưỡng khấu trừ 10%: ${m0(p.vangLai)}/lần</p>

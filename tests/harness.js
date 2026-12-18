@@ -236,6 +236,33 @@ function collect(env){
   const okMerge = syncMergeRestore({companies: [cRep, cNew]});
   out.syncMerge = [okMerge, keep, S.companies.length, S.companies.find(x => x.id === c.id).name, S.cur, SYNC.on, saveHook === null];
   S.companies = S.companies.filter(x => x.id !== 'moi1'); S.companies[S.companies.findIndex(x => x.id === c.id)] = c; S.cur = c.id;
+
+  // ---- 16. Hạch toán & chi trả: bút toán, chi phí theo bộ phận, danh sách chuyển khoản; bank string
+  const jn = journal(c, '2026-12');
+  out.journal = {rows: jn.rows.map(r => [r.d, r.cr, r.amt]), debit: jn.debit, c334: jn.c334, diff: jn.diff};
+  out.costByDept = costByDept(c, '2026-12');
+  c.employees[1].bank = 'Vietcombank 0071 0012 34567'; c.employees[2].bank = '19033344455 - Techcombank CN HCM';
+  const tl = transferList(c, '2026-12');
+  out.transfer = {bank: tl.bank.map(o => [o.emp.name, o.acc, o.bank, o.amt]), cash: tl.cash.length, tot: [tl.totBank, tl.totCash, tl.total]};
+  out.bankParse = ['ACB 12345678', 'Momo/VPBank 0912345670', 'HSBC 001-234567-041', 'tiền mặt', ''].map(bankParse);
+  c.acct = {regime: 'tt133', depts: {'Kinh doanh': '6421'}, adv: '334'};
+  out.journal133 = journal(c, '2026-12').rows.map(r => [r.d, r.cr, r.amt]);
+  S.tab = 'acct'; S.per = '2026-12'; render(); out.acctView = document.querySelector('#view').innerHTML;
+  delete c.acct; c.employees[1].bank = ''; c.employees[2].bank = '';
+
+  // ---- 17. Công ty mẫu theo loại hình DN (12 tháng): tổng năm, đối chiếu chéo, so sánh kỳ, chứng từ khấu trừ thuế
+  out.samples = {};
+  Object.keys(SAMPLE_KINDS).filter(k => k !== 'abc').forEach(k => {
+    const sc = sampleKind(k); S.companies.push(sc);
+    const ag = aggregate(sc, periodsInRange('2026-01', '2026-12'));
+    const top = ag.slice().sort((a, b) => b.tax - a.tax)[0];
+    const dd = perDiff(sc, '2026-12');
+    out.samples[k] = {name: sc.name, emps: sc.employees.length, pers: Object.keys(sc.payrolls).length, gross: ag.reduce((s, a) => s + a.gross, 0), tax: ag.reduce((s, a) => s + a.tax, 0),
+      cc: ccShort(crossCheck(sc, '2026')).n, kk4: kk05(sc, periodsInRange('2026-10', '2026-12')), j12: journal(sc, '2026-12').rows.length, j12diff: journal(sc, '2026-12').diff,
+      cmp: [dd.cnt, dd.rows.filter(r => r.st !== 'same').map(r => [r.emp.name, r.st, r.why])], cert: top ? taxCertData(sc, top.emp.id, '2026') : null};
+    S.companies = S.companies.filter(x => x.id !== sc.id);
+  });
+  S.cur = c.id; S.tab = 'clients'; S.per = '2026-12'; render(); out.clientsView = document.querySelector('#view').innerHTML;
   return JSON.stringify(out);
 })()`));
 }

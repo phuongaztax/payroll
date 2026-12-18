@@ -82,3 +82,32 @@ table.kk tr.kkb td{font-weight:700;background:#fff7ed}
 .syncst{font-size:12px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.2);white-space:nowrap}
 .syncst.w{background:#fde68a;color:#92400e}
 .syncst.err{background:#fee2e2;color:#991b1b;font-weight:700}
+/* Danh sách khách hàng: tổng quan + lọc */
+.clisum{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 8px;font-size:13px;color:var(--mu);align-items:center}
+.clisum div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.clisum b{margin-left:6px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--tx)}
+.chip b{color:var(--acc);margin-left:3px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.on b{color:#fff}
+.cliw{font-size:12px;color:var(--warn);margin-top:2px}
+/* Công ty mẫu */
+.smpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.smp{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.smp:hover{border-color:var(--g1);box-shadow:0 2px 8px rgba(234,88,12,.15)}
+.smp b{color:var(--navy)}
+.smp span{font-size:12px;color:var(--mu)}
+/* Hạch toán, so sánh kỳ */
+.jn td.c b{color:var(--navy)}
+.up{color:#15803d}
+.dn{color:var(--red)}
+/* Chứng từ khấu trừ thuế TNCN (bản in) */
+.ctkt{font-size:13px;padding:10px 4px;color:#111}
+.ctkt h3{text-align:center;margin:14px 0 2px;font-size:16px}
+.ctkt .c{text-align:center}
+.ctkt-h{display:flex;justify-content:space-between;gap:20px}
+.ctkt-t{width:100%;border-collapse:collapse;margin-top:10px}
+.ctkt-t td{border:1px solid #999;padding:5px 7px;vertical-align:top}
+.ctkt-t .kk-n{width:34px;text-align:center}
+.ctkt-s{display:flex;justify-content:space-between;margin:18px 0 60px}

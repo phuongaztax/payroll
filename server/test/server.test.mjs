@@ -177,6 +177,13 @@ describe('luồng HTTP (cần TEST_DATABASE_URL)', { skip: !DB && 'chưa đặt 
     assert.equal((await call('chu', 'GET', '/api/companies/cty1')).status, 404);
     assert.equal((await db.q('SELECT deleted, name FROM company_backups WHERE company_id=$1', ['cty1'])).rows[0].deleted, true);
     assert.equal((await call('chu', 'PUT', '/api/companies/cty1', { version: 3, data: co('E') })).status, 409);
+    // bản sao: chỉ quản trị xem; danh sách có cờ đã xóa; lấy được dữ liệu ngày
+    assert.equal((await call('nv9', 'GET', '/api/backups')).status, 403);
+    r = await call('chu', 'GET', '/api/backups');
+    assert.equal(r.json.backups.length, 1); assert.equal(r.json.backups[0].id, 'cty1'); assert.equal(r.json.backups[0].gone, true);
+    r = await call('chu', 'GET', '/api/backups/cty1/' + r.json.backups[0].day);
+    assert.equal(r.status, 200); assert.equal(r.json.id, 'cty1');
+    assert.equal((await call('chu', 'GET', '/api/backups/cty1/2000-01-01')).status, 404);
   });
   test('đăng xuất', async () => {
     assert.equal((await call('chu', 'POST', '/api/logout', {})).status, 200);

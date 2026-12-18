@@ -117,6 +117,18 @@ export async function saveSettings(version, data, userId) {
   return r.rows[0].version;
 }
 
+/* Danh sách bản sao hằng ngày (không kèm dữ liệu), mới nhất trước */
+export async function listBackups() {
+  const { rows } = await q(`SELECT b.company_id AS id, to_char(b.day, 'YYYY-MM-DD') AS day, b.name, b.deleted, length(b.data) AS size,
+    (c.id IS NULL) AS gone FROM company_backups b LEFT JOIN companies c ON c.id = b.company_id ORDER BY b.day DESC, lower(b.name)`);
+  return rows;
+}
+export async function getBackup(id, day) {
+  if (!ID_RE.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new StoreError(400, 'Tham số không hợp lệ');
+  const { rows } = await q('SELECT data FROM company_backups WHERE company_id=$1 AND day=$2::date', [id, day]);
+  return rows[0] ? rows[0].data : null;
+}
+
 export async function pruneBackups() {
   await q(`DELETE FROM company_backups WHERE day < current_date - $1::int`, [BACKUP_DAYS]);
 }

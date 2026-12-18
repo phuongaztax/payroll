@@ -3,7 +3,7 @@
  * Phụ thuộc: state, tất cả vXxx() của features
  */
 /* ================= GIAO DIỆN CHUNG ================= */
-const TABS = [['payroll','Bảng lương'],['import','Nhập & kiểm tra mẫu DN'],['timesheet','Chấm công'],['emps','Nhân viên'],['income','Thu nhập NV'],['slips','Phiếu lương'],['reports','Báo cáo & Quyết toán'],['company','Thiết lập công ty'],['settings','Tham số luật'],['data','Dữ liệu']];
+const TABS = [['payroll','Bảng lương'],['import','Nhập & kiểm tra mẫu DN'],['timesheet','Chấm công'],['emps','Nhân viên'],['income','Thu nhập NV'],['slips','Phiếu lương'],['reports','Báo cáo & Quyết toán'],['acct','Hạch toán & chi trả'],['company','Thiết lập công ty'],['settings','Tham số luật'],['data','Dữ liệu']];
 function renderHeader(){
   // Dưới menu: công ty đang làm việc + bộ lọc kỳ lương (đổi công ty qua nút ☰ Danh sách khách hàng)
   const c = co();
@@ -20,7 +20,7 @@ function render(){
   if(!isAdmin() && ADMIN_TABS.includes(S.tab)) S.tab = 'clients';
   if(S.tab==='clients'){ $('body').classList.add('pick'); vClients(v); save(); return; }
   $('body').classList.remove('pick');
-  ({import:vImport, payroll:vPayroll, timesheet:vTimesheet, emps:vEmps, income:vIncome, slips:vSlips, reports:vReports, company:vCompany, settings:vSettings, data:vData})[S.tab](v, c);
+  ({import:vImport, payroll:vPayroll, timesheet:vTimesheet, emps:vEmps, income:vIncome, slips:vSlips, reports:vReports, acct:vAcct, company:vCompany, settings:vSettings, data:vData})[S.tab](v, c);
   save();
 }
 function openModal(html){ $('#mbox').innerHTML = html; $('#modal').classList.remove('hidden'); }

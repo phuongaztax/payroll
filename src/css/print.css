@@ -5,3 +5,4 @@
   #printArea{display:block}
   .slip{border:1px solid #888;page-break-after:always}
 }
+@media print{ .ctkt{page-break-after:always} }

@@ -82,7 +82,7 @@ function vReports(v, c){
     <div class="card"><h3>Dữ liệu quyết toán thuế TNCN năm ${y}</h3>
     <p class="note">Xuất tổng hợp cả năm theo từng người (mã NV = số CCCD = MST) để đưa vào phần mềm Tổng hợp quyết toán TNCN hoặc lập phụ lục 05-1/BK-QTT-TNCN, 05-2/BK-QTT-TNCN. Người có HĐLĐ từ 3 tháng, làm đủ 12 tháng tại đơn vị được đánh dấu có thể ủy quyền quyết toán.</p>
     ${qttMissingNote(c, y)}
-    <button class="btn pri" onclick="exportQTT('${y}')">Xuất Excel dữ liệu quyết toán ${y}</button></div>`;
+    <div class="bar"><button class="btn pri" onclick="exportQTT('${y}')">Xuất Excel dữ liệu quyết toán ${y}</button><button class="btn" onclick="printTaxCert('all')" title="Mỗi người bị khấu trừ thuế trong năm một trang">In chứng từ khấu trừ thuế ${y} (mọi người bị khấu trừ)</button></div></div>`;
   $('#rk').onchange = e => { S.rep.kind = e.target.value; render(); };
 }
 function kk05Table(v, ky){

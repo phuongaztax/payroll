@@ -55,7 +55,7 @@ function vIncome(v, c){
       <button class="btn" onclick="incGo(-1)" ${idx?'':'disabled'} title="Nhân viên trước">◀</button>
       <select id="incSel" class="incsel">${opt}</select>
       <button class="btn" onclick="incGo(1)" ${idx<list.length-1?'':'disabled'} title="Nhân viên sau">▶</button>
-      <button class="btn" onclick="exportIncome()">Xuất Excel</button></div>
+      <button class="btn" onclick="exportIncome()">Xuất Excel</button><button class="btn" onclick="printTaxCert()" title="In chứng từ khấu trừ thuế TNCN năm ${y} của nhân viên này">In chứng từ khấu trừ thuế</button></div>
     <p class="note">${esc(e.name)} · MST/CCCD: ${esc(e.mst||e.code||'chưa khai')} · ${esc(e.position||'')} · Số liệu lấy từ bảng lương từng kỳ (kỳ đã chốt lấy đúng số đã chốt), cùng nguồn với Báo cáo thuế và Quyết toán năm. Đổi năm bằng ô Kỳ lương phía trên.</p>
     <div class="kpi"><div>Số tháng có thu nhập<b>${nM}</b></div><div>Tổng thu nhập<b>${m0(tot.gross)}</b></div><div>TN chịu thuế<b>${m0(tot.tnct)}</b></div><div>Thuế TNCN đã khấu trừ<b>${m0(tot.tax)}</b></div><div>Thực lĩnh<b>${m0(tot.net)}</b></div></div>
     <div class="tw"><table class="inc"><thead><tr><th>Tháng</th><th>Loại HĐ</th><th>Tổng thu nhập</th><th>Miễn thuế</th><th>TN chịu thuế</th><th>BH NLĐ</th><th>Giảm trừ GC</th><th>TN tính thuế</th><th>Thuế TNCN</th><th>Thực lĩnh</th></tr></thead>

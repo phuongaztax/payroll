@@ -54,7 +54,12 @@ Hook `.claude/hooks/after-edit.js` **tự chạy test + build** sau mỗi lần 
 | Màn "Chọn công ty để làm việc" (danh sách khách hàng, mở khi khởi động, nút ☰ Khách hàng) | `src/js/features/clients.js` |
 | Thiết lập công ty, danh mục khoản, sản phẩm | `src/js/features/company.js` |
 | Tab Tham số luật | `src/js/features/settings.js` |
-| Sao lưu, khôi phục, xóa dữ liệu | `src/js/features/data.js` |
+| Sao lưu, khôi phục, xóa dữ liệu, lấy lại bản sao hằng ngày trên máy chủ (quản trị) | `src/js/features/data.js` |
+| Bút toán lương, chi phí theo bộ phận, danh sách chuyển khoản (tính) | `src/js/engine/journal.js` |
+| Tab Hạch toán & chi trả (giao diện, xuất Excel, thiết lập TK `c.acct`) | `src/js/features/accounting.js` |
+| So sánh bảng lương 2 kỳ (tính / nút "So với tháng trước") | `src/js/engine/compare.js`, `src/js/features/payroll/compare.js` |
+| Chứng từ khấu trừ thuế TNCN (bản in) | `src/js/features/taxcert.js` |
+| Công ty mẫu theo loại hình DN (12 tháng 2026) | `src/js/features/samples.js` |
 | Kiểm tra bảng lương mẫu DN (import) | `src/js/features/import/*` (xem `src/js/features/import/CLAUDE.md`) |
 | Giao diện, màu sắc (biến màu thương hiệu ở `:root` đầu `base.css`: cam `--g1/--g2`, xanh `--navy`) | `src/css/base.css`, `components.css`, `print.css` |
 | Logo, favicon | `src/assets/` (khai ở header `src/index.html`; build tự nhúng thành data URI) |
