@@ -20,7 +20,7 @@ function vCompany(v, c){
     <label class="f">Số ngày công chuẩn cố định<input data-c="stdDays" type="number" step="0.5" value="${c.stdDays}"></label>
     <label class="f">Tỷ lệ BH TNLĐ-BNN DN đóng (%)<input data-c="tnld" type="number" step="0.1" value="${c.tnld}"></label>
     <label class="ck"><input type="checkbox" data-c="kpcd" ${c.kpcd?'checked':''}> Trích kinh phí công đoàn 2%</label></div>
-    <div class="bar" style="margin-top:10px"><button class="btn red" onclick="delCompany()">Xóa công ty này</button></div></div>
+    ${isAdmin()?'<div class="bar" style="margin-top:10px"><button class="btn red" onclick="delCompany()">Xóa công ty này</button></div>':''}</div>
   <div class="card"><div class="bar"><h3 style="margin:0;flex:1">Danh mục khoản thu nhập / khấu trừ</h3><button class="btn" onclick="addItem()">+ Thêm khoản</button></div>
     <p class="note">"Cố định" = khai mức trên hồ sơ nhân viên, tự lặp hằng tháng (có thể chia theo ngày công). Không cố định = nhập số tiền mỗi kỳ trên bảng lương (thưởng, trợ cấp…). KPI và hoa hồng có sẵn trên bảng lương.</p>
     <div class="tw"><table><thead><tr><th>Tên khoản</th><th>Loại</th><th>Cố định</th><th>Theo công</th><th>Tính đóng BH</th><th>Thuế TNCN</th><th>Mức miễn tối đa/tháng</th><th></th></tr></thead><tbody>
@@ -55,4 +55,4 @@ function addItem(){ co().items.push({id:uid(), name:'Khoản mới', kind:'allow
 function delItem(i){ if(confirm('Xóa khoản này?')){ co().items.splice(i,1); render(); } }
 function addProd(){ const c=co(); c.products = c.products||[]; c.products.push({id:uid(), name:'Sản phẩm mới', unit:'cái', price:0}); render(); }
 function delProd(i){ if(confirm('Xóa sản phẩm?')){ co().products.splice(i,1); render(); } }
-function delCompany(){ const c = co(); if(prompt(`Gõ XOA để xóa toàn bộ dữ liệu của "${c.name}"`)!=='XOA') return; S.companies = S.companies.filter(x=>x.id!==c.id); S.cur = S.companies[0]?.id||null; S.tab='payroll'; render(); }
+function delCompany(id){ if(!needAdmin()) return; const c = id ? S.companies.find(x=>x.id===id) : co(); if(!c) return; if(prompt(`Gõ XOA để xóa toàn bộ dữ liệu của "${c.name}"`)!=='XOA') return; S.companies = S.companies.filter(x=>x.id!==c.id); if(S.cur===c.id) S.cur = S.companies[0]?.id||null; S.tab='clients'; render(); toast('Đã xóa công ty'); }

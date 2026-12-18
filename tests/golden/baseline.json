@@ -4976,6 +4976,7 @@
   "import": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">1. Tải file bảng lương, bảng thưởng của doanh nghiệp – kỳ 12/2026</h3>\n    <label class=\"btn pri\">Chọn file Excel…<input type=\"file\" accept=\".xlsx,.xls,.xlsm\" multiple style=\"display:none\" onchange=\"impLoad(this)\"></label>\n    <button class=\"btn\" onclick=\"impDemo(false)\">Dùng file thử (có lỗi cố ý)</button><button class=\"btn\" onclick=\"impDemo(true)\">Tải file thử về máy</button>\n    </div>\n    <p class=\"note\">Mỗi doanh nghiệp một mẫu khác nhau: lần đầu bạn thiết lập cột cho từng sheet (phần mềm tự đoán sẵn), mẫu được lưu cho công ty này, các tháng sau tải file lên là tự nhận mẫu. Có thể tải cùng lúc bảng lương và nhiều bảng thưởng riêng (KPI, doanh số, thưởng khác) – phần mềm ghép theo CCCD/mã NV hoặc họ tên để tính thuế TNCN gộp trong tháng.</p></div>",
   "timesheet": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Bảng chấm công tháng 12/2026</h3>\n    <button class=\"btn\" onclick=\"tsFill(6)\">Điền X cho T2–T7</button><button class=\"btn\" onclick=\"tsFill(5)\">Điền X cho T2–T6</button>\n    <button class=\"btn red\" onclick=\"tsClear()\">Xóa trắng</button><button class=\"btn pri\" onclick=\"syncTimesheet(true)\">Chuyển sang bảng lương</button></div>\n    <p class=\"note\">Bấm vào ô để đổi ký hiệu: <span class=\"c-X\" style=\"padding:1px 6px;border-radius:4px\">X</span> Đủ công • <span class=\"c-N\" style=\"padding:1px 6px;border-radius:4px\">N</span> Nửa công • <span class=\"c-P\" style=\"padding:1px 6px;border-radius:4px\">P</span> Nghỉ phép • <span class=\"c-L\" style=\"padding:1px 6px;border-radius:4px\">L</span> Nghỉ lễ/Tết • <span class=\"c-O\" style=\"padding:1px 6px;border-radius:4px\">O</span> Ốm/thai sản (BHXH trả) • <span class=\"c-K\" style=\"padding:1px 6px;border-radius:4px\">K</span> Nghỉ không lương. Ngày công = X + 0,5×N; Phép/Lễ = P + L (hưởng lương). Nghỉ K + O ≥ 14 ngày → tự tick không đóng BH.</p>\n    <div class=\"tw\"><table class=\"ts\" id=\"tstab\"><thead><tr><th class=\"sticky\">Họ tên</th><th class=\"\">1<br><small>T3</small></th><th class=\"\">2<br><small>T4</small></th><th class=\"\">3<br><small>T5</small></th><th class=\"\">4<br><small>T6</small></th><th class=\"\">5<br><small>T7</small></th><th class=\"we\">6<br><small>CN</small></th><th class=\"\">7<br><small>T2</small></th><th class=\"\">8<br><small>T3</small></th><th class=\"\">9<br><small>T4</small></th><th class=\"\">10<br><small>T5</small></th><th class=\"\">11<br><small>T6</small></th><th class=\"\">12<br><small>T7</small></th><th class=\"we\">13<br><small>CN</small></th><th class=\"\">14<br><small>T2</small></th><th class=\"\">15<br><small>T3</small></th><th class=\"\">16<br><small>T4</small></th><th class=\"\">17<br><small>T5</small></th><th class=\"\">18<br><small>T6</small></th><th class=\"\">19<br><small>T7</small></th><th class=\"we\">20<br><small>CN</small></th><th class=\"\">21<br><small>T2</small></th><th class=\"\">22<br><small>T3</small></th><th class=\"\">23<br><small>T4</small></th><th class=\"\">24<br><small>T5</small></th><th class=\"\">25<br><small>T6</small></th><th class=\"\">26<br><small>T7</small></th><th class=\"we\">27<br><small>CN</small></th><th class=\"\">28<br><small>T2</small></th><th class=\"\">29<br><small>T3</small></th><th class=\"\">30<br><small>T4</small></th><th class=\"\">31<br><small>T5</small></th><th>Công</th><th>Phép/Lễ</th><th>K+O</th></tr></thead><tbody><tr><td class=\"sticky\" style=\"padding:3px 8px;text-align:left\">Nguyễn Văn An</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"1\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"2\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"3\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"4\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"5\">X</td><td class=\"cell  we\" data-e=\"az1f1g7\" data-d=\"6\"></td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"7\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"8\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"9\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"10\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"11\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"12\">X</td><td class=\"cell  we\" data-e=\"az1f1g7\" data-d=\"13\"></td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"14\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"15\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"16\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"17\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"18\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"19\">X</td><td class=\"cell  we\" data-e=\"az1f1g7\" data-d=\"20\"></td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"21\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"22\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"23\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"24\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"25\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"26\">X</td><td class=\"cell  we\" data-e=\"az1f1g7\" data-d=\"27\"></td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"28\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"29\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"30\">X</td><td class=\"cell c-X \" data-e=\"az1f1g7\" data-d=\"31\">X</td><td class=\"n\">27</td><td class=\"n\">0</td><td class=\"n\">0</td></tr><tr><td class=\"sticky\" style=\"padding:3px 8px;text-align:left\">Trần Thị Bình</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"1\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"2\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"3\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"4\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"5\">X</td><td class=\"cell  we\" data-e=\"mrp5dk7\" data-d=\"6\"></td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"7\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"8\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"9\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"10\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"11\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"12\">X</td><td class=\"cell  we\" data-e=\"mrp5dk7\" data-d=\"13\"></td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"14\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"15\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"16\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"17\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"18\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"19\">X</td><td class=\"cell  we\" data-e=\"mrp5dk7\" data-d=\"20\"></td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"21\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"22\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"23\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"24\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"25\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"26\">X</td><td class=\"cell  we\" data-e=\"mrp5dk7\" data-d=\"27\"></td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"28\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"29\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"30\">X</td><td class=\"cell c-X \" data-e=\"mrp5dk7\" data-d=\"31\">X</td><td class=\"n\">27</td><td class=\"n\">0</td><td class=\"n\">0</td></tr><tr><td class=\"sticky\" style=\"padding:3px 8px;text-align:left\">Lê Văn Cường</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"1\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"2\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"3\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"4\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"5\">X</td><td class=\"cell  we\" data-e=\"zuntsp2\" data-d=\"6\"></td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"7\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"8\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"9\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"10\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"11\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"12\">X</td><td class=\"cell  we\" data-e=\"zuntsp2\" data-d=\"13\"></td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"14\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"15\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"16\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"17\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"18\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"19\">X</td><td class=\"cell  we\" data-e=\"zuntsp2\" data-d=\"20\"></td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"21\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"22\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"23\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"24\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"25\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"26\">X</td><td class=\"cell  we\" data-e=\"zuntsp2\" data-d=\"27\"></td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"28\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"29\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"30\">X</td><td class=\"cell c-X \" data-e=\"zuntsp2\" data-d=\"31\">X</td><td class=\"n\">27</td><td class=\"n\">0</td><td class=\"n\">0</td></tr><tr><td class=\"sticky\" style=\"padding:3px 8px;text-align:left\">Phạm Thị Dung</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"1\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"2\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"3\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"4\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"5\">X</td><td class=\"cell  we\" data-e=\"ogkyddv\" data-d=\"6\"></td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"7\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"8\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"9\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"10\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"11\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"12\">X</td><td class=\"cell  we\" data-e=\"ogkyddv\" data-d=\"13\"></td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"14\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"15\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"16\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"17\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"18\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"19\">X</td><td class=\"cell  we\" data-e=\"ogkyddv\" data-d=\"20\"></td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"21\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"22\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"23\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"24\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"25\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"26\">X</td><td class=\"cell  we\" data-e=\"ogkyddv\" data-d=\"27\"></td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"28\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"29\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"30\">X</td><td class=\"cell c-X \" data-e=\"ogkyddv\" data-d=\"31\">X</td><td class=\"n\">27</td><td class=\"n\">0</td><td class=\"n\">0</td></tr><tr><td class=\"sticky\" style=\"padding:3px 8px;text-align:left\">Hoàng Văn Em</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"1\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"2\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"3\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"4\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"5\">X</td><td class=\"cell  we\" data-e=\"o8d8rja\" data-d=\"6\"></td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"7\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"8\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"9\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"10\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"11\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"12\">X</td><td class=\"cell  we\" data-e=\"o8d8rja\" data-d=\"13\"></td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"14\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"15\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"16\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"17\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"18\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"19\">X</td><td class=\"cell  we\" data-e=\"o8d8rja\" data-d=\"20\"></td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"21\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"22\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"23\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"24\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"25\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"26\">X</td><td class=\"cell  we\" data-e=\"o8d8rja\" data-d=\"27\"></td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"28\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"29\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"30\">X</td><td class=\"cell c-X \" data-e=\"o8d8rja\" data-d=\"31\">X</td><td class=\"n\">27</td><td class=\"n\">0</td><td class=\"n\">0</td></tr><tr><td class=\"sticky\" style=\"padding:3px 8px;text-align:left\">Võ Thị Giang</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"1\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"2\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"3\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"4\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"5\">X</td><td class=\"cell  we\" data-e=\"vsl9xis\" data-d=\"6\"></td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"7\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"8\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"9\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"10\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"11\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"12\">X</td><td class=\"cell  we\" data-e=\"vsl9xis\" data-d=\"13\"></td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"14\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"15\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"16\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"17\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"18\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"19\">X</td><td class=\"cell  we\" data-e=\"vsl9xis\" data-d=\"20\"></td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"21\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"22\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"23\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"24\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"25\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"26\">X</td><td class=\"cell  we\" data-e=\"vsl9xis\" data-d=\"27\"></td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"28\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"29\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"30\">X</td><td class=\"cell c-X \" data-e=\"vsl9xis\" data-d=\"31\">X</td><td class=\"n\">27</td><td class=\"n\">0</td><td class=\"n\">0</td></tr></tbody></table></div></div>",
   "emps": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Danh sách nhân viên – Công ty TNHH Mẫu ABC (dữ liệu mẫu) (7)</h3>\n    <button class=\"btn pri\" onclick=\"editEmp()\">+ Thêm nhân viên</button>\n    <button class=\"btn\" onclick=\"empTemplate()\">Tải mẫu Excel</button>\n    <label class=\"btn\">Nhập từ Excel<input type=\"file\" accept=\".xlsx,.xls\" style=\"display:none\" onchange=\"importEmps(this)\"></label>\n    <button class=\"btn\" onclick=\"exportEmps()\">Xuất danh sách</button></div>\n    <div class=\"tw\"><table><thead><tr><th>#</th><th>Mã NV / CCCD</th><th>Họ tên</th><th>Chức vụ</th><th>Loại hợp đồng</th><th>Hình thức lương</th><th>Lương CB / đơn giá</th>\n    <th>Phụ cấp chức vụ</th><th>Phụ cấp trách nhiệm</th><th>Phụ cấp ăn ca</th><th>Hỗ trợ xăng xe</th><th>Hỗ trợ điện thoại</th><th>Lương đóng BH</th><th>NPT</th><th>Ghi chú</th><th>Trạng thái</th><th></th></tr></thead><tbody><tr><td class=\"c\">1</td><td>079085001234</td><td><b>Nguyễn Văn An</b></td><td>Giám đốc</td><td>HĐLĐ không xác định thời hạn</td><td>Theo tháng (ngày công)</td>\n      <td class=\"n\">30.000.000</td>\n      <td class=\"n\">3.000.000</td><td class=\"n\">–</td><td class=\"n\">1.200.000</td><td class=\"n\">–</td><td class=\"n\">500.000</td>\n      <td class=\"n\"><small>tự động</small></td><td class=\"c\">2</td>\n      <td></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('az1f1g7')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('az1f1g7')\">Xóa</button></td></tr><tr><td class=\"c\">2</td><td>079190002345</td><td><b>Trần Thị Bình</b></td><td>Kế toán</td><td>HĐLĐ xác định thời hạn (≥ 3 tháng)</td><td>Theo tháng (ngày công)</td>\n      <td class=\"n\">12.000.000</td>\n      <td class=\"n\">–</td><td class=\"n\">1.000.000</td><td class=\"n\">1.200.000</td><td class=\"n\">–</td><td class=\"n\">–</td>\n      <td class=\"n\"><small>tự động</small></td><td class=\"c\">1</td>\n      <td><span class=\"tag\">Đoàn viên</span></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('mrp5dk7')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('mrp5dk7')\">Xóa</button></td></tr><tr><td class=\"c\">3</td><td>079095003456</td><td><b>Lê Văn Cường</b></td><td>NV kinh doanh</td><td>HĐLĐ xác định thời hạn (≥ 3 tháng)</td><td>Theo tháng (ngày công)</td>\n      <td class=\"n\">8.000.000</td>\n      <td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">1.200.000</td><td class=\"n\">800.000</td><td class=\"n\">–</td>\n      <td class=\"n\"><small>tự động</small></td><td class=\"c\">0</td>\n      <td></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('zuntsp2')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('zuntsp2')\">Xóa</button></td></tr><tr><td class=\"c\">4</td><td>079198004567</td><td><b>Phạm Thị Dung</b></td><td>Công nhân</td><td>HĐLĐ xác định thời hạn (≥ 3 tháng)</td><td>Theo sản phẩm</td>\n      <td class=\"n\">–</td>\n      <td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">1.200.000</td><td class=\"n\">–</td><td class=\"n\">–</td>\n      <td class=\"n\">6.000.000</td><td class=\"c\">0</td>\n      <td></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('ogkyddv')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('ogkyddv')\">Xóa</button></td></tr><tr><td class=\"c\">5</td><td>079200005678</td><td><b>Hoàng Văn Em</b></td><td>LĐ thời vụ</td><td>HĐLĐ dưới 3 tháng / thời vụ</td><td>Theo giờ</td>\n      <td class=\"n\">40.000/giờ</td>\n      <td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">–</td>\n      <td class=\"n\">5.310.000</td><td class=\"c\">0</td>\n      <td></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('o8d8rja')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('o8d8rja')\">Xóa</button></td></tr><tr><td class=\"c\">6</td><td>079088006789</td><td><b>Đỗ Minh Phúc</b></td><td>Cộng tác viên</td><td>Cộng tác viên / HĐ dịch vụ</td><td>Khoán / thù lao</td>\n      <td class=\"n\">–</td>\n      <td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">–</td>\n      <td class=\"n\">–</td><td class=\"c\">0</td>\n      <td><span class=\"tag\">Không BH</span></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('67tecxf')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('67tecxf')\">Xóa</button></td></tr><tr><td class=\"c\">7</td><td>079092007890</td><td><b>Võ Thị Giang</b></td><td>NV hành chính (bán thời gian)</td><td>HĐLĐ xác định thời hạn (≥ 3 tháng)</td><td>Theo tháng (ngày công)</td>\n      <td class=\"n\">7.000.000</td>\n      <td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">1.200.000</td><td class=\"n\">–</td><td class=\"n\">–</td>\n      <td class=\"n\"><small>tự động</small></td><td class=\"c\">0</td>\n      <td><span class=\"tag\">Làm nhiều nơi</span> <span class=\"tag\">BHYT nơi khác</span> <span class=\"tag\">Không GT bản thân</span></td><td>Đang làm</td>\n      <td><button class=\"btn sm\" onclick=\"editEmp('vsl9xis')\">Sửa</button> <button class=\"btn sm red\" onclick=\"delEmp('vsl9xis')\">Xóa</button></td></tr></tbody></table></div></div>",
+  "income": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Thu nhập theo nhân viên – năm 2026</h3>\n      <button class=\"btn\" onclick=\"incGo(-1)\" disabled title=\"Nhân viên trước\">◀</button>\n      <select id=\"incSel\" class=\"incsel\"><option value=\"67tecxf\" selected>Đỗ Minh Phúc – 079088006789</option><option value=\"o8d8rja\" >Hoàng Văn Em – 079200005678</option><option value=\"zuntsp2\" >Lê Văn Cường – 079095003456</option><option value=\"az1f1g7\" >Nguyễn Văn An – 079085001234</option><option value=\"ogkyddv\" >Phạm Thị Dung – 079198004567</option><option value=\"mrp5dk7\" >Trần Thị Bình – 079190002345</option><option value=\"vsl9xis\" >Võ Thị Giang – 079092007890</option></select>\n      <button class=\"btn\" onclick=\"incGo(1)\"  title=\"Nhân viên sau\">▶</button>\n      <button class=\"btn\" onclick=\"exportIncome()\">Xuất Excel</button></div>\n    <p class=\"note\">Đỗ Minh Phúc · MST/CCCD: 079088006789 · Cộng tác viên · Số liệu lấy từ bảng lương từng kỳ (kỳ đã chốt lấy đúng số đã chốt), cùng nguồn với Báo cáo thuế và Quyết toán năm. Đổi năm bằng ô Kỳ lương phía trên.</p>\n    <div class=\"kpi\"><div>Số tháng có thu nhập<b>4</b></div><div>Tổng thu nhập<b>32.000.000</b></div><div>TN chịu thuế<b>32.000.000</b></div><div>Thuế TNCN đã khấu trừ<b>3.200.000</b></div><div>Thực lĩnh<b>28.800.000</b></div></div>\n    <div class=\"tw\"><table class=\"inc\"><thead><tr><th>Tháng</th><th>Loại HĐ</th><th>Tổng thu nhập</th><th>Miễn thuế</th><th>TN chịu thuế</th><th>BH NLĐ</th><th>Giảm trừ GC</th><th>TN tính thuế</th><th>Thuế TNCN</th><th>Thực lĩnh</th></tr></thead>\n    <tbody><tr class=\"mu0\"><td>01/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>02/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr><td>03/2026</td><td>Cộng tác viên / HĐ dịch vụ</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"sub\"><td colspan=\"2\">Cộng quý I</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"mu0\"><td>04/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>05/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr><td>06/2026</td><td>Cộng tác viên / HĐ dịch vụ</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"sub\"><td colspan=\"2\">Cộng quý II</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr><td>07/2026</td><td>Cộng tác viên / HĐ dịch vụ</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"mu0\"><td>08/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>09/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"sub\"><td colspan=\"2\">Cộng quý III</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"mu0\"><td>10/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>11/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr><td>12/2026</td><td>Cộng tác viên / HĐ dịch vụ</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"sub\"><td colspan=\"2\">Cộng quý IV</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr class=\"tot\"><td colspan=\"2\">Cả năm 2026</td><td class=\"n\">32.000.000</td><td class=\"n\">0</td><td class=\"n\">32.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">32.000.000</td><td class=\"n\">3.200.000</td><td class=\"n\">28.800.000</td></tr></tbody></table></div></div>",
   "slips": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Phiếu lương tháng 12/2026 (7 người)</h3>\n    <button class=\"btn pri\" onclick=\"printSlips()\">In tất cả</button><button class=\"btn\" onclick=\"exportSlips()\">Xuất Excel (mỗi người 1 sheet)</button></div>\n    <div class=\"slipgrid\"><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Nguyễn Văn An</b> • Mã: 079085001234 • Giám đốc<br>Ngày công: 27 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">30.000.000</td></tr><tr><td>Phụ cấp chức vụ</td><td class=\"n\" style=\"text-align:right\">3.000.000</td></tr><tr><td>Phụ cấp ăn ca</td><td class=\"n\" style=\"text-align:right\">1.200.000</td></tr><tr><td>Hỗ trợ điện thoại</td><td class=\"n\" style=\"text-align:right\">500.000</td></tr><tr><td>Thưởng</td><td class=\"n\" style=\"text-align:right\">5.000.000</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>39.700.000</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">2.640.000</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">495.000</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">330.000</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">356.750</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>3.821.750</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">35.878.250 đ</b></p></div><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Trần Thị Bình</b> • Mã: 079190002345 • Kế toán<br>Ngày công: 26 • Phép/Lễ: 1</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">12.000.000</td></tr><tr><td>Phụ cấp trách nhiệm</td><td class=\"n\" style=\"text-align:right\">1.000.000</td></tr><tr><td>Phụ cấp ăn ca</td><td class=\"n\" style=\"text-align:right\">1.200.000</td></tr><tr><td>Tăng ca, làm đêm</td><td class=\"n\" style=\"text-align:right\">666.667</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>14.866.667</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">1.040.000</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">195.000</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">130.000</td></tr><tr><td>Đoàn phí công đoàn</td><td class=\"n\" style=\"text-align:right\">130.000</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">0</td></tr><tr><td>Tạm ứng</td><td class=\"n\" style=\"text-align:right\">2.000.000</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>3.495.000</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">11.371.667 đ</b></p></div><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Lê Văn Cường</b> • Mã: 079095003456 • NV kinh doanh<br>Ngày công: 27 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">8.000.000</td></tr><tr><td>Phụ cấp ăn ca</td><td class=\"n\" style=\"text-align:right\">1.200.000</td></tr><tr><td>Hỗ trợ xăng xe</td><td class=\"n\" style=\"text-align:right\">800.000</td></tr><tr><td>Thưởng KPI</td><td class=\"n\" style=\"text-align:right\">3.300.000</td></tr><tr><td>Hoa hồng</td><td class=\"n\" style=\"text-align:right\">5.000.000</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>18.300.000</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">640.000</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">120.000</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">80.000</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">38.000</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>878.000</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">17.422.000 đ</b></p></div><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Phạm Thị Dung</b> • Mã: 079198004567 • Công nhân<br>Ngày công: 27 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">16.140.000</td></tr><tr><td>Phụ cấp ăn ca</td><td class=\"n\" style=\"text-align:right\">1.200.000</td></tr><tr><td>Tăng ca, làm đêm</td><td class=\"n\" style=\"text-align:right\">133.333</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>17.473.333</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">480.000</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">90.000</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">60.000</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">0</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>630.000</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">16.843.333 đ</b></p></div><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Hoàng Văn Em</b> • Mã: 079200005678 • LĐ thời vụ<br>Ngày công: 23 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">7.200.000</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>7.200.000</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">424.800</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">79.650</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">53.100</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">720.000</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>1.277.550</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">5.922.450 đ</b></p></div><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Đỗ Minh Phúc</b> • Mã: 079088006789 • Cộng tác viên<br>Ngày công: 0 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">8.000.000</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>8.000.000</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">800.000</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>800.000</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">7.200.000 đ</b></p></div><div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Võ Thị Giang</b> • Mã: 079092007890 • NV hành chính (bán thời gian)<br>Ngày công: 25 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">6.481.481</td></tr><tr><td>Phụ cấp ăn ca</td><td class=\"n\" style=\"text-align:right\">1.111.111</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>7.592.592</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">560.000</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">0</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">70.000</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">292.574</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>922.574</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">6.670.018 đ</b></p></div></div></div>",
   "reports": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Báo cáo – Công ty TNHH Mẫu ABC (dữ liệu mẫu)</h3>\n    <select id=\"rk\"><option value=\"month\" >Tháng 12/2026</option><option value=\"quarter\" selected>Quý 4/2026</option><option value=\"year\" >Năm 2026</option></select>\n    <button class=\"btn\" onclick=\"exportTaxReport('2026-10','2026-12')\">Xuất Excel tổng hợp thuế</button></div>\n    <p class=\"note\">Kỳ 10/2026 – 12/2026: đã có bảng lương 1/3 tháng (12/2026).</p>\n    <h3>Tổng hợp thuế TNCN khấu trừ (số liệu tham khảo khi lập tờ khai 05/KK-TNCN)</h3>\n    <div class=\"tw\"><table><thead><tr><th>Nhóm</th><th>Số người</th><th>Số người bị khấu trừ</th><th>Tổng TN chịu thuế</th><th>Thuế đã khấu trừ</th></tr></thead><tbody>\n    <tr><td>Cá nhân cư trú có HĐLĐ từ 3 tháng (lũy tiến)</td><td class=\"n\">5</td><td class=\"n\">3</td><td class=\"n\">90.777.036</td><td class=\"n\">687.324</td></tr>\n    <tr><td>Cá nhân cư trú không HĐ / HĐ dưới 3 tháng / CTV (10%)</td><td class=\"n\">2</td><td class=\"n\">2</td><td class=\"n\">15.200.000</td><td class=\"n\">1.520.000</td></tr>\n    <tr><td>Cá nhân không cư trú (20%)</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td></tr>\n    <tr class=\"tot\"><td>Tổng cộng</td><td class=\"n\">7</td><td></td><td class=\"n\">105.977.036</td><td class=\"n\">2.207.324</td></tr></tbody></table></div>\n    <h3 style=\"margin-top:16px\">Bảo hiểm bắt buộc & KPCĐ trong kỳ</h3>\n    <div class=\"kpi\"><div>NLĐ đóng<b>7.487.550</b></div><div>DN đóng<b>15.336.650</b></div><div>Tổng nộp BH<b>22.824.200</b></div><div>KPCĐ 2%<b>1.446.200</b></div></div>\n    <h3 style=\"margin-top:6px\">Chi tiết theo nhân viên</h3>\n    <div class=\"tw\"><table><thead><tr><th>Họ tên</th><th>CCCD/MST</th><th>Số tháng</th><th>Tổng thu nhập</th><th>Miễn thuế</th><th>TN chịu thuế</th><th>BH NLĐ</th><th>Giảm trừ GC</th><th>Thuế đã KT</th><th>Thực lĩnh</th></tr></thead><tbody>\n    <tr><td>Nguyễn Văn An</td><td>079085001234</td><td class=\"c\">1</td><td class=\"n\">39.700.000</td><td class=\"n\">1.200.000</td><td class=\"n\">38.500.000</td><td class=\"n\">3.465.000</td><td class=\"n\">27.900.000</td><td class=\"n\">356.750</td><td class=\"n\">35.878.250</td></tr><tr><td>Trần Thị Bình</td><td>079190002345</td><td class=\"c\">1</td><td class=\"n\">14.866.667</td><td class=\"n\">1.866.667</td><td class=\"n\">13.000.000</td><td class=\"n\">1.365.000</td><td class=\"n\">21.700.000</td><td class=\"n\">–</td><td class=\"n\">11.371.667</td></tr><tr><td>Lê Văn Cường</td><td>079095003456</td><td class=\"c\">1</td><td class=\"n\">18.300.000</td><td class=\"n\">1.200.000</td><td class=\"n\">17.100.000</td><td class=\"n\">840.000</td><td class=\"n\">15.500.000</td><td class=\"n\">38.000</td><td class=\"n\">17.422.000</td></tr><tr><td>Phạm Thị Dung</td><td>079198004567</td><td class=\"c\">1</td><td class=\"n\">17.473.333</td><td class=\"n\">1.777.778</td><td class=\"n\">15.695.555</td><td class=\"n\">630.000</td><td class=\"n\">15.500.000</td><td class=\"n\">–</td><td class=\"n\">16.843.333</td></tr><tr><td>Hoàng Văn Em</td><td>079200005678</td><td class=\"c\">1</td><td class=\"n\">7.200.000</td><td class=\"n\">–</td><td class=\"n\">7.200.000</td><td class=\"n\">557.550</td><td class=\"n\">–</td><td class=\"n\">720.000</td><td class=\"n\">5.922.450</td></tr><tr><td>Đỗ Minh Phúc</td><td>079088006789</td><td class=\"c\">1</td><td class=\"n\">8.000.000</td><td class=\"n\">–</td><td class=\"n\">8.000.000</td><td class=\"n\">–</td><td class=\"n\">–</td><td class=\"n\">800.000</td><td class=\"n\">7.200.000</td></tr><tr><td>Võ Thị Giang</td><td>079092007890</td><td class=\"c\">1</td><td class=\"n\">7.592.592</td><td class=\"n\">1.111.111</td><td class=\"n\">6.481.481</td><td class=\"n\">630.000</td><td class=\"n\">–</td><td class=\"n\">292.574</td><td class=\"n\">6.670.018</td></tr></tbody></table></div></div>\n    <div class=\"card\"><h3>Dữ liệu quyết toán thuế TNCN năm 2026</h3>\n    <p class=\"note\">Xuất tổng hợp cả năm theo từng người (mã NV = số CCCD = MST) để đưa vào phần mềm Tổng hợp quyết toán TNCN hoặc lập phụ lục 05-1/BK-QTT-TNCN, 05-2/BK-QTT-TNCN. Người có HĐLĐ từ 3 tháng, làm đủ 12 tháng tại đơn vị được đánh dấu có thể ủy quyền quyết toán.</p>\n    <button class=\"btn pri\" onclick=\"exportQTT('2026')\">Xuất Excel dữ liệu quyết toán 2026</button></div>",
   "company": "<div class=\"card\"><h3>Thông tin công ty</h3><div class=\"grid\">\n    <label class=\"f\">Tên công ty<input data-c=\"name\" value=\"Công ty TNHH Mẫu ABC (dữ liệu mẫu)\"></label>\n    <label class=\"f\">Mã số thuế<input data-c=\"mst\" value=\"0312345678\"></label>\n    <label class=\"f\">Địa chỉ<input data-c=\"address\" value=\"TP. Hồ Chí Minh\"></label>\n    <label class=\"f\">Vùng lương tối thiểu<select data-c=\"region\"><option selected>I</option><option >II</option><option >III</option><option >IV</option></select></label>\n    <label class=\"f\">Cách tính công chuẩn<select data-c=\"stdMode\"><option value=\"fixed\" >Cố định số ngày</option><option value=\"t2t7\" selected>Theo lịch tháng: T2–T7</option><option value=\"t2t6\" >Theo lịch tháng: T2–T6</option></select></label>\n    <label class=\"f\">Số ngày công chuẩn cố định<input data-c=\"stdDays\" type=\"number\" step=\"0.5\" value=\"26\"></label>\n    <label class=\"f\">Tỷ lệ BH TNLĐ-BNN DN đóng (%)<input data-c=\"tnld\" type=\"number\" step=\"0.1\" value=\"0.5\"></label>\n    <label class=\"ck\"><input type=\"checkbox\" data-c=\"kpcd\" checked> Trích kinh phí công đoàn 2%</label></div>\n    <div class=\"bar\" style=\"margin-top:10px\"><button class=\"btn red\" onclick=\"delCompany()\">Xóa công ty này</button></div></div>\n  <div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Danh mục khoản thu nhập / khấu trừ</h3><button class=\"btn\" onclick=\"addItem()\">+ Thêm khoản</button></div>\n    <p class=\"note\">\"Cố định\" = khai mức trên hồ sơ nhân viên, tự lặp hằng tháng (có thể chia theo ngày công). Không cố định = nhập số tiền mỗi kỳ trên bảng lương (thưởng, trợ cấp…). KPI và hoa hồng có sẵn trên bảng lương.</p>\n    <div class=\"tw\"><table><thead><tr><th>Tên khoản</th><th>Loại</th><th>Cố định</th><th>Theo công</th><th>Tính đóng BH</th><th>Thuế TNCN</th><th>Mức miễn tối đa/tháng</th><th></th></tr></thead><tbody>\n    <tr data-i=\"0\"><td><input data-k=\"name\" value=\"Phụ cấp chức vụ\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\" checked  style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" selected>Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(0)\">Xóa</button></td></tr><tr data-i=\"1\"><td><input data-k=\"name\" value=\"Phụ cấp trách nhiệm\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\" checked  style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" selected>Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(1)\">Xóa</button></td></tr><tr data-i=\"2\"><td><input data-k=\"name\" value=\"Phụ cấp ăn ca\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"   style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" >Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" selected>Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(2)\">Xóa</button></td></tr><tr data-i=\"3\"><td><input data-k=\"name\" value=\"Hỗ trợ xăng xe\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\"   style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"   style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" selected>Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(3)\">Xóa</button></td></tr><tr data-i=\"4\"><td><input data-k=\"name\" value=\"Hỗ trợ điện thoại\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\" checked  style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\"   style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"   style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" selected>Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(4)\">Xóa</button></td></tr><tr data-i=\"5\"><td><input data-k=\"name\" value=\"Thưởng\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\"   style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\"  disabled style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"  disabled style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" selected>Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(5)\">Xóa</button></td></tr><tr data-i=\"6\"><td><input data-k=\"name\" value=\"Trợ cấp khác\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\"   style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\"  disabled style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"  disabled style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" selected>Chịu thuế toàn bộ</option><option value=\"exempt\" >Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(6)\">Xóa</button></td></tr><tr data-i=\"7\"><td><input data-k=\"name\" value=\"Khoản miễn thuế khác\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" selected>Thu nhập</option><option value=\"ded\" >Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\"   style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\"  disabled style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"  disabled style=\"width:auto\"></td>\n      <td><select data-k=\"tax\"><option value=\"full\" >Chịu thuế toàn bộ</option><option value=\"exempt\" selected>Miễn thuế toàn bộ</option><option value=\"cap\" >Miễn thuế có mức trần</option><option value=\"anca\" >Ăn ca (miễn theo mức luật định)</option></select></td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(7)\">Xóa</button></td></tr><tr data-i=\"8\"><td><input data-k=\"name\" value=\"Khấu trừ khác\" style=\"text-align:left;min-width:180px\"></td>\n      <td><select data-k=\"kind\"><option value=\"allow\" >Thu nhập</option><option value=\"ded\" selected>Khấu trừ</option></select></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"fixed\"  disabled style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"prorate\"  disabled style=\"width:auto\"></td>\n      <td class=\"c\"><input type=\"checkbox\" data-k=\"bh\"  disabled style=\"width:auto\"></td>\n      <td>–</td>\n      <td></td>\n      <td><button class=\"btn sm red\" onclick=\"delItem(8)\">Xóa</button></td></tr></tbody></table></div></div>\n  <div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Danh mục sản phẩm (lương sản phẩm)</h3><button class=\"btn\" onclick=\"addProd()\">+ Thêm sản phẩm</button></div>\n    <div class=\"tw\"><table><thead><tr><th>Tên sản phẩm / công đoạn</th><th>Đơn vị</th><th>Đơn giá</th><th></th></tr></thead><tbody>\n    <tr data-p=\"0\"><td><input data-k=\"name\" value=\"Sản phẩm A\" style=\"text-align:left\"></td><td><input data-k=\"unit\" value=\"cái\" style=\"text-align:left\"></td><td><input data-k=\"price\" value=\"15.000\"></td><td><button class=\"btn sm red\" onclick=\"delProd(0)\">Xóa</button></td></tr><tr data-p=\"1\"><td><input data-k=\"name\" value=\"Sản phẩm B\" style=\"text-align:left\"></td><td><input data-k=\"unit\" value=\"cái\" style=\"text-align:left\"></td><td><input data-k=\"price\" value=\"22.000\"></td><td><button class=\"btn sm red\" onclick=\"delProd(1)\">Xóa</button></td></tr>\n    </tbody></table></div></div>",
@@ -4983,8 +4984,11 @@
   "data": "<div class=\"card\"><h3>Sao lưu & khôi phục</h3>\n    <p class=\"note\">Dữ liệu được lưu ngay trên trình duyệt của máy này. Hãy sao lưu định kỳ ra file để không mất dữ liệu khi xóa lịch sử trình duyệt hoặc chuyển sang máy khác.</p>\n    <div class=\"bar\"><button class=\"btn pri\" onclick=\"backup()\">Tải file sao lưu (.json)</button>\n    <label class=\"btn\">Khôi phục từ file<input type=\"file\" accept=\".json\" style=\"display:none\" onchange=\"restore(this)\"></label>\n    <button class=\"btn\" onclick=\"addSample()\">Thêm công ty mẫu để dùng thử</button>\n    <button class=\"btn red\" onclick=\"wipe()\">Xóa toàn bộ dữ liệu</button></div></div>\n    <div class=\"card\"><h3>Hướng dẫn nhanh</h3><ol class=\"note\" style=\"font-size:13px\">\n    <li><b>Thiết lập công ty</b>: nhập tên, MST, vùng, ngày công chuẩn; khai danh mục phụ cấp (tính BH hay không, miễn thuế hay không) và đơn giá sản phẩm.</li>\n    <li><b>Nhân viên</b>: thêm tay hoặc nhập từ Excel. Chọn loại HĐ (tự quyết định BH và cách tính thuế), hình thức lương, NPT, làm nhiều nơi, cam kết 08…</li>\n    <li><b>Chấm công</b> (không bắt buộc): bấm ô theo ngày rồi \"Chuyển sang bảng lương\".</li>\n    <li><b>Bảng lương</b>: chọn kỳ ở góc trên, lập bảng, nhập tăng ca, sản phẩm, doanh số, KPI, thưởng, tạm ứng. Kiểm tra xong bấm \"Chốt\".</li>\n    <li><b>Phiếu lương</b>, <b>Báo cáo</b>: in phiếu, xuất Excel bảng lương + bảo hiểm, tổng hợp thuế quý và dữ liệu quyết toán TNCN cả năm.</li></ol></div>"
  },
  "header": {
-  "co": "<option value=\"nl2v802\" selected>Công ty TNHH Mẫu ABC (dữ liệu mẫu)</option><option value=\"__new\">+ Thêm công ty mới…</option>",
-  "tabs": "<button class=\"\" data-t=\"payroll\">Bảng lương</button><button class=\"\" data-t=\"import\">Nhập & kiểm tra mẫu DN</button><button class=\"\" data-t=\"timesheet\">Chấm công</button><button class=\"\" data-t=\"emps\">Nhân viên</button><button class=\"\" data-t=\"slips\">Phiếu lương</button><button class=\"\" data-t=\"reports\">Báo cáo & Quyết toán</button><button class=\"\" data-t=\"company\">Thiết lập công ty</button><button class=\"\" data-t=\"settings\">Tham số luật</button><button class=\"on\" data-t=\"data\">Dữ liệu</button>"
+  "ctx": [
+   "Công ty TNHH Mẫu ABC (dữ liệu mẫu)",
+   "· MST 0312345678"
+  ],
+  "tabs": "<button class=\"\" data-t=\"payroll\">Bảng lương</button><button class=\"\" data-t=\"import\">Nhập & kiểm tra mẫu DN</button><button class=\"\" data-t=\"timesheet\">Chấm công</button><button class=\"\" data-t=\"emps\">Nhân viên</button><button class=\"\" data-t=\"income\">Thu nhập NV</button><button class=\"\" data-t=\"slips\">Phiếu lương</button><button class=\"\" data-t=\"reports\">Báo cáo & Quyết toán</button><button class=\"\" data-t=\"company\">Thiết lập công ty</button><button class=\"\" data-t=\"settings\">Tham số luật</button><button class=\"on\" data-t=\"data\">Dữ liệu</button>"
  },
  "slip": "<div class=\"slip\"><div style=\"font-size:12px;color:#555\">Công ty TNHH Mẫu ABC (dữ liệu mẫu)</div>\n    <h4>PHIẾU LƯƠNG THÁNG 12/2026</h4>\n    <p style=\"margin:6px 0 8px;font-size:13px\">Họ tên: <b>Nguyễn Văn An</b> • Mã: 079085001234 • Giám đốc<br>Ngày công: 27 • Phép/Lễ: 0</p>\n    <div class=\"two\"><table><tr><td colspan=\"2\"><b>THU NHẬP</b></td></tr><tr><td>Lương chính</td><td class=\"n\" style=\"text-align:right\">30.000.000</td></tr><tr><td>Phụ cấp chức vụ</td><td class=\"n\" style=\"text-align:right\">3.000.000</td></tr><tr><td>Phụ cấp ăn ca</td><td class=\"n\" style=\"text-align:right\">1.200.000</td></tr><tr><td>Hỗ trợ điện thoại</td><td class=\"n\" style=\"text-align:right\">500.000</td></tr><tr><td>Thưởng</td><td class=\"n\" style=\"text-align:right\">5.000.000</td></tr><tr><td>Tổng thu nhập</td><td class=\"n\" style=\"text-align:right\"><b>39.700.000</b></td></tr></table>\n    <table><tr><td colspan=\"2\"><b>KHẤU TRỪ</b></td></tr><tr><td>BHXH</td><td class=\"n\" style=\"text-align:right\">2.640.000</td></tr><tr><td>BHYT</td><td class=\"n\" style=\"text-align:right\">495.000</td></tr><tr><td>BHTN</td><td class=\"n\" style=\"text-align:right\">330.000</td></tr><tr><td>Thuế TNCN</td><td class=\"n\" style=\"text-align:right\">356.750</td></tr>\n    <tr><td>Tổng khấu trừ</td><td class=\"n\" style=\"text-align:right\"><b>3.821.750</b></td></tr></table></div>\n    <p style=\"font-size:15px;margin:10px 0 0;text-align:right\">THỰC LĨNH: <b style=\"color:#0f766e\">35.878.250 đ</b></p></div>",
  "locked": {
@@ -5713,5 +5717,954 @@
    "deps": 0
   }
  },
- "saved": 1
+ "saved": 1,
+ "newContracts": {
+  "nhieunoi_2026-12": {
+   "method": "flat",
+   "tax": 1300000,
+   "tntt": 13000000,
+   "bhNLD": 0,
+   "dBHXH": 60000,
+   "bhDN": 60000,
+   "net": 11566667,
+   "note": ""
+  },
+  "nhieunoi_2026-03": {
+   "method": "flat",
+   "tax": 1401615,
+   "tntt": 14016154,
+   "bhNLD": 0,
+   "dBHXH": 60000,
+   "bhDN": 60000,
+   "net": 12036847,
+   "note": ""
+  },
+  "dvcn_2026-12": {
+   "method": "none",
+   "tax": 0,
+   "tntt": 0,
+   "bhNLD": 0,
+   "dBHXH": 0,
+   "bhDN": 0,
+   "net": 12866667,
+   "note": ""
+  },
+  "smallFlat": 0
+ },
+ "contractOf": [
+  "xdth",
+  "nhieunoi",
+  "xdth",
+  "thuviec",
+  "ctv",
+  "dvcn",
+  "thuviec",
+  "xdth",
+  null,
+  null
+ ],
+ "flatMin": [
+  5000000,
+  0,
+  2000000
+ ],
+ "guessRole2": [
+  {
+   "role": "month"
+  },
+  {
+   "role": "month"
+  },
+  {
+   "role": "contract"
+  },
+  {
+   "role": "income"
+  },
+  {
+   "role": "base"
+  },
+  {
+   "role": "o_tnct"
+  },
+  {
+   "role": "o_tntt"
+  },
+  {
+   "role": "ignore"
+  },
+  {
+   "role": "o_bhTotal"
+  },
+  {
+   "role": "ignore"
+  },
+  {
+   "role": "ignore"
+  }
+ ],
+ "monthPer": [
+  "2026-03",
+  "2026-03",
+  "2026-03",
+  "2025-03",
+  "2026-03",
+  "2026-11",
+  null,
+  null,
+  null,
+  null
+ ],
+ "impPlan": {
+  "skipped": 1,
+  "newEmps": [
+   [
+    "Nguyễn Mới Một",
+    "xdth",
+    true,
+    true,
+    "2026-01-01",
+    0,
+    20000000
+   ],
+   [
+    "Lê Thử Việc",
+    "xdth",
+    true,
+    true,
+    "2026-01-01",
+    0,
+    10000000
+   ],
+   [
+    "Trần Nhiều Nơi",
+    "nhieunoi",
+    false,
+    false,
+    "2026-02-01",
+    0,
+    10000000
+   ],
+   [
+    "Phạm Dịch Vụ",
+    "dvcn",
+    false,
+    false,
+    "2026-02-01",
+    0,
+    0
+   ]
+  ],
+  "pers": [
+   {
+    "per": "2026-01",
+    "n": 2,
+    "dup": [],
+    "exists": false,
+    "lawTax": 1170000,
+    "nDiff": 1,
+    "tot": {
+     "gross": 33000000,
+     "tax": 370000,
+     "net": 30530000,
+     "bhNLD": 2100000,
+     "bhDN": 4300000
+    },
+    "lines": [
+     {
+      "name": "Nguyễn Mới Một",
+      "contract": "xdth",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 20000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 5000000,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 25000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 25000000,
+       "bhBase": 20000000,
+       "baseXH": 20000000,
+       "baseTN": 20000000,
+       "nBHXH": 1600000,
+       "nBHYT": 300000,
+       "nBHTN": 200000,
+       "bhNLD": 2100000,
+       "dBHXH": 3500000,
+       "dBHYT": 600000,
+       "dBHTN": 200000,
+       "bhDN": 4300000,
+       "kpcd": 400000,
+       "union": 0,
+       "method": "prog",
+       "giamTru": 15500000,
+       "charity": 0,
+       "tntt": 7400000,
+       "tax": 370000,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 22530000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [
+        [
+         "Thưởng",
+         5000000
+        ]
+       ],
+       "row": 1,
+       "law": {
+        "gross": 25000000,
+        "tnct": 25000000,
+        "bhNLD": 2100000,
+        "giamTru": 15500000,
+        "tax": 370000,
+        "net": 22530000
+       },
+       "diffs": {},
+       "reasons": []
+      }
+     },
+     {
+      "name": "Lê Thử Việc",
+      "contract": "thuviec",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 8000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 0,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 8000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 8000000,
+       "bhBase": 0,
+       "baseXH": 0,
+       "baseTN": 0,
+       "nBHXH": 0,
+       "nBHYT": 0,
+       "nBHTN": 0,
+       "bhNLD": 0,
+       "dBHXH": 0,
+       "dBHYT": 0,
+       "dBHTN": 0,
+       "bhDN": 0,
+       "kpcd": 0,
+       "union": 0,
+       "method": "flat",
+       "giamTru": 0,
+       "charity": 0,
+       "tntt": 8000000,
+       "tax": 0,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 8000000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [],
+       "row": 1,
+       "law": {
+        "gross": 8000000,
+        "tnct": 8000000,
+        "bhNLD": 0,
+        "giamTru": 0,
+        "tax": 800000,
+        "net": 7200000
+       },
+       "diffs": {
+        "tax": -800000,
+        "net": 800000
+       },
+       "reasons": [
+        "Khấu trừ 10% – DN tính khác"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "per": "2026-02",
+    "n": 5,
+    "dup": [
+     "Lê Thử Việc"
+    ],
+    "exists": false,
+    "lawTax": 700000,
+    "nDiff": 1,
+    "tot": {
+     "gross": 55000000,
+     "tax": 700000,
+     "net": 51990000,
+     "bhNLD": 2310000,
+     "bhDN": 4780000
+    },
+    "lines": [
+     {
+      "name": "Lê Thử Việc",
+      "contract": "thuviec",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 4000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 0,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 4000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 4000000,
+       "bhBase": 0,
+       "baseXH": 0,
+       "baseTN": 0,
+       "nBHXH": 0,
+       "nBHYT": 0,
+       "nBHTN": 0,
+       "bhNLD": 0,
+       "dBHXH": 0,
+       "dBHYT": 0,
+       "dBHTN": 0,
+       "bhDN": 0,
+       "kpcd": 0,
+       "union": 0,
+       "method": "flat",
+       "giamTru": 0,
+       "charity": 0,
+       "tntt": 4000000,
+       "tax": 400000,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 3600000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [],
+       "row": 1,
+       "law": {
+        "gross": 4000000,
+        "tnct": 4000000,
+        "bhNLD": 0,
+        "giamTru": 0,
+        "tax": 400000,
+        "net": 3600000
+       },
+       "diffs": {},
+       "reasons": []
+      }
+     },
+     {
+      "name": "Lê Thử Việc",
+      "contract": "xdth",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 6000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 0,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 6000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 6000000,
+       "bhBase": 10000000,
+       "baseXH": 10000000,
+       "baseTN": 10000000,
+       "nBHXH": 800000,
+       "nBHYT": 150000,
+       "nBHTN": 100000,
+       "bhNLD": 1050000,
+       "dBHXH": 1750000,
+       "dBHYT": 300000,
+       "dBHTN": 100000,
+       "bhDN": 2150000,
+       "kpcd": 200000,
+       "union": 0,
+       "method": "prog",
+       "giamTru": 15500000,
+       "charity": 0,
+       "tntt": 0,
+       "tax": 0,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 4950000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [],
+       "row": 1,
+       "law": {
+        "gross": 6000000,
+        "tnct": 6000000,
+        "bhNLD": 1050000,
+        "giamTru": 15500000,
+        "tax": 0,
+        "net": 4950000
+       },
+       "diffs": {},
+       "reasons": []
+      }
+     },
+     {
+      "name": "Trần Nhiều Nơi",
+      "contract": "nhieunoi",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 3000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 0,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 3000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 3000000,
+       "bhBase": 10000000,
+       "baseXH": 10000000,
+       "baseTN": 10000000,
+       "nBHXH": 0,
+       "nBHYT": 0,
+       "nBHTN": 0,
+       "bhNLD": 0,
+       "dBHXH": 50000,
+       "dBHYT": 0,
+       "dBHTN": 0,
+       "bhDN": 50000,
+       "kpcd": 0,
+       "union": 0,
+       "method": "flat",
+       "giamTru": 0,
+       "charity": 0,
+       "tntt": 3000000,
+       "tax": 300000,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 2700000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [],
+       "row": 1,
+       "law": {
+        "gross": 3000000,
+        "tnct": 3000000,
+        "bhNLD": 0,
+        "giamTru": 0,
+        "tax": 300000,
+        "net": 2700000
+       },
+       "diffs": {},
+       "reasons": []
+      }
+     },
+     {
+      "name": "Phạm Dịch Vụ",
+      "contract": "dvcn",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 30000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 0,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 30000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 30000000,
+       "bhBase": 0,
+       "baseXH": 0,
+       "baseTN": 0,
+       "nBHXH": 0,
+       "nBHYT": 0,
+       "nBHTN": 0,
+       "bhNLD": 0,
+       "dBHXH": 0,
+       "dBHYT": 0,
+       "dBHTN": 0,
+       "bhDN": 0,
+       "kpcd": 0,
+       "union": 0,
+       "method": "none",
+       "giamTru": 0,
+       "charity": 0,
+       "tntt": 0,
+       "tax": 0,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 30000000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [],
+       "row": 1,
+       "law": {
+        "gross": 30000000,
+        "tnct": 30000000,
+        "bhNLD": 0,
+        "giamTru": 0,
+        "tax": 0,
+        "net": 30000000
+       },
+       "diffs": {},
+       "reasons": []
+      }
+     },
+     {
+      "name": "Trần Thị Bình",
+      "contract": "xdth",
+      "k": {
+       "days": 22,
+       "leave": 0,
+       "paid": 22,
+       "main": 12000000,
+       "prodAmt": 0,
+       "ot": 0,
+       "night": 0,
+       "otTotal": 0,
+       "items": {},
+       "allow": 0,
+       "kpi": 0,
+       "comm": 0,
+       "gross": 12000000,
+       "exempt": 0,
+       "otEx": 0,
+       "tnct": 12000000,
+       "bhBase": 12000000,
+       "baseXH": 12000000,
+       "baseTN": 12000000,
+       "nBHXH": 960000,
+       "nBHYT": 180000,
+       "nBHTN": 120000,
+       "bhNLD": 1260000,
+       "dBHXH": 2100000,
+       "dBHYT": 360000,
+       "dBHTN": 120000,
+       "bhDN": 2580000,
+       "kpcd": 240000,
+       "union": 120000,
+       "method": "prog",
+       "giamTru": 15500000,
+       "charity": 0,
+       "tntt": 0,
+       "tax": 0,
+       "note": "",
+       "advance": 0,
+       "ded": 0,
+       "net": 10740000,
+       "deps": 0,
+       "src": "dn",
+       "inc": [],
+       "row": 1,
+       "law": {
+        "gross": 12000000,
+        "tnct": 12000000,
+        "bhNLD": 1260000,
+        "giamTru": 15500000,
+        "tax": 0,
+        "net": 10620000
+       },
+       "diffs": {
+        "net": 120000
+       },
+       "reasons": [
+        "Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "impApplied": {
+  "emps": 11,
+  "pers": [
+   "2026-01",
+   "2026-02"
+  ],
+  "p2": {
+   "locked": true,
+   "src": "import",
+   "n": 5
+  },
+  "lines": 5,
+  "missingId": [
+   "Lê Thử Việc",
+   "Nguyễn Mới Một",
+   "Phạm Dịch Vụ",
+   "Trần Nhiều Nơi"
+  ]
+ },
+ "impAggregate": [
+  [
+   "Nguyễn Mới Một",
+   1,
+   25000000,
+   370000,
+   [
+    "prog"
+   ]
+  ],
+  [
+   "Lê Thử Việc",
+   2,
+   18000000,
+   400000,
+   [
+    "flat",
+    "prog"
+   ]
+  ],
+  [
+   "Trần Nhiều Nơi",
+   1,
+   3000000,
+   300000,
+   [
+    "flat"
+   ]
+  ],
+  [
+   "Phạm Dịch Vụ",
+   1,
+   30000000,
+   0,
+   [
+    "none"
+   ]
+  ],
+  [
+   "Trần Thị Bình",
+   1,
+   12000000,
+   0,
+   [
+    "prog"
+   ]
+  ]
+ ],
+ "impView": "<div class=\"kpi\">\n    <div>Số người<b>5</b></div><div>Tổng thu nhập<b>55.000.000</b></div><div>BH NLĐ đóng<b>2.310.000</b></div>\n    <div>Thuế TNCN (DN)<b>700.000</b></div><div>Thuế theo luật<b style=\"\">700.000</b></div><div>Thực lĩnh<b>51.990.000</b></div></div>\n  <div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Bảng lương tháng 02/2026 <span class=\"tag w\">Đã chốt</span> <span class=\"tag\">Nhập từ file DN</span></h3>\n    <button class=\"btn\" onclick=\"exportPayroll()\">Xuất Excel</button><button class=\"btn red\" onclick=\"deletePayroll()\">Xóa kỳ</button></div>\n    <p class=\"note\">Số liệu giữ nguyên như file <b>thu.xlsx</b>. Muốn sửa: sửa file rồi nhập lại (tab Nhập &amp; kiểm tra mẫu DN). Cột <b>Lệch</b> = số DN − số tính theo luật hiện hành (đỏ khi lệch quá 1.000 đ); rê chuột vào ô ghi chú để xem nguyên nhân. <b>1</b> người có chênh lệch.</p>\n    <p class=\"note\" style=\"color:#b91c1c\">⚠ 3 nhân viên chưa khai báo MST / số CCCD (Lê Thử Việc, Trần Nhiều Nơi, Phạm Dịch Vụ). Cần khai báo trước khi lập tờ khai và quyết toán. <a href=\"#\" onclick=\"S.tab='emps';render();return false\">Mở danh sách nhân viên</a></p>\n    <div class=\"tw\"><table><thead><tr><th class=\"sticky\">Họ tên</th><th>Loại HĐ</th><th>Công</th>\n      <th>Tăng ca</th><th class=\"grp\">Tổng thu nhập</th><th class=\"grp\">TN chịu thuế</th><th class=\"grp\">Lương đóng BH</th>\n      <th class=\"grp\">BH NLĐ</th><th class=\"grp\">Giảm trừ GC</th><th class=\"grp\">TN tính thuế</th><th class=\"grp\">Thuế TNCN</th><th class=\"grp\">Thực lĩnh</th>\n      <th class=\"grp\">DN đóng BH</th><th>Lệch thuế</th><th>Lệch thực lĩnh</th><th style=\"min-width:220px\">Ghi chú</th></tr></thead><tbody><tr><td class=\"sticky\"><b>Lê Thử Việc</b></td>\n      <td title=\"Thử việc (HĐ thử việc riêng)\"><span class=\"tag\">Khấu trừ 10%</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>4.000.000</b></td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">4.000.000</td><td class=\"n\"><b>400.000</b></td><td class=\"n\"><b>3.600.000</b></td><td class=\"n\">0</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Lê Thử Việc</b></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>6.000.000</b></td><td class=\"n\">6.000.000</td><td class=\"n\">10.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>4.950.000</b></td><td class=\"n\">2.350.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Trần Nhiều Nơi</b></td>\n      <td title=\"HĐLĐ làm nhiều nơi (đã đóng BH nơi khác)\"><span class=\"tag\">Khấu trừ 10%</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>3.000.000</b></td><td class=\"n\">3.000.000</td><td class=\"n\">10.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">3.000.000</td><td class=\"n\"><b>300.000</b></td><td class=\"n\"><b>2.700.000</b></td><td class=\"n\">50.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Phạm Dịch Vụ</b></td>\n      <td title=\"HĐ dịch vụ – cá nhân kinh doanh (cam kết DT &lt; 1 tỷ)\"><span class=\"tag\">Không khấu trừ</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>30.000.000</b></td><td class=\"n\">30.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>30.000.000</b></td><td class=\"n\">0</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Trần Thị Bình</b><br><small style=\"color:#888\">Kế toán</small></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>12.000.000</b></td><td class=\"n\">12.000.000</td><td class=\"n\">12.000.000</td><td class=\"n\">1.260.000</td><td class=\"n\">15.500.000</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>10.740.000</b></td><td class=\"n\">2.820.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"background:#fee2e2;color:#991b1b\" title=\"DN 10.740.000 • luật 10.620.000\">120.000</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)\">Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)</td></tr><tr class=\"tot\"><td class=\"sticky\">Cộng</td><td></td><td></td>\n    <td class=\"n\">0</td><td class=\"n\">55.000.000</td><td class=\"n\">55.000.000</td><td class=\"n\">32.000.000</td><td class=\"n\">2.310.000</td><td class=\"n\">31.000.000</td>\n    <td class=\"n\">7.000.000</td><td class=\"n\">700.000</td><td class=\"n\">51.990.000</td><td class=\"n\">5.220.000</td>\n    <td class=\"n\">0</td><td class=\"n\">120.000</td><td></td></tr></tbody></table></div></div>",
+ "crossCheckImp": {
+  "pers": [
+   "2026-01",
+   "2026-02"
+  ],
+  "n": {
+   "ok": 13,
+   "warn": 2,
+   "err": 1
+  },
+  "items": [
+   [
+    "Công thức từng dòng",
+    "TN chịu thuế ≤ Tổng thu nhập",
+    "ok",
+    "7 dòng đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Thực lĩnh = Tổng TN − BH NLĐ − đoàn phí − thuế − tạm ứng − khấu trừ",
+    "err",
+    "1 dòng không khớp",
+    1
+   ],
+   [
+    "Công thức từng dòng",
+    "Lũy tiến: TN tính thuế = TNCT − BH − giảm trừ GC − từ thiện",
+    "ok",
+    "3 dòng lũy tiến đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Lũy tiến: Thuế = biểu lũy tiến (TN tính thuế)",
+    "ok",
+    "3 dòng lũy tiến đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Khấu trừ 10%: Thuế = 10% × TNCT",
+    "ok",
+    "2 dòng khấu trừ đúng",
+    0
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Cộng 12 tháng bảng lương = cộng theo từng nhân viên (Thu nhập NV, QTT)",
+    "ok",
+    "Khớp: tổng TN 88.000.000, thuế 1.070.000",
+    0
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Cộng 4 quý (báo cáo thuế quý) = cả năm",
+    "ok",
+    "Khớp",
+    1
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Báo cáo thuế theo nhóm (lũy tiến + 10% + không cư trú + không khấu trừ) = tổng",
+    "ok",
+    "Khớp",
+    3
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Dữ liệu quyết toán: 05-1 (lũy tiến) + 05-2 (10%, không cư trú) = tổng năm",
+    "ok",
+    "Khớp: 3 người lũy tiến, 2 người khấu trừ khác",
+    0
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Số người có thu nhập",
+    "ok",
+    "5 người trong báo cáo, 5 người trên bảng lương",
+    0
+   ],
+   [
+    "Số DN so với luật (kỳ nhập file)",
+    "Thuế, thực lĩnh trên file DN so với tính theo luật",
+    "warn",
+    "2/7 dòng lệch · thuế DN thấp hơn luật 800.000",
+    2
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "MST/CCCD của người có thu nhập (cần cho quyết toán)",
+    "warn",
+    "4 người chưa khai",
+    4
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "MST/CCCD không trùng giữa các nhân viên",
+    "ok",
+    "Không trùng",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "Dòng bảng lương có hồ sơ nhân viên",
+    "ok",
+    "Đủ hồ sơ",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "Kỳ lương liên tục từ tháng 1",
+    "ok",
+    "Đủ 2 tháng (01/2026 – 02/2026)",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "Kỳ đã chốt",
+    "ok",
+    "Cả 2 kỳ đã chốt",
+    0
+   ]
+  ]
+ },
+ "incYearImp": [
+  [
+   "2026-01",
+   true,
+   [
+    [
+     "thuviec",
+     8000000,
+     0
+    ]
+   ]
+  ],
+  [
+   "2026-02",
+   true,
+   [
+    [
+     "thuviec",
+     4000000,
+     400000
+    ],
+    [
+     "xdth",
+     6000000,
+     0
+    ]
+   ]
+  ]
+ ],
+ "incViewImp": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Thu nhập theo nhân viên – năm 2026</h3>\n      <button class=\"btn\" onclick=\"incGo(-1)\" disabled title=\"Nhân viên trước\">◀</button>\n      <select id=\"incSel\" class=\"incsel\"><option value=\"scp12uq\" selected>Lê Thử Việc</option><option value=\"7isp2y3\" >Nguyễn Mới Một</option><option value=\"udt2ule\" >Phạm Dịch Vụ</option><option value=\"vd7o7ax\" >Trần Nhiều Nơi</option><option value=\"qmack0k\" >Trần Thị Bình – 079190002345</option><option value=\"kvihk42\" >Đỗ Minh Phúc – 079088006789 (không có TN năm 2026)</option><option value=\"6x3r4f4\" >Hoàng Văn Em – 079200005678 (không có TN năm 2026)</option><option value=\"c5pof1n\" >Lê Văn Cường – 079095003456 (không có TN năm 2026)</option><option value=\"tshga4r\" >Nguyễn Văn An – 079085001234 (không có TN năm 2026)</option><option value=\"skw0k1i\" >Phạm Thị Dung – 079198004567 (không có TN năm 2026)</option><option value=\"8eyefsn\" >Võ Thị Giang – 079092007890 (không có TN năm 2026)</option></select>\n      <button class=\"btn\" onclick=\"incGo(1)\"  title=\"Nhân viên sau\">▶</button>\n      <button class=\"btn\" onclick=\"exportIncome()\">Xuất Excel</button></div>\n    <p class=\"note\">Lê Thử Việc · MST/CCCD: chưa khai ·  · Số liệu lấy từ bảng lương từng kỳ (kỳ đã chốt lấy đúng số đã chốt), cùng nguồn với Báo cáo thuế và Quyết toán năm. Đổi năm bằng ô Kỳ lương phía trên.</p>\n    <div class=\"kpi\"><div>Số tháng có thu nhập<b>2</b></div><div>Tổng thu nhập<b>18.000.000</b></div><div>TN chịu thuế<b>18.000.000</b></div><div>Thuế TNCN đã khấu trừ<b>400.000</b></div><div>Thực lĩnh<b>16.550.000</b></div></div>\n    <div class=\"tw\"><table class=\"inc\"><thead><tr><th>Tháng</th><th>Loại HĐ</th><th>Tổng thu nhập</th><th>Miễn thuế</th><th>TN chịu thuế</th><th>BH NLĐ</th><th>Giảm trừ GC</th><th>TN tính thuế</th><th>Thuế TNCN</th><th>Thực lĩnh</th></tr></thead>\n    <tbody><tr><td>01/2026</td><td>Thử việc (HĐ thử việc riêng) <span class=\"tag w\" title=\"Thuế tính theo luật: 800.000\">lệch luật</span></td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td></tr><tr><td>02/2026</td><td>Thử việc (HĐ thử việc riêng)</td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">4.000.000</td><td class=\"n\">400.000</td><td class=\"n\">3.600.000</td></tr><tr><td></td><td>HĐLĐ xác định thời hạn (≥ 3 tháng)</td><td class=\"n\">6.000.000</td><td class=\"n\">0</td><td class=\"n\">6.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">4.950.000</td></tr><tr class=\"mu0\"><td>03/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"sub\"><td colspan=\"2\">Cộng quý I</td><td class=\"n\">18.000.000</td><td class=\"n\">0</td><td class=\"n\">18.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td><td class=\"n\">12.000.000</td><td class=\"n\">400.000</td><td class=\"n\">16.550.000</td></tr><tr class=\"mu0\"><td>04/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>05/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>06/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>07/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>08/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>09/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>10/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>11/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>12/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"tot\"><td colspan=\"2\">Cả năm 2026</td><td class=\"n\">18.000.000</td><td class=\"n\">0</td><td class=\"n\">18.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td><td class=\"n\">12.000.000</td><td class=\"n\">400.000</td><td class=\"n\">16.550.000</td></tr></tbody></table></div></div>",
+ "crossCheck": {
+  "pers": [
+   "2026-03",
+   "2026-06",
+   "2026-07",
+   "2026-12"
+  ],
+  "n": {
+   "ok": 13,
+   "warn": 2,
+   "err": 0
+  },
+  "items": [
+   [
+    "Công thức từng dòng",
+    "TN chịu thuế ≤ Tổng thu nhập",
+    "ok",
+    "28 dòng đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Thực lĩnh = Tổng TN − BH NLĐ − đoàn phí − thuế − tạm ứng − khấu trừ",
+    "ok",
+    "28 dòng đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Lũy tiến: TN tính thuế = TNCT − BH − giảm trừ GC − từ thiện",
+    "ok",
+    "20 dòng lũy tiến đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Lũy tiến: Thuế = biểu lũy tiến (TN tính thuế)",
+    "ok",
+    "20 dòng lũy tiến đúng",
+    0
+   ],
+   [
+    "Công thức từng dòng",
+    "Khấu trừ 10%: Thuế = 10% × TNCT",
+    "ok",
+    "8 dòng khấu trừ đúng",
+    0
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Cộng 12 tháng bảng lương = cộng theo từng nhân viên (Thu nhập NV, QTT)",
+    "ok",
+    "Khớp: tổng TN 458.306.440, thuế 9.189.920",
+    0
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Cộng 4 quý (báo cáo thuế quý) = cả năm",
+    "ok",
+    "Khớp",
+    4
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Báo cáo thuế theo nhóm (lũy tiến + 10% + không cư trú + không khấu trừ) = tổng",
+    "ok",
+    "Khớp",
+    2
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Dữ liệu quyết toán: 05-1 (lũy tiến) + 05-2 (10%, không cư trú) = tổng năm",
+    "ok",
+    "Khớp: 5 người lũy tiến, 2 người khấu trừ khác",
+    0
+   ],
+   [
+    "Khớp số giữa các báo cáo",
+    "Số người có thu nhập",
+    "ok",
+    "7 người trong báo cáo, 7 người trên bảng lương",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "MST/CCCD của người có thu nhập (cần cho quyết toán)",
+    "ok",
+    "7 người đã khai",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "MST/CCCD không trùng giữa các nhân viên",
+    "ok",
+    "Không trùng",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "Dòng bảng lương có hồ sơ nhân viên",
+    "ok",
+    "Đủ hồ sơ",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "Kỳ lương liên tục từ tháng 1",
+    "warn",
+    "Thiếu 8 tháng: 01/2026, 02/2026, 04/2026, 05/2026, 08/2026, 09/2026, 10/2026, 11/2026",
+    0
+   ],
+   [
+    "Hồ sơ & kỳ lương",
+    "Kỳ đã chốt",
+    "warn",
+    "4 kỳ chưa chốt (số còn thay đổi khi sửa hồ sơ NV): 03/2026, 06/2026, 07/2026, 12/2026",
+    0
+   ]
+  ]
+ },
+ "incSum": {
+  "gross": 161430770,
+  "exempt": 3860000,
+  "tnct": 157570770,
+  "bhNLD": 13860000,
+  "giamTru": 111600000,
+  "tntt": 32110770,
+  "tax": 1605538,
+  "net": 145965232
+ }
 }

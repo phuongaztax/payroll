@@ -24,6 +24,7 @@ function vImport(v, c){
     }));
     h += `</tbody></table></div>
     <div class="bar" style="margin-top:10px"><button class="btn pri" onclick="impRun()">2. Tính lại & đối chiếu</button>
+    <button class="btn pri" onclick="impPreview()" title="Ghi số liệu của DN thành kỳ lương đã chốt (file có cột Tháng → nhiều kỳ)">Nhập vào bảng lương (giữ số DN)</button>
     <span class="note">Dung sai làm tròn: <input id="tol" value="${m0(S.tol??1000)}" style="width:80px;border:1px solid var(--line);border-radius:5px;padding:3px 6px"> đ</span></div>`;
   }
   h += `</div>`;

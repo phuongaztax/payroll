@@ -23,7 +23,7 @@ function impRun(){
   render(); toast('Đã đối chiếu '+list.length+' người');
 }
 function impCalc(c, P0, s, p, minW){
-  const emp = findEmp(c, P0.code, P0.name);
+  const emp = P0.emp || findEmp(c, P0.code, P0.name);   // P0.emp: NV tạm khi nhập file (chưa có trong danh sách)
   const method = emp ? contractTax(emp) : 'prog';
   const sal = P0.sal; const pmv = {}; const reasons = [];
   let grossS=0, exS=0, bhBase=0, bhxh=0, bhyt=0, bhtn=0, union=0, gt=0, tnctS=0;
@@ -58,8 +58,8 @@ function impCalc(c, P0, s, p, minW){
     tnttS = Math.max(0, tnctS - bhTotal - gt - charity); taxS = R(progTax(tnttS));
     tnttAll = Math.max(0, tnctS + tnctB - bhTotal - gt - charity); taxAll = R(progTax(tnttAll));
   } else if(method==='flat'){
-    taxS = (emp && emp.commit08) || grossS < p.vangLai ? 0 : R(tnctS*s.flat/100);
-    taxAll = taxS + P0.bonus.reduce((a,b)=>a + ((emp&&emp.commit08)||b.g<p.vangLai ? 0 : R(Math.max(0,b.g-b.ex)*s.flat/100)), 0);
+    taxS = (emp && emp.commit08) || grossS < flatMin(emp, p) ? 0 : R(tnctS*s.flat/100);
+    taxAll = taxS + P0.bonus.reduce((a,b)=>a + ((emp&&emp.commit08)||b.g<flatMin(emp, p) ? 0 : R(Math.max(0,b.g-b.ex)*s.flat/100)), 0);
     tnttS = tnctS; tnttAll = tnctS + tnctB;
   } else if(method==='nonres'){ taxS = R(tnctS*s.nonres/100); taxAll = R((tnctS+tnctB)*s.nonres/100); tnttS = tnctS; tnttAll = tnctS+tnctB; }
   const taxB = taxAll - taxS;

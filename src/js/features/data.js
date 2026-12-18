@@ -8,8 +8,8 @@ function vData(v){
     <p class="note">Dữ liệu được lưu ngay trên trình duyệt của máy này. Hãy sao lưu định kỳ ra file để không mất dữ liệu khi xóa lịch sử trình duyệt hoặc chuyển sang máy khác.</p>
     <div class="bar"><button class="btn pri" onclick="backup()">Tải file sao lưu (.json)</button>
     <label class="btn">Khôi phục từ file<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label>
-    <button class="btn" onclick="addSample()">Thêm công ty mẫu để dùng thử</button>
-    <button class="btn red" onclick="wipe()">Xóa toàn bộ dữ liệu</button></div></div>
+    <button class="btn" onclick="addSample()">Thêm công ty mẫu để dùng thử</button>${isAdmin()?`
+    <button class="btn red" onclick="wipe()">Xóa toàn bộ dữ liệu</button>`:''}</div></div>
     <div class="card"><h3>Hướng dẫn nhanh</h3><ol class="note" style="font-size:13px">
     <li><b>Thiết lập công ty</b>: nhập tên, MST, vùng, ngày công chuẩn; khai danh mục phụ cấp (tính BH hay không, miễn thuế hay không) và đơn giá sản phẩm.</li>
     <li><b>Nhân viên</b>: thêm tay hoặc nhập từ Excel. Chọn loại HĐ (tự quyết định BH và cách tính thuế), hình thức lương, NPT, làm nhiều nơi, cam kết 08…</li>
@@ -27,4 +27,4 @@ function restore(inp){
   rd.readAsText(f);
 }
 function addSample(){ const c = sampleCompany(); S.companies.push(c); S.cur = c.id; S.per='2026-12'; S.tab='payroll'; render(); }
-function wipe(){ if(prompt('Gõ XOA để xóa toàn bộ dữ liệu')!=='XOA') return; S = {settings:defSettings(), companies:[], cur:null, per:S.per, tab:'company'}; render(); }
+function wipe(){ if(!needAdmin()) return; if(prompt('Gõ XOA để xóa toàn bộ dữ liệu')!=='XOA') return; S = {settings:defSettings(), companies:[], cur:null, per:S.per, tab:'company'}; render(); }

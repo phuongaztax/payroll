@@ -61,7 +61,7 @@ function impExportFormula(){
           const lims = [0], rates = []; let prevR = 0;
           s.brackets.forEach(([lim, rate], i) => { rates.push((rate - prevR)/100); prevR = rate; if(lim>0 && i<s.brackets.length-1) lims.push(lim); });
           fTax = `ROUND(SUMPRODUCT((${tnttU}>{${lims.join(';')}})*(${tnttU}-{${lims.join(';')}})*{${rates.slice(0,lims.length).join(';')}}),0)`;
-        } else if(X.method==='flat') fTax = (e && e.commit08) ? '0' : `IF(${grossU}>=${p.vangLai},ROUND(${tnctU}*${s.flat/100},0),0)`;
+        } else if(X.method==='flat') fTax = (e && e.commit08) ? '0' : `IF(${grossU}>=${flatMin(e, p)},ROUND(${tnctU}*${s.flat/100},0),0)`;
         else if(X.method==='nonres') fTax = `ROUND(${tnctU}*${s.nonres/100},0)`; else fTax = '0';
         put('o_tax', fTax, X.pm.tax);
         const minus = [bhU, ref('o_union')||(X.pm.union?fUnion:null), ref('o_tax')||`(${fTax})`, ...t.cols.filter(x=>['advance','dedOther'].includes(x.role)).map(x=>A(x,r))].filter(Boolean);

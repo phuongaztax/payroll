@@ -4,10 +4,11 @@
  */
 /* ================= TAB BÁO CÁO ================= */
 function aggregate(c, pers){
-  const map = {};
+  const map = {}, seen = {};
   pers.forEach(per => payrollLines(c, per).forEach(L => {
     const id = L.emp.id; const a = map[id] = map[id] || {emp:L.emp, months:0, gross:0, exempt:0, tnct:0, bhNLD:0, giamTru:0, charity:0, tax:0, net:0, maxDeps:0, methods:new Set(), bhDN:0, kpcd:0, flatTnct:0, progTnct:0};
-    a.emp = L.emp; const k = L.k; a.months++;
+    a.emp = L.emp; const k = L.k;
+    if(!seen[id+'|'+per]){ seen[id+'|'+per] = 1; a.months++; }   // 1 tháng có thể có nhiều dòng (đổi HĐ giữa tháng, bảng thưởng riêng)
     ['gross','exempt','tnct','bhNLD','giamTru','charity','tax','net','bhDN','kpcd'].forEach(f=>a[f]+=k[f]||0);
     if(k.method==='prog'){ a.maxDeps = Math.max(a.maxDeps, k.deps||0); a.progTnct += k.tnct; } else a.flatTnct += k.tnct;
     a.methods.add(k.method);

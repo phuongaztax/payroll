@@ -12,6 +12,8 @@ Phần mềm lập bảng lương – BHXH – thuế TNCN (luật VN 2026) cho 
 | `npm run serve` | Máy chủ local: http://localhost:5173/src/index.html (bản build: `/dist/Bang_luong_AZ.html`) |
 | Mở `src/index.html` trong trình duyệt | Chạy bản phát triển (nhiều file, mở bằng `file://` vẫn chạy) |
 
+Máy chủ đăng nhập (chỉ dùng khi triển khai lên VPS, thư mục `server/`, Node ESM + PostgreSQL, có `node_modules` riêng): `cd server && npm test` (phần luồng HTTP cần `TEST_DATABASE_URL` trỏ tới DB test trống). Máy chủ chèn `window.__PAY` vào app; `src/js/ui/session.js` đọc nó để ẩn chức năng theo vai trò. Không có máy chủ thì app coi như quản trị.
+
 Hook `.claude/hooks/after-edit.js` **tự chạy test + build** sau mỗi lần Edit/Write vào `src/`, `tests/`, `scripts/`. Hook báo lỗi thì sửa ngay trước khi làm tiếp.
 
 ## Kiến trúc
@@ -47,6 +49,7 @@ Hook `.claude/hooks/after-edit.js` **tự chạy test + build** sau mỗi lần 
 | Nhân viên (form, nhập/xuất Excel) | `src/js/features/employees.js` |
 | Phiếu lương | `src/js/features/slips.js` |
 | Báo cáo thuế, quyết toán năm | `src/js/features/reports.js` |
+| Màn "Chọn công ty để làm việc" (danh sách khách hàng, mở khi khởi động, nút ☰ Khách hàng) | `src/js/features/clients.js` |
 | Thiết lập công ty, danh mục khoản, sản phẩm | `src/js/features/company.js` |
 | Tab Tham số luật | `src/js/features/settings.js` |
 | Sao lưu, khôi phục, xóa dữ liệu | `src/js/features/data.js` |

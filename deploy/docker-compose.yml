@@ -1,5 +1,6 @@
 # Bảng Lương AZ – triển khai trên VPS (thư mục /opt/payroll)
-# Gồm: web tĩnh (nginx phục vụ dist/) + PostgreSQL. Bí mật nằm trong .env (không commit).
+# Gồm: nginx (cổng vào) → app (Node: đăng nhập + phục vụ www/Bang_luong_AZ.html) → PostgreSQL (tài khoản, phiên).
+# Bí mật nằm trong .env (không commit).
 name: payroll
 
 services:
@@ -8,13 +9,40 @@ services:
     container_name: payroll-web
     restart: unless-stopped
     volumes:
-      - ./www:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [app]
     ports:
       - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8090}:80"
     mem_limit: 64m
     # Ưu tiên payroll trên VPS dùng chung: hết RAM thì hệ thống tắt container khác trước
     oom_score_adj: -500
+    cpu_shares: 2048
+    networks: [payroll]
+
+  app:
+    build: ./server
+    image: payroll-app
+    container_name: payroll-app
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-payroll}
+      HOST: 0.0.0.0
+      PORT: 3000
+      APP_HTML: /app/www/Bang_luong_AZ.html
+      TRUST_PROXY: "1"
+      # Lần đầu (DB chưa có tài khoản): tạo chủ sở hữu, mật khẩu tạm in trong: docker compose logs app
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./www:/app/www:ro
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 128m
+    oom_score_adj: -600
     cpu_shares: 2048
     networks: [payroll]
 

@@ -4,3 +4,4 @@ node_modules/
 .env
 deploy/.env
 *.local.md
+mau/

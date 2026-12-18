@@ -7,6 +7,15 @@ function P(per){
   let p = ps[0]; ps.forEach(x => { if(x.from <= per) p = x; }); return p;
 }
 function contractTax(e){ return e.taxMethod && e.taxMethod!=='auto' ? e.taxMethod : CONTRACTS[e.contract].tax; }
+/* Ngưỡng khấu trừ 10% của NV (loại HĐ noMin: khấu trừ mọi khoản) */
+function flatMin(e, p){ return e && CONTRACTS[e.contract] && CONTRACTS[e.contract].noMin ? 0 : p.vangLai; }
+/* Mã loại HĐ trong file DN (HDLD, HDLD2, CTV…) → khóa CONTRACTS; không nhận ra → null */
+function contractOf(v){
+  const n = nz(v); if(!n) return null;
+  if(CONTRACTS[n]) return n;
+  const k = Object.keys(CONTRACT_CODES).sort((a,b)=>b.length-a.length).find(x => n===x || n.replace(/\s/g,'')===x || (x.length>4 && n.includes(x)));
+  return k ? CONTRACT_CODES[k] : null;
+}
 function activeIn(e, per){
   if(e.active===false) return false;
   const st = per+'-01', last = per+'-31';

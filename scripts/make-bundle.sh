@@ -10,9 +10,11 @@ OUT=${BUNDLE_DIR:-/d/VideWeb02/backup/payroll}
 [ "${1:-}" = --with-db ] && bash deploy/backup-db.sh
 
 npm run check
+(cd server && npm test)
 TS=$(date +%Y%m%d-%H%M); STAGE=$(mktemp -d)/payroll
-mkdir -p "$STAGE/www" "$STAGE/db-backup" "$OUT"
+mkdir -p "$STAGE/www" "$STAGE/db-backup" "$STAGE/server" "$OUT"
 cp dist/Bang_luong_AZ.html "$STAGE/www/"
+(cd server && cp -r Dockerfile .dockerignore package.json package-lock.json src scripts public "$STAGE/server/")
 cp deploy/docker-compose.yml deploy/nginx.conf deploy/setup-server.sh deploy/.env "$STAGE/"
 cp deploy/HUONG-DAN.md "$STAGE/"
 LAST=$(ls -1t "$OUT"/db/*.sql.gz 2>/dev/null | head -1 || true)

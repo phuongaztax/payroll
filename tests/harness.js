@@ -132,7 +132,7 @@ function collect(env){
   S.per = '2026-12';
   out.views = {};
   TABS.forEach(([k]) => { S.tab = k; render(); out.views[k] = document.querySelector('#view').innerHTML; });
-  out.header = { co: document.querySelector('#selCo').innerHTML, tabs: document.querySelector('#tabs').innerHTML };
+  out.header = { ctx: [document.querySelector('#ctxName').textContent, document.querySelector('#ctxMst').textContent], tabs: document.querySelector('#tabs').innerHTML };
   out.slip = slipHTML(c, payrollLines(c, '2026-12')[0]);
 
   // ---- 9. Thao tác: chốt / mở chốt / chép kỳ trước / đồng bộ chấm công
@@ -142,6 +142,57 @@ function collect(env){
   S.per = '2027-01'; createPayroll(true); out.copied = byName(payrollLines(c, '2027-01'));
   S.per = '2026-12'; syncTimesheet(false); out.synced = byName(payrollLines(c, '2026-12'));
   out.saved = JSON.parse(localStorage.getItem(LS)).companies.length;
+
+  // ---- 10. Loại HĐ mới: làm nhiều nơi (DN chỉ đóng TNLĐ-BNN, 10% không ngưỡng), HĐ dịch vụ cá nhân KD (không khấu trừ)
+  const e1 = c.employees[1], bak1 = clone(e1), r1 = rows12[e1.id] || {};
+  out.newContracts = {};
+  [['nhieunoi', '2026-12'], ['nhieunoi', '2026-03'], ['dvcn', '2026-12']].forEach(([ct, per]) => {
+    e1.contract = ct; e1.taxMethod = 'auto'; e1.joinBH = false;
+    const k = calc(c, e1, r1, per);
+    out.newContracts[ct + '_' + per] = {method:k.method, tax:k.tax, tntt:k.tntt, bhNLD:k.bhNLD, dBHXH:k.dBHXH, bhDN:k.bhDN, net:k.net, note:k.note};
+  });
+  e1.contract = 'nhieunoi'; out.newContracts.smallFlat = calc(c, e1, {khoan:1000000}, '2026-12').tax;
+  Object.keys(e1).forEach(k => delete e1[k]); Object.assign(e1, bak1);
+  out.contractOf = ['HDLD', 'hdld2', 'HĐLĐ', 'HDTV', 'CTV', 'DVCN', 'Thử việc', 'xdth', 'abc', ''].map(contractOf);
+  out.flatMin = [flatMin({contract:'ctv'}, P('2026-12')), flatMin({contract:'nhieunoi'}, P('2026-12')), flatMin(null, P('2026-03'))];
+  out.guessRole2 = ['Tháng', 'Kỳ lương', 'Loại HĐ', 'Tháng 13, thưởng', 'Lương tháng', 'TNCT', 'TNTT', 'BHTNLĐ-BNN 0.5%', 'Trừ lương BH bắt buộc', 'Công đoàn', 'Kinh phí công đoàn'].map(guessRole);
+
+  // ---- 11. Nhập bảng lương nhiều kỳ (giữ số DN)
+  out.monthPer = [3, '03', 'Tháng 3', '3/2025', '03-2026', '2026-11', 13, '', null, 'Đối chiếu'].map(v => impMonthPer(v, 2026));
+  const mkRow = o => Object.assign({r:1, name:'', code:'', month:null, contract:'', base:null, std:null, days:22, leave:0, bhSalary:0, deps:0,
+    incomes:[], ot:0, advance:0, dedOther:0, charity:0, dn:{}}, o);
+  const impRows = [
+    mkRow({month:1, name:'Nguyễn Mới Một', contract:'HDLD', bhSalary:20000000, incomes:[{label:'Thưởng', amt:5000000, tax:'full'}],
+      dn:{main:20000000, gross:25000000, bhxh:1600000, bhyt:300000, bhtn:200000, giamTru:15500000, tnct:25000000, tntt:7400000, tax:370000, net:22530000}}),
+    mkRow({month:1, name:'Lê Thử Việc', contract:'HDTV', dn:{main:8000000, gross:8000000, tnct:8000000, tax:0, net:8000000}}),
+    mkRow({month:2, name:'Lê Thử Việc', contract:'HDTV', dn:{main:4000000, gross:4000000, tnct:4000000, tax:400000, net:3600000}}),
+    mkRow({month:2, name:'Lê Thử Việc', contract:'HDLD', bhSalary:10000000, dn:{main:6000000, gross:6000000, bhxh:800000, bhyt:150000, bhtn:100000, giamTru:15500000, tnct:6000000, tntt:0, tax:0, net:4950000}}),
+    mkRow({month:2, name:'Lê Thử Việc', contract:'HDLD', dn:{main:1, gross:1}}),   // trùng cả loại HĐ → bỏ, báo lại
+    mkRow({month:2, name:'Trần Nhiều Nơi', contract:'HDLD2', bhSalary:10000000, dn:{main:3000000, gross:3000000, tnct:3000000, tax:300000, net:2700000}}),
+    mkRow({month:2, name:'Phạm Dịch Vụ', contract:'DVCN', dn:{main:30000000, gross:30000000, tax:0, net:30000000}}),
+    mkRow({month:'', name:'Đối chiếu tháng 2', dn:{gross:1}}),
+    mkRow({month:2, name:'Trần Thị Bình', code:'079190002345', contract:'HDLD', bhSalary:12000000, dn:{main:12000000, gross:12000000, tax:0, net:10740000}})
+  ];
+  const ic = sampleCompany(); ic.id = 'impco'; ic.payrolls = {}; S.companies.push(ic);
+  const plan = impPlan(ic, impRows, 2026, '2026-12');
+  out.impPlan = {skipped:plan.skipped, newEmps:plan.newEmps.map(e => [e.name, e.contract, e.joinBH, e.selfDeduct, e.start, e.baseSalary, e.bhSalary]),
+    pers:plan.pers.map(x => ({per:x.per, n:x.lines.length, dup:x.dup, exists:x.exists, lawTax:x.lawTax, nDiff:x.nDiff, tot:{gross:x.tot.gross, tax:x.tot.tax, net:x.tot.net, bhNLD:x.tot.bhNLD, bhDN:x.tot.bhDN},
+      lines:x.lines.map(L => ({name:L.emp.name, contract:L.emp.contract, k:L.k}))}))};
+  impApply(ic, plan, 'thu.xlsx');
+  out.impApplied = {emps:ic.employees.length, pers:Object.keys(ic.payrolls), p2:{locked:ic.payrolls['2026-02'].locked, src:ic.payrolls['2026-02'].src, n:ic.payrolls['2026-02'].snap.length},
+    lines:payrollLines(ic, '2026-02').length, missingId:empsMissingId(ic).map(e => e.name).sort()};
+  out.impAggregate = aggregate(ic, periodsInRange('2026-01', '2026-12')).map(a => [a.emp.name, a.months, a.gross, a.tax, [...a.methods].sort()]);
+  S.cur = 'impco'; S.per = '2026-02'; S.tab = 'payroll'; render(); out.impView = document.querySelector('#view').innerHTML;
+
+  // ---- 12. Thu nhập theo NV + đối chiếu chéo (cty mẫu: tính theo luật → khớp; cty nhập file: số DN có lệch cố ý)
+  const ccShort = r => ({pers:r.pers, n:r.n, items:r.items.map(i => [i.grp, i.name, i.st, i.msg, i.det.length])});
+  out.crossCheckImp = ccShort(crossCheck(ic, '2026'));
+  const lv = ic.employees.find(e => e.name === 'Lê Thử Việc');
+  out.incYearImp = incYear(ic, lv.id, '2026').filter(x => x.has || x.lines.length).map(x => [x.per, x.has, x.lines.map(L => [L.emp.contract, L.k.gross, L.k.tax])]);
+  S.cur = 'impco'; S.per = '2026-02'; S.tab = 'income'; S.incEmp = lv.id; render(); out.incViewImp = document.querySelector('#view').innerHTML;
+  S.companies = S.companies.filter(x => x.id !== 'impco'); S.cur = c.id;
+  out.crossCheck = ccShort(crossCheck(c, '2026'));
+  out.incSum = incSum(incYear(c, c.employees[0].id, '2026').flatMap(x => x.lines));
   return JSON.stringify(out);
 })()`));
 }

@@ -13,6 +13,7 @@ function vPayroll(v, c){
       ${c.payrolls[prev] ? `<button class="btn" onclick="createPayroll(true)">Lập và chép số liệu từ tháng ${perLabel(prev)}</button>`:''}</div></div>`;
     return;
   }
+  if(pr.src==='import') return vPayrollImported(v, c, pr);
   getPayroll(c, S.per);
   const locked = pr.locked;
   const lines = payrollLines(c, S.per);

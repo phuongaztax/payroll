@@ -39,13 +39,25 @@ function parseSheet(ws, hOverride){
 }
 function autoCols(ps){
   const firstData = dataRowsRaw(ps, null).slice(0,1)[0];
-  return ps.labels.map((lb, c) => {
+  const cols = ps.labels.map((lb, c) => {
     if(!lb) return {c, label:'', role:'ignore'};
     let g = (ps.subs[c] && guessRole(ps.subs[c])) || guessRole(lb) || {role:'ignore'};
     const sample = firstData!=null ? ps.aoa[firstData][c] : '';
     if(AMOUNT_ROLES.concat(['days','leave','deps','stdDays']).includes(g.role) && sample!=='' && !isNumLike(sample)) g = {role:'ignore'};
     return {c, label:lb, role:g.role, bh:!!g.bh, tax:g.tax||'full', cap:0};
   }).filter(x=>x.label);
+  return dedupBHCols(cols);
+}
+/* Bảng có cả phần DN đóng và NLĐ đóng (vd "BHXH" 17% và "BHXH 8%"): giữ cột ghi tỷ lệ NLĐ, cột kia bỏ qua */
+function dedupBHCols(cols){
+  const nld = S.settings.nld;
+  [['o_bhxh', nld.bhxh], ['o_bhyt', nld.bhyt], ['o_bhtn', nld.bhtn]].forEach(([role, rate]) => {
+    const cs = cols.filter(x=>x.role===role); if(cs.length < 2) return;
+    const rs = String(rate), alt = rs.replace('.', ',');
+    const keep = cs.find(x => { const n = x.label.replace(/\s/g,''); return n.includes(rs+'%') || n.includes(alt+'%'); });
+    if(keep) cs.forEach(x => { if(x!==keep) x.role = 'ignore'; });
+  });
+  return cols;
 }
 function dataRowsRaw(ps, nameCol){
   const out = [];

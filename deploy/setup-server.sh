@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # CHẠY TRÊN VPS, trong thư mục đã giải nén gói (mặc định /opt/payroll).
-# Cài Docker nếu thiếu → khởi động web + PostgreSQL → khôi phục dữ liệu nếu gói có bản sao lưu.
+# Cài Docker nếu thiếu → khởi động web + app (đăng nhập) + PostgreSQL → khôi phục dữ liệu nếu gói có bản sao lưu.
 # Chạy lại nhiều lần vẫn an toàn (không xóa dữ liệu đang có).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -14,7 +14,7 @@ fi
 docker compose version >/dev/null
 
 echo ">> Khởi động container payroll"
-docker compose up -d
+docker compose up -d --build
 for i in $(seq 1 30); do
   [ "$(docker inspect -f '{{.State.Health.Status}}' payroll-db 2>/dev/null)" = healthy ] && break; sleep 2
 done
@@ -30,3 +30,4 @@ fi
 
 docker compose ps
 curl -fsS "http://127.0.0.1:${WEB_PORT:-8090}/health" && echo ">> Web OK: cổng ${WEB_PORT:-8090}"
+docker compose logs app | grep -i "mật khẩu tạm" && echo ">> Đăng nhập lần đầu bằng mật khẩu tạm trên (bắt buộc đổi)" || true

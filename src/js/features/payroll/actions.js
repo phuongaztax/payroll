@@ -15,5 +15,5 @@ function lockPayroll(){
   const c = co(), pr = c.payrolls[S.per];
   pr.snap = payrollLines(c, S.per); pr.locked = true; render(); toast('Đã chốt – số liệu kỳ này được giữ nguyên');
 }
-function unlockPayroll(){ if(!confirm('Mở chốt sẽ tính lại theo hồ sơ NV và tham số hiện tại. Tiếp tục?')) return; const pr = co().payrolls[S.per]; pr.locked=false; delete pr.snap; render(); }
+function unlockPayroll(){ if(co().payrolls[S.per].src==='import'){ alert('Kỳ này nhập từ file của doanh nghiệp (giữ số DN). Muốn sửa: sửa file rồi nhập lại, hoặc xóa kỳ để lập bảng lương mới.'); return; } if(!confirm('Mở chốt sẽ tính lại theo hồ sơ NV và tham số hiện tại. Tiếp tục?')) return; const pr = co().payrolls[S.per]; pr.locked=false; delete pr.snap; render(); }
 function deletePayroll(){ if(!confirm('Xóa toàn bộ bảng lương tháng '+perLabel(S.per)+'?')) return; delete co().payrolls[S.per]; render(); }

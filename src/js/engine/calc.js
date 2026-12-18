@@ -59,6 +59,11 @@ function calc(c, e, r, per){
     dBHTN = baseTN*s.dn.bhtn/100;
     if(c.kpcd) kpcd = baseXH*s.dn.kpcd/100;
     if(e.union) union = Math.min(baseXH*s.unionRate/100, 0.1*p.ref);
+  } else if(CONTRACTS[e.contract] && CONTRACTS[e.contract].tnldOnly && !r.noBH){
+    // Làm nhiều nơi: NLĐ đã đóng BH nơi khác, DN chỉ đóng quỹ TNLĐ-BNN
+    bhBase = pm(e.bhSalary) > 0 ? pm(e.bhSalary) : base;
+    baseXH = Math.min(bhBase, 20*p.ref);
+    dBHXH = baseXH*(+c.tnld||0)/100;
   }
   [nBHXH,nBHYT,nBHTN,dBHXH,dBHYT,dBHTN,kpcd,union] = [nBHXH,nBHYT,nBHTN,dBHXH,dBHYT,dBHTN,kpcd,union].map(R);
   const bhNLD = nBHXH+nBHYT+nBHTN, bhDN = dBHXH+dBHYT+dBHTN;
@@ -72,7 +77,7 @@ function calc(c, e, r, per){
     tax = progTax(tntt);
   } else if(method==='flat'){
     if(e.commit08) note = 'Có cam kết 08';
-    else if(gross >= p.vangLai){ tntt = tnct; tax = tnct*s.flat/100; }
+    else if(gross >= flatMin(e, p)){ tntt = tnct; tax = tnct*s.flat/100; }
     else note = 'Dưới ngưỡng '+m0(p.vangLai);
   } else if(method==='nonres'){ tntt = tnct; tax = tnct*s.nonres/100; }
   tax = R(tax);

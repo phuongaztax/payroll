@@ -1,0 +1,15 @@
+{
+  "name": "bang-luong-az-server",
+  "private": true,
+  "description": "Máy chủ đăng nhập cho Bảng Lương AZ: phục vụ dist/Bang_luong_AZ.html cho người đã đăng nhập, quản lý tài khoản (PostgreSQL)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs",
+    "create-admin": "node scripts/create-admin.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
