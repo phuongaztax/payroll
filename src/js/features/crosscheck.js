@@ -32,12 +32,16 @@ function crossCheck(c, y){
   const netOf = k => k.gross - k.bhNLD - (k.union||0) - k.tax - (k.advance||0) - (k.ded||0);
   chk('Thực lĩnh = Tổng TN − BH NLĐ − đoàn phí − thuế − tạm ứng − khấu trừ', lines.filter(({L}) => Math.abs(L.k.net - netOf(L.k)) > CC_TOL)
     .map(({per, L}) => `${who(per, L)}: thực lĩnh ${m0(L.k.net)}, tính lại ${m0(netOf(L.k))} (lệch ${m0(L.k.net - netOf(L.k))})`), `${lines.length} dòng đúng`);
-  const prog = lines.filter(({L}) => L.k.method === 'prog');
-  const tnttOf = k => Math.max(0, k.tnct - k.bhNLD - k.giamTru - (k.charity||0));
-  chk('Lũy tiến: TN tính thuế = TNCT − BH − giảm trừ GC − từ thiện', prog.filter(({L}) => Math.abs(L.k.tntt - tnttOf(L.k)) > CC_TOL)
-    .map(({per, L}) => `${who(per, L)}: TNTT ${m0(L.k.tntt)}, tính lại ${m0(tnttOf(L.k))}`), `${prog.length} dòng lũy tiến đúng`);
-  chk('Lũy tiến: Thuế = biểu lũy tiến (TN tính thuế)', prog.filter(({L}) => Math.abs(L.k.tax - R(progTax(L.k.tntt))) > CC_TOL)
-    .map(({per, L}) => `${who(per, L)}: thuế ${m0(L.k.tax)}, theo biểu ${m0(R(progTax(L.k.tntt)))}`), `${prog.length} dòng lũy tiến đúng`);
+  // Lũy tiến kiểm theo người-tháng: tháng tách dòng (mốc lương giữa tháng) thì giảm trừ 1 lần, thuế tính trên tổng
+  const pg = {}; lines.filter(({L}) => L.k.method === 'prog').forEach(({per, L}) => {
+    const g = pg[L.emp.id+'|'+per] = pg[L.emp.id+'|'+per] || {per, L, pre:0, tntt:0, tax:0};
+    g.pre += L.k.tnct - L.k.bhNLD - L.k.giamTru - (L.k.charity||0); g.tntt += L.k.tntt; g.tax += L.k.tax;
+  });
+  const prog = Object.values(pg);
+  chk('Lũy tiến: TN tính thuế = TNCT − BH − giảm trừ GC − từ thiện', prog.filter(g => Math.abs(g.tntt - Math.max(0, g.pre)) > CC_TOL)
+    .map(g => `${who(g.per, g.L)}: TNTT ${m0(g.tntt)}, tính lại ${m0(Math.max(0, g.pre))}`), `${prog.length} lượt người-tháng lũy tiến đúng`);
+  chk('Lũy tiến: Thuế = biểu lũy tiến (TN tính thuế)', prog.filter(g => Math.abs(g.tax - R(progTax(g.tntt))) > CC_TOL)
+    .map(g => `${who(g.per, g.L)}: thuế ${m0(g.tax)}, theo biểu ${m0(R(progTax(g.tntt)))}`), `${prog.length} lượt người-tháng lũy tiến đúng`);
   const flat = lines.filter(({L}) => L.k.method === 'flat' && L.k.tax > 0);
   chk(`Khấu trừ ${s.flat}%: Thuế = ${s.flat}% × TNCT`, flat.filter(({L}) => Math.abs(L.k.tax - R(L.k.tnct*s.flat/100)) > CC_TOL)
     .map(({per, L}) => `${who(per, L)}: thuế ${m0(L.k.tax)}, ${s.flat}% TNCT = ${m0(R(L.k.tnct*s.flat/100))}`), `${flat.length} dòng khấu trừ đúng`);

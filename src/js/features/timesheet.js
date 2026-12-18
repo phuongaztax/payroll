@@ -54,7 +54,12 @@ function syncTimesheet(goto){
   let n = 0;
   Object.entries(ts).forEach(([id,row]) => {
     if(!pr.rows[id] || !row.trim()) return;
-    const sm = tsSum(row); const r = pr.rows[id];
+    const sm = tsSum(row), e = c.employees.find(x => x.id === id), segs = e ? empSegs(e, S.per) : [];
+    if(segs.length > 1){   // mốc lương giữa tháng: công từng đoạn lấy đúng các ngày của đoạn
+      segs.forEach(g => { const r = pr.rows[g.key]; if(!r) return; const s2 = tsSum(row.slice(g.d1-1, g.d2)); r.days = s2.days; r.leave = s2.leave; r.noBH = sm.off >= 14; });
+      n++; return;
+    }
+    const r = pr.rows[id];
     r.days = sm.days; r.leave = sm.leave; r.noBH = sm.off >= 14; n++;
   });
   if(goto) S.tab = 'payroll';

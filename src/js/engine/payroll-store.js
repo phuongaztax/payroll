@@ -1,6 +1,7 @@
 /* engine/payroll-store.js
  * Truy xuất bảng lương: lấy/tạo kỳ, dòng tính sẵn (snapshot khi đã chốt), cộng tổng.
- * Phụ thuộc: calc, law, period
+ * NV có mốc lương/HĐ giữa tháng (engine/history.js): mỗi đoạn một dòng, khóa rows: id NV (đoạn đầu), id NV~YYYY-MM-DD (đoạn sau).
+ * Phụ thuộc: calc, law, period, history
  */
 function getPayroll(c, per, create){
   if(!c.payrolls[per] && create){
@@ -8,14 +9,34 @@ function getPayroll(c, per, create){
   }
   const pr = c.payrolls[per];
   if(pr && !pr.locked){
-    c.employees.forEach(e => { if(activeIn(e, per) && !pr.rows[e.id]) pr.rows[e.id] = newRow(c, e, per); });
+    c.employees.forEach(e => {
+      if(!activeIn(e, per)) return;
+      const segs = empSegs(e, per);
+      if(segs.length === 1){ if(!pr.rows[e.id]) pr.rows[e.id] = newRow(c, segs[0].e, per); return; }
+      // Tách đoạn: đoạn sau lấy công chuẩn theo số ngày làm việc, đoạn đầu = phần còn lại
+      let moved = 0;
+      segs.slice(1).forEach(g => { if(pr.rows[g.key]) return; const r = newRow(c, g.e, per); if(g.e.payType !== 'khoan'){ r.days = segStd(c, per, g.d1, g.d2); moved += r.days; } pr.rows[g.key] = r; });
+      if(!pr.rows[e.id]) pr.rows[e.id] = newRow(c, segs[0].e, per);
+      const r0 = pr.rows[e.id]; if(moved && r0.days !== '') r0.days = Math.max(0, pq(r0.days) - moved);
+    });
   }
   return pr;
 }
 function payrollLines(c, per){
   const pr = c.payrolls[per]; if(!pr) return [];
   if(pr.locked && pr.snap) return pr.snap;
-  return c.employees.filter(e => pr.rows[e.id] && activeIn(e, per)).map(e => ({emp:snapEmp(e), r:pr.rows[e.id], k:calc(c, e, pr.rows[e.id], per)}));
+  return c.employees.filter(e => activeIn(e, per)).flatMap(e => {
+    const segs = empSegs(e, per);
+    if(segs.length === 1){ const r = pr.rows[e.id]; return r ? [{emp:snapEmp(segs[0].e), r, k:calc(c, segs[0].e, r, per)}] : []; }
+    const out = []; let prior = null;
+    segs.forEach((g, i) => {
+      const r = pr.rows[g.key]; if(!r) return;
+      const k = calc(c, g.e, r, per, {skipBH: i < segs.length-1, skipFixed: i < segs.length-1, prior});
+      if(k.method === 'prog') prior = {pre:(prior ? prior.pre : 0) + k.tnct - k.bhNLD - k.giamTru - k.charity, tntt:(prior ? prior.tntt : 0) + k.tntt, tax:(prior ? prior.tax : 0) + k.tax};
+      out.push({emp:snapEmp(g.e), r, k, key:g.key, seg:[g.d1, g.d2]});
+    });
+    return out;
+  });
 }
 function snapEmp(e){ return {id:e.id, code:e.code, name:e.name, mst:e.mst, position:e.position, dept:e.dept, contract:e.contract, payType:e.payType, deps:e.deps, bank:e.bank, multiPlace:e.multiPlace}; }
 function sumLines(lines){

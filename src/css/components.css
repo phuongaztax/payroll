@@ -67,3 +67,9 @@ table.inc td.mu{font-style:italic}
 .ubar .urole{font-size:11px;background:rgba(255,255,255,.25);border-radius:10px;padding:2px 8px}
 .ubar a.hbtn{text-decoration:none;font-size:13px;padding:6px 10px}
 .ubar button.hbtn{font-size:13px;padding:6px 10px}
+/* Lịch sử HĐ & lương, nhắc HĐ hết hạn */
+.warnbox{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
+.warnbox a{color:var(--acc);font-weight:600}
+table.hist td{vertical-align:top}
+table.hist .hch{color:#15803d;font-weight:600}
+table.hist .mu{color:var(--mu);font-size:12px}

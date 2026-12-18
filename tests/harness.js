@@ -193,6 +193,28 @@ function collect(env){
   S.companies = S.companies.filter(x => x.id !== 'impco'); S.cur = c.id;
   out.crossCheck = ccShort(crossCheck(c, '2026'));
   out.incSum = incSum(incYear(c, c.employees[0].id, '2026').flatMap(x => x.lines));
+
+  // ---- 13. Lịch sử HĐ & lương: mốc đầu tháng (đổi mức cả tháng), mốc giữa tháng (tách 2 dòng, BH 1 lần, thuế gộp)
+  const hc = sampleCompany(); hc.id = 'histco'; S.companies.push(hc);
+  const ha = hc.employees.find(e => contractTax(e) === 'prog' && e.joinBH), hb = hc.employees.find(e => e !== ha && contractTax(e) === 'prog' && activeIn(e, '2026-06'));
+  const hv = (e, o) => Object.assign(histVals(e), o);
+  const baseA = ha.baseSalary, baseB = hb.baseSalary;
+  ha.hist = [{id:'h0', from:'2000-01-01', kind:'goc', v:histVals(ha)}, {id:'h1', from:'2026-12-16', kind:'qd', no:'QĐ01', v:hv(ha, {baseSalary:baseA + 5000000})}];
+  hb.hist = [{id:'h2', from:'2000-01-01', kind:'goc', v:histVals(hb)}, {id:'h3', from:'2026-07-01', kind:'pl', no:'PL01', v:hv(hb, {baseSalary:baseB + 3000000})},
+    {id:'h4', from:'2026-01-01', kind:'hd', no:'HĐ01', to:'2027-01-10', v:histVals(hb)}];
+  histApplyLatest(ha); histApplyLatest(hb);
+  out.histAt = [ha.baseSalary, empAt(ha, '2026-12-15').baseSalary, empAt(ha, '2026-12-16').baseSalary, empAt(hb, '2026-06-30').baseSalary, empAt(hb, '2026-07-01').baseSalary];
+  out.histSegs = [empSegs(ha, '2026-12').map(g => [g.key, g.d1, g.d2, g.e.baseSalary]), empSegs(ha, '2026-11').map(g => [g.key, g.d1, g.d2]), empSegs(hb, '2026-07').length];
+  out.segStd = [segStd(hc, '2026-12', 1, 15), segStd(hc, '2026-12', 16, 31), segStd({stdMode:'t2t6'}, '2026-12', 16, 31)];
+  out.contractExpiry = [contractExpiry(hb, '2026-12-19', 30), contractExpiry(hb, '2026-11-01', 30), contractExpiry(ha, '2026-12-19', 30)];
+  getPayroll(hc, '2026-12');
+  const hl = payrollLines(hc, '2026-12').filter(L => L.emp.id === ha.id);
+  out.histLines = hl.map(L => [L.key, L.seg, L.r.days, L.k.main, L.k.gross, L.k.bhNLD, L.k.giamTru, L.k.tntt, L.k.tax, L.k.net, L.k.note]);
+  getPayroll(hc, '2026-06', true); getPayroll(hc, '2026-07', true);
+  out.histLinesB = ['2026-06', '2026-07'].map(per => payrollLines(hc, per).filter(L => L.emp.id === hb.id).map(L => [L.k.main, L.k.tax]));
+  S.cur = 'histco'; S.per = '2026-12'; S.tab = 'payroll'; render(); out.histView = document.querySelector('#view').innerHTML.split('<tr').filter(x => x.includes(ha.name)).join('<tr');
+  out.histCheck = ccShort(crossCheck(hc, '2026')).items.filter(i => i[2] === 'err');
+  S.companies = S.companies.filter(x => x.id !== 'histco'); S.cur = c.id;
   return JSON.stringify(out);
 })()`));
 }

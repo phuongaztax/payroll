@@ -3,8 +3,13 @@
  * Phụ thuộc: law, period, utils
  */
 /* ================= TÍNH LƯƠNG ================= */
-function calc(c, e, r, per){
+/* opt (tùy chọn, chỉ dùng khi 1 tháng tách nhiều dòng do mốc lương giữa tháng – xem engine/history.js, payroll-store):
+ *   skipBH: đoạn chưa phải cuối tháng → không tính BH/đoàn phí (BH tính 1 lần ở dòng cuối)
+ *   skipFixed: không tính phụ cấp cố định không theo công (trả 1 lần ở dòng cuối)
+ *   prior: {pre, tntt, tax} của các dòng lũy tiến trước trong tháng → thuế dòng này = thuế(gộp) − thuế đã tính, không giảm trừ GC lần 2 */
+function calc(c, e, r, per, opt){
   const s = S.settings, p = P(per), std = stdOf(c, per);
+  const noBH = !!(r.noBH || (opt && opt.skipBH));
   const days = pq(r.days), leave = pq(r.leave), paid = days + leave;
   const ratio = std ? paid/std : 0;
   const base = pm(e.baseSalary);
@@ -24,6 +29,7 @@ function calc(c, e, r, per){
   const items = {};
   (c.items||[]).forEach(it => {
     let a = it.fixed ? pm((e.allow||{})[it.id]) * (it.prorate ? ratio : 1) : pm((r.vars||{})[it.id]);
+    if(it.fixed && !it.prorate && opt && opt.skipFixed) a = 0;
     if(it.fixed && it.bh) bhAllow += pm((e.allow||{})[it.id]);
     a = R(a); items[it.id] = a;
     if(it.kind==='ded'){ ded += a; return; }
@@ -45,7 +51,7 @@ function calc(c, e, r, per){
   // Bảo hiểm
   let bhBase=0, baseXH=0, baseTN=0, nBHXH=0, nBHYT=0, nBHTN=0, dBHXH=0, dBHYT=0, dBHTN=0, kpcd=0, union=0;
   const minW = p.min[c.region||'I'];
-  if(e.joinBH && !r.noBH){
+  if(e.joinBH && !noBH){
     bhBase = pm(e.bhSalary) > 0 ? pm(e.bhSalary)
       : (e.payType==='hour' ? pm(e.hourRate)*8*std : base + bhAllow);
     if(s.floorMin) bhBase = Math.max(bhBase, minW);
@@ -59,7 +65,7 @@ function calc(c, e, r, per){
     dBHTN = baseTN*s.dn.bhtn/100;
     if(c.kpcd) kpcd = baseXH*s.dn.kpcd/100;
     if(e.union) union = Math.min(baseXH*s.unionRate/100, 0.1*p.ref);
-  } else if(CONTRACTS[e.contract] && CONTRACTS[e.contract].tnldOnly && !r.noBH){
+  } else if(CONTRACTS[e.contract] && CONTRACTS[e.contract].tnldOnly && !noBH){
     // Làm nhiều nơi: NLĐ đã đóng BH nơi khác, DN chỉ đóng quỹ TNLĐ-BNN
     bhBase = pm(e.bhSalary) > 0 ? pm(e.bhSalary) : base;
     baseXH = Math.min(bhBase, 20*p.ref);
@@ -71,7 +77,12 @@ function calc(c, e, r, per){
   const method = contractTax(e);
   let giamTru = 0, tntt = 0, tax = 0, note = '';
   const charity = pm(r.charity);
-  if(method==='prog'){
+  const prior = opt && opt.prior;
+  if(method==='prog' && prior){
+    const T = Math.max(0, prior.pre + tnct - bhNLD - charity);
+    tntt = T - prior.tntt; tax = R(progTax(T)) - prior.tax;
+    note = 'Lũy tiến gộp cả tháng (giảm trừ GC đã tính ở dòng trước)';
+  } else if(method==='prog'){
     giamTru = (e.selfDeduct!==false ? s.selfDed : 0) + pq(e.deps)*s.depDed;
     tntt = Math.max(0, tnct - bhNLD - giamTru - charity);
     tax = progTax(tntt);

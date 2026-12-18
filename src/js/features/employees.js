@@ -1,6 +1,6 @@
 /* features/employees.js
  * Tab Nhân viên: danh sách, form sửa, nhập/xuất Excel.
- * Phụ thuộc: core/defaults, ui/xlsx
+ * Phụ thuộc: core/defaults, engine/history, features/history (openHist), ui/xlsx
  */
 /* ================= TAB NHÂN VIÊN ================= */
 function vEmps(v, c){
@@ -9,7 +9,7 @@ function vEmps(v, c){
     <button class="btn pri" onclick="editEmp()">+ Thêm nhân viên</button>
     <button class="btn" onclick="empTemplate()">Tải mẫu Excel</button>
     <label class="btn">Nhập từ Excel<input type="file" accept=".xlsx,.xls" style="display:none" onchange="importEmps(this)"></label>
-    <button class="btn" onclick="exportEmps()">Xuất danh sách</button></div>
+    <button class="btn" onclick="exportEmps()">Xuất danh sách</button></div>${empExpiryNote(c)}
     <div class="tw"><table><thead><tr><th>#</th><th>Mã NV / CCCD</th><th>Họ tên</th><th>Chức vụ</th><th>Loại hợp đồng</th><th>Hình thức lương</th><th>Lương CB / đơn giá</th>
     ${fixed.map(i=>`<th>${esc(i.name)}</th>`).join('')}<th>Lương đóng BH</th><th>NPT</th><th>Ghi chú</th><th>Trạng thái</th><th></th></tr></thead><tbody>`;
   c.employees.forEach((e,i) => {
@@ -22,10 +22,17 @@ function vEmps(v, c){
       ${fixed.map(it=>`<td class="n">${money((e.allow||{})[it.id])}</td>`).join('')}
       <td class="n">${pm(e.bhSalary)?m0(e.bhSalary):(e.joinBH?'<small>tự động</small>':'–')}</td><td class="c">${e.deps||0}</td>
       <td>${notes.map(x=>`<span class="tag">${x}</span>`).join(' ')}</td><td>${e.active===false?'<span class="tag w">Nghỉ việc</span>':'Đang làm'}</td>
-      <td><button class="btn sm" onclick="editEmp('${e.id}')">Sửa</button> <button class="btn sm red" onclick="delEmp('${e.id}')">Xóa</button></td></tr>`;
+      <td class="nw"><button class="btn sm" onclick="editEmp('${e.id}')">Sửa</button> <button class="btn sm" onclick="openHist('${e.id}')" title="Quá trình HĐ & lương: tăng lương, phụ lục, gia hạn HĐ">Lịch sử${(e.hist||[]).length ? ' ('+(e.hist.length-1)+')' : ''}</button> <button class="btn sm red" onclick="delEmp('${e.id}')">Xóa</button></td></tr>`;
   });
   h += `</tbody></table></div></div>`;
   v.innerHTML = h;
+}
+/* Nhắc HĐ có thời hạn sắp hết (30 ngày) hoặc đã hết – theo mốc HĐ mới nhất trong Lịch sử */
+function empExpiryNote(c){
+  const today = new Date().toISOString().slice(0,10);
+  const list = c.employees.filter(e => e.active !== false).map(e => ({e, x: contractExpiry(e, today, 30)})).filter(o => o.x);
+  if(!list.length) return '';
+  return `<div class="warnbox"><b>Hợp đồng sắp hết hạn / đã hết hạn:</b> ${list.map(({e, x}) => `<a href="#" onclick="openHist('${e.id}');return false">${esc(e.name)}</a> (${x.to.split('-').reverse().join('/')}${x.left < 0 ? ', đã hết '+(-x.left)+' ngày' : ', còn '+x.left+' ngày'})`).join(' · ')}. Ký gia hạn hoặc HĐ mới thì thêm mốc ở <b>Lịch sử</b>.</div>`;
 }
 function editEmp(id){
   const c = co(); const e = id ? c.employees.find(x=>x.id===id) : newEmp();
@@ -52,6 +59,7 @@ function editEmp(id){
     ${inp('deps','Số người phụ thuộc đăng ký tại đây', e.deps||0, 'number')}
     ${ck('selfDeduct','Giảm trừ bản thân tại đơn vị này', e.selfDeduct!==false)}${ck('commit08','Có cam kết 08/CK-TNCN (không khấu trừ 10%)', e.commit08)}
     ${ck('multiPlace','Làm việc nhiều nơi', e.multiPlace)}${ck('active','Đang làm việc', e.active!==false)}</div>
+    ${(e.hist||[]).length ? `<p class="warnbox">Nhân viên này đã có lịch sử HĐ & lương: sửa lương / phụ cấp / loại HĐ ở đây là <b>sửa mốc mới nhất</b>. Tăng lương, ký phụ lục, gia hạn HĐ thì dùng nút <b>Lịch sử</b> để các kỳ trước giữ mức cũ.</p>` : ''}
     <p class="note">Làm nhiều nơi: BHXH, BHTN đóng tại mỗi nơi có HĐLĐ; BHYT chỉ đóng tại nơi có lương cao nhất → bỏ tick "Đóng BHYT tại đơn vị này" nếu nơi khác cao hơn. Giảm trừ gia cảnh bản thân và người phụ thuộc chỉ đăng ký tại một nơi trả thu nhập.</p>
     <div class="bar" style="margin-top:12px"><button type="submit" class="btn pri">Lưu</button><button type="button" class="btn" onclick="closeModal()">Hủy</button></div></form>`);
   const f = $('#ef');
@@ -65,6 +73,7 @@ function editEmp(id){
     ['joinBH','bhyt','union','selfDeduct','commit08','multiPlace','active'].forEach(n => e[n] = g(n).checked);
     e.allow = e.allow||{}; fixed.forEach(it => e.allow[it.id] = pm(g('allow.'+it.id).value));
     if(!e.name){ alert('Nhập họ tên'); return; }
+    if((e.hist||[]).length) histSyncLatest(e);
     if(!id) c.employees.push(e);
     closeModal(); render(); toast('Đã lưu nhân viên');
   });

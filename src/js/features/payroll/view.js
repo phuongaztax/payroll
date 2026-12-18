@@ -46,9 +46,10 @@ function vPayroll(v, c){
   </tr></thead><tbody>`;
   const dis = locked ? 'disabled' : '';
   lines.forEach(L => {
-    const e = L.emp, r = L.r, k = L.k, id = e.id;
+    const e = L.emp, r = L.r, k = L.k, id = L.key || e.id;   // L.key: dòng tách đoạn (mốc lương giữa tháng)
+    const segTxt = L.seg ? `<br><span class="tag w" title="Có mốc thay đổi HĐ/lương trong tháng – xem Lịch sử ở tab Nhân viên">Ngày ${L.seg[0]}–${L.seg[1]}: ${money(e.payType==='hour'?e.hourRate:e.baseSalary)}</span>` : '';
     const inp = (f, val, en=true) => `<input class="${/sales|advance|charity|khoan|vars/.test(f)?'mn':''}" data-id="${id}" data-f="${f}" value="${val===''||val==null?'':esc(fmtIn(val))}" ${(!en||locked)?'disabled':''}>`;
-    h += `<tr data-row="${id}"><td class="sticky" title="${esc(CONTRACTS[e.contract].t)}"><b>${esc(e.name)}</b><br><small style="color:#888">${esc(e.position||'')}</small></td>
+    h += `<tr data-row="${id}"><td class="sticky" title="${esc(CONTRACTS[e.contract].t)}"><b>${esc(e.name)}</b><br><small style="color:#888">${esc(e.position||'')}</small>${segTxt}</td>
       <td><span class="tag">${({month:'Tháng',hour:'Giờ',product:'SP',khoan:'Khoán'})[e.payType]}</span></td>
       <td>${inp('days', r.days)}</td><td>${inp('leave', r.leave)}</td><td>${inp('hours', r.hours, e.payType==='hour')}</td>
       ${prods.map(x=>`<td>${inp('prod.'+x.id, (r.prod||{})[x.id]||'', e.payType==='product')}</td>`).join('')}
@@ -90,15 +91,16 @@ function onRowInput(e){
   else if(['sales','advance','charity'].includes(f)) r[f] = pm(el.value);
   else if(f==='khoan') r.khoan = el.value.trim()==='' ? '' : pm(el.value);
   else r[f] = el.value.trim()==='' ? 0 : pq(el.value);
-  const emp = c.employees.find(x=>x.id===id);
-  const k = calc(c, emp, r, S.per);
-  const tr = document.querySelector(`tr[data-row="${id}"]`);
+  // Tính lại mọi dòng của NV này (tháng tách đoạn: thuế lũy tiến gộp nên dòng kia cũng đổi)
+  const lines = payrollLines(c, S.per), tot = sumLines(lines), empId = id.split('~')[0];
   const fixedItems = c.items.filter(i=>i.kind!=='ded' && i.fixed);
-  const tmp = document.createElement('tbody'); tmp.innerHTML = `<tr>${outCells(k, fixedItems)}</tr>`;
-  const outs = tr.querySelectorAll('td.out, td.net'); const news = tmp.querySelectorAll('td');
-  outs.forEach((td, i) => { if(news[i]) td.outerHTML = news[i].outerHTML; });
+  lines.filter(L => L.emp.id === empId).forEach(L => {
+    const tr = document.querySelector(`tr[data-row="${L.key || L.emp.id}"]`); if(!tr) return;
+    const tmp = document.createElement('tbody'); tmp.innerHTML = `<tr>${outCells(L.k, fixedItems)}</tr>`;
+    const outs = tr.querySelectorAll('td.out, td.net'); const news = tmp.querySelectorAll('td');
+    outs.forEach((td, i) => { if(news[i]) td.outerHTML = news[i].outerHTML; });
+  });
   // cập nhật dòng tổng
-  const lines = payrollLines(c, S.per), tot = sumLines(lines);
   const totTr = document.querySelector('#ptab tr.tot'); const tds = totTr.querySelectorAll('td.n');
   const vals = [tot.main, ...fixedItems.map(i=>tot.items[i.id]||0), tot.otTotal, tot.kpi, tot.comm, tot.gross, tot.bhBase, tot.nBHXH, tot.nBHYT, tot.nBHTN, tot.union, tot.exempt, tot.tnct, tot.giamTru, tot.tntt, tot.tax, tot.net, tot.bhDN, tot.kpcd];
   tds.forEach((td,i)=> td.textContent = m0(vals[i]));
