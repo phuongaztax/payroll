@@ -76,3 +76,5 @@ table.hist .mu{color:var(--mu);font-size:12px}
 /* Tách bảng Lương / Thưởng */
 .bar.seg{gap:6px;align-items:center}
 tr.bonus td{background:#fffbeb}
+/* Tờ khai 05/KK-TNCN */
+table.kk tr.kkb td{font-weight:700;background:#fff7ed}

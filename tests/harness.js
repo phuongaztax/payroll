@@ -206,6 +206,8 @@ function collect(env){
   S.companies = S.companies.filter(x => x.id !== 'impco'); S.cur = c.id;
   out.crossCheck = ccShort(crossCheck(c, '2026'));
   out.incSum = incSum(incYear(c, c.employees[0].id, '2026').flatMap(x => x.lines));
+  out.kk05 = [1,2,3,4].map(q => kk05(c, periodsInRange('2026-' + String(q*3-2).padStart(2,'0'), '2026-' + String(q*3).padStart(2,'0'))));
+  S.rep = {kind:'quarter'}; S.per = '2026-12'; S.tab = 'reports'; render(); out.kk05View = document.querySelector('#view').innerHTML.split('<h3').find(x => x.includes('05/KK')) || ''; S.rep = {};
 
   // ---- 13. Lịch sử HĐ & lương: mốc đầu tháng (đổi mức cả tháng), mốc giữa tháng (tách 2 dòng, BH 1 lần, thuế gộp)
   const hc = sampleCompany(); hc.id = 'histco'; S.companies.push(hc);

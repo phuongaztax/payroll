@@ -6,7 +6,7 @@
  *   4. Kỳ nhập từ bảng lương DN: số DN so với số tính theo luật
  *   5. Hồ sơ nhân viên (MST/CCCD thiếu hoặc trùng) và kỳ lương (thiếu tháng, chưa chốt)
  * crossCheck() thuần (không chạm DOM, có test); openCrossCheck() hiện kết quả trong modal.
- * Phụ thuộc: engine/payroll-store, engine/law (progTax), engine/period, features/reports (aggregate)
+ * Phụ thuộc: engine/payroll-store, engine/law (progTax), engine/period, features/reports (aggregate, kk05)
  */
 const CC_F = [['gross','Tổng thu nhập'],['tnct','TN chịu thuế'],['bhNLD','BH NLĐ'],['tax','Thuế TNCN'],['net','Thực lĩnh']];
 const CC_TOL = 2;   // sai số làm tròn chấp nhận (đồng)
@@ -71,6 +71,12 @@ function crossCheck(c, y){
   const qt = [...q1, ...q2].reduce((a, x) => ({tnct:a.tnct+x.tnct, tax:a.tax+x.tax}), {tnct:0, tax:0});
   const d4 = ccDiff(qt, tMonths).filter(x => /TN chịu thuế|Thuế/.test(x));
   add(G2, 'Dữ liệu quyết toán: 05-1 (lũy tiến) + 05-2 (10%, không cư trú) = tổng năm', d4.length ? 'err' : 'ok', d4.length ? 'Không khớp' : `Khớp: ${q1.length} người lũy tiến, ${q2.length} người khấu trừ khác`, d4);
+  const kq = [1,2,3,4].map(q => kk05(c, periodsInRange(`${y}-${String(q*3-2).padStart(2,'0')}`, `${y}-${String(q*3).padStart(2,'0')}`)));
+  const kT = {tnct: kq.reduce((a, v) => a + v['21'], 0), tax: kq.reduce((a, v) => a + v['29'], 0)};
+  const d5 = ccDiff(kT, tMonths).filter(x => /TN chịu thuế|Thuế/.test(x));
+  const kBad = kq.map((v, i) => v['18'] !== v['19'] + v['20'] || v['26'] > v['21'] + CC_TOL || v['17'] > v['16'] ? `Quý ${i+1}: chỉ tiêu không hợp lệ ([18]=[19]+[20], [26] ≤ [21], [17] ≤ [16])` : '').filter(Boolean);
+  add(G2, 'Tờ khai 05/KK 4 quý: [21] TNCT và [29] thuế cộng lại = cả năm', d5.length || kBad.length ? 'err' : 'ok', d5.length || kBad.length ? 'Không khớp' : 'Khớp',
+    [...d5, ...kBad, ...kq.map((v, i) => v['16'] ? `Quý ${i+1}: [16] ${v['16']} người · [21] ${m0(v['21'])} · [26] ${m0(v['26'])} · [29] ${m0(v['29'])}` : '').filter(Boolean)]);
   const ids = new Set(lines.map(({L}) => L.emp.id));
   add(G2, 'Số người có thu nhập', ids.size === ag.length ? 'ok' : 'err', `${ag.length} người trong báo cáo, ${ids.size} người trên bảng lương`);
 

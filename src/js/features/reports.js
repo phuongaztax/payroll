@@ -15,6 +15,37 @@ function aggregate(c, pers){
   }));
   return Object.values(map);
 }
+/* Chỉ tiêu tờ khai 05/KK-TNCN (TT 80/2021) cho các kỳ pers – gộp mọi dòng (cả bảng thưởng) theo người.
+ * [16] người có thu nhập; [17] cá nhân cư trú có HĐLĐ (KK05_HDLD, kể cả HĐLĐ làm nhiều nơi khấu trừ 10%); [18]-[20] người bị khấu trừ;
+ * [21]-[23] TNCT; [26]-[28] TNCT của người bị khấu trừ trong kỳ; [29]-[31] thuế đã khấu trừ. [24],[25],[32] không theo dõi = 0 */
+const KK05 = [
+  ['16','Tổng số người lao động','Người'],['17','Trong đó: Cá nhân cư trú có hợp đồng lao động','Người'],
+  ['18','Tổng số cá nhân đã khấu trừ thuế [18]=[19]+[20]','Người'],['19','Cá nhân cư trú','Người'],['20','Cá nhân không cư trú','Người'],
+  ['21','Tổng thu nhập chịu thuế trả cho cá nhân [21]=[22]+[23]','VNĐ'],['22','Cá nhân cư trú','VNĐ'],['23','Cá nhân không cư trú','VNĐ'],
+  ['24','Trong đó: TNCT từ tiền phí mua bảo hiểm nhân thọ, bảo hiểm không bắt buộc khác của DN bảo hiểm không thành lập tại Việt Nam','VNĐ'],
+  ['25','Trong đó: TNCT được miễn theo quy định của Hợp đồng dầu khí','VNĐ'],
+  ['26','Tổng TNCT trả cho cá nhân thuộc diện phải khấu trừ thuế [26]=[27]+[28]','VNĐ'],['27','Cá nhân cư trú','VNĐ'],['28','Cá nhân không cư trú','VNĐ'],
+  ['29','Tổng số thuế TNCN đã khấu trừ [29]=[30]+[31]','VNĐ'],['30','Cá nhân cư trú','VNĐ'],['31','Cá nhân không cư trú','VNĐ'],
+  ['32','Trong đó: Thuế đã khấu trừ trên tiền phí mua bảo hiểm nhân thọ, bảo hiểm không bắt buộc khác của DN bảo hiểm không thành lập tại Việt Nam','VNĐ']];
+const KK05_HDLD = ['khongxdth','xdth','duoi3','nhieunoi'];
+function kk05(c, pers){
+  const P0 = {};
+  pers.forEach(per => payrollLines(c, per).forEach(L => {
+    const a = P0[L.emp.id] = P0[L.emp.id] || {gross:0, tnct:0, tax:0, nonres:false, hdld:false};
+    a.gross += L.k.gross; a.tnct += L.k.tnct; a.tax += L.k.tax;
+    if(L.k.method === 'nonres') a.nonres = true; if(KK05_HDLD.includes(L.emp.contract)) a.hdld = true;
+  }));
+  const v = {}; KK05.forEach(([k]) => v[k] = 0);
+  Object.values(P0).forEach(a => {
+    if(a.gross > 0 || a.tnct > 0) v['16']++;
+    if(a.hdld && !a.nonres) v['17']++;
+    const r = a.nonres ? 1 : 0;
+    if(a.tax > 0){ v[r ? '20' : '19']++; v[r ? '28' : '27'] += a.tnct; v[r ? '31' : '30'] += a.tax; }
+    v[r ? '23' : '22'] += a.tnct;
+  });
+  v['18'] = v['19'] + v['20']; v['21'] = v['22'] + v['23']; v['26'] = v['27'] + v['28']; v['29'] = v['30'] + v['31'];
+  return v;
+}
 function vReports(v, c){
   const y = S.per.slice(0,4), q = Math.ceil(+S.per.slice(5)/3);
   S.rep = S.rep || {};
@@ -42,6 +73,7 @@ function vReports(v, c){
     <tr><td>Cá nhân cư trú không HĐ / HĐ dưới 3 tháng / CTV (10%)</td><td class="n">${grp.flat.n}</td><td class="n">${grp.flat.nTax}</td><td class="n">${m0(grp.flat.tnct)}</td><td class="n">${m0(grp.flat.tax)}</td></tr>
     <tr><td>Cá nhân không cư trú (20%)</td><td class="n">${grp.nonres.n}</td><td class="n">${grp.nonres.nTax}</td><td class="n">${m0(grp.nonres.tnct)}</td><td class="n">${m0(grp.nonres.tax)}</td></tr>
     <tr class="tot"><td>Tổng cộng</td><td class="n">${ag.length}</td><td></td><td class="n">${m0(tg.tnct)}</td><td class="n">${m0(tg.tax)}</td></tr></tbody></table></div>
+    ${kind!=='year' ? kk05Table(kk05(c, pers), kind==='quarter' ? `Quý ${q}/${y}` : `Tháng ${perLabel(S.per)}`) : ''}
     <h3 style="margin-top:16px">Bảo hiểm bắt buộc & KPCĐ trong kỳ</h3>
     <div class="kpi"><div>NLĐ đóng<b>${m0(totBH.n)}</b></div><div>DN đóng<b>${m0(totBH.d)}</b></div><div>Tổng nộp BH<b>${m0(totBH.n+totBH.d)}</b></div><div>KPCĐ 2%<b>${m0(totBH.k)}</b></div></div>
     <h3 style="margin-top:6px">Chi tiết theo nhân viên</h3>
@@ -52,13 +84,27 @@ function vReports(v, c){
     <button class="btn pri" onclick="exportQTT('${y}')">Xuất Excel dữ liệu quyết toán ${y}</button></div>`;
   $('#rk').onchange = e => { S.rep.kind = e.target.value; render(); };
 }
+function kk05Table(v, ky){
+  return `<h3 style="margin-top:16px">Tờ khai 05/KK-TNCN – ${ky}</h3>
+    <p class="note">Chỉ tiêu tính từ bảng lương các tháng trong kỳ (gồm cả bảng thưởng), gộp theo từng người. [26] = TNCT của người có bị khấu trừ thuế trong kỳ. [17] đếm cá nhân cư trú ký HĐLĐ (kể cả HĐLĐ làm nhiều nơi), không gồm thử việc, cộng tác viên, HĐ dịch vụ. Các chỉ tiêu bảo hiểm nhân thọ nước ngoài, hợp đồng dầu khí phần mềm không theo dõi (= 0).</p>
+    <div class="tw"><table class="kk"><thead><tr><th>Chỉ tiêu</th><th>Mã</th><th>Đơn vị</th><th>Số người / số tiền</th></tr></thead><tbody>
+    ${KK05.map(([k, t, u]) => `<tr class="${['16','18','21','26','29'].includes(k)?'kkb':''}"><td>${esc(t)}</td><td class="c">[${k}]</td><td class="c">${u}</td><td class="n">${m0(v[k])}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function exportTaxReport(from, to){
   if(!needX()) return; const c = co(); const pers = periodsInRange(from, to);
   const head = ['Kỳ','STT','Họ và tên','CCCD/MST','Loại HĐ','Phương pháp','Tổng thu nhập','Miễn thuế','TN chịu thuế','BH NLĐ','Giảm trừ GC','TN tính thuế','Thuế TNCN','Thực lĩnh'];
   const rows = []; pers.forEach(per => payrollLines(c, per).forEach((L,i) => { const k=L.k; rows.push([perLabel(per), i+1, L.emp.name, L.emp.mst||L.emp.code, CONTRACTS[L.emp.contract].t, TAXM[k.method], k.gross, k.exempt, k.tnct, k.bhNLD, k.giamTru, k.tntt, k.tax, k.net]); }));
   const ws = XLSX.utils.aoa_to_sheet([[c.name.toUpperCase()],[`TỔNG HỢP THU NHẬP VÀ THUẾ TNCN KHẤU TRỪ TỪ ${perLabel(from)} ĐẾN ${perLabel(to)}`],[], head, ...rows]);
   ws['!cols'] = head.map((h,i)=>({wch:i===2?24:i===4||i===5?24:14})); numFmt(ws, 4, 4+rows.length, 6, head.length-1);
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'ThueTNCN'); XLSX.writeFile(wb, `Tong_hop_TNCN_${from}_${to}_${slug(c.name)}.xlsx`);
+  // Sheet 05/KK: chỉ tiêu tờ khai + chi tiết theo người trong kỳ (TNCT, thuế, TNCT thuộc diện khấu trừ)
+  const v = kk05(c, pers), ag = aggregate(c, pers);
+  const kkRows = KK05.map(([k, t, u]) => [t, '['+k+']', u, v[k]]);
+  const det = ag.map((a, i) => [i+1, a.emp.name, a.emp.mst||a.emp.code||'', a.months, a.gross, a.tnct, a.tax, a.tax > 0 ? a.tnct : 0]);
+  const ws2 = XLSX.utils.aoa_to_sheet([[c.name.toUpperCase()+'  –  MST: '+(c.mst||'')], [`CHỈ TIÊU TỜ KHAI 05/KK-TNCN TỪ ${perLabel(from)} ĐẾN ${perLabel(to)}`], [],
+    ['Chỉ tiêu','Mã','Đơn vị','Số người / số tiền'], ...kkRows, [], ['CHI TIẾT THEO NGƯỜI'], ['STT','Họ và tên','MST / CCCD','Số tháng','Tổng thu nhập','TN chịu thuế','Thuế đã khấu trừ','TNCT thuộc diện khấu trừ'], ...det]);
+  ws2['!cols'] = [{wch:60},{wch:24},{wch:16},{wch:18},{wch:16},{wch:16},{wch:16},{wch:18}];
+  numFmt(ws2, 4, 4+kkRows.length, 3, 3); numFmt(ws2, 7+kkRows.length, 7+kkRows.length+det.length, 4, 7);
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws2, '05KK'); XLSX.utils.book_append_sheet(wb, ws, 'ThueTNCN'); XLSX.writeFile(wb, `Tong_hop_TNCN_${from}_${to}_${slug(c.name)}.xlsx`);
 }
 function exportQTT(y){
   if(!needX()) return; const c = co(); const ag = aggregate(c, periodsInRange(y+'-01', y+'-12'));
