@@ -81,6 +81,7 @@ function vReports(v, c){
     ${ag.map(a=>`<tr><td>${esc(a.emp.name)}</td><td>${esc(a.emp.mst||a.emp.code)}</td><td class="c">${a.months}</td><td class="n">${m0(a.gross)}</td><td class="n">${money(a.exempt)}</td><td class="n">${m0(a.tnct)}</td><td class="n">${money(a.bhNLD)}</td><td class="n">${money(a.giamTru)}</td><td class="n">${money(a.tax)}</td><td class="n">${m0(a.net)}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="card"><h3>Dữ liệu quyết toán thuế TNCN năm ${y}</h3>
     <p class="note">Xuất tổng hợp cả năm theo từng người (mã NV = số CCCD = MST) để đưa vào phần mềm Tổng hợp quyết toán TNCN hoặc lập phụ lục 05-1/BK-QTT-TNCN, 05-2/BK-QTT-TNCN. Người có HĐLĐ từ 3 tháng, làm đủ 12 tháng tại đơn vị được đánh dấu có thể ủy quyền quyết toán.</p>
+    ${qttMissingNote(c, y)}
     <button class="btn pri" onclick="exportQTT('${y}')">Xuất Excel dữ liệu quyết toán ${y}</button></div>`;
   $('#rk').onchange = e => { S.rep.kind = e.target.value; render(); };
 }
@@ -89,6 +90,12 @@ function kk05Table(v, ky){
     <p class="note">Chỉ tiêu tính từ bảng lương các tháng trong kỳ (gồm cả bảng thưởng), gộp theo từng người. [26] = TNCT của người có bị khấu trừ thuế trong kỳ. [17] đếm cá nhân cư trú ký HĐLĐ (kể cả HĐLĐ làm nhiều nơi), không gồm thử việc, cộng tác viên, HĐ dịch vụ. Các chỉ tiêu bảo hiểm nhân thọ nước ngoài, hợp đồng dầu khí phần mềm không theo dõi (= 0).</p>
     <div class="tw"><table class="kk"><thead><tr><th>Chỉ tiêu</th><th>Mã</th><th>Đơn vị</th><th>Số người / số tiền</th></tr></thead><tbody>
     ${KK05.map(([k, t, u]) => `<tr class="${['16','18','21','26','29'].includes(k)?'kkb':''}"><td>${esc(t)}</td><td class="c">[${k}]</td><td class="c">${u}</td><td class="n">${m0(v[k])}</td></tr>`).join('')}</tbody></table></div>`;
+}
+/* Cảnh báo (không chặn) người có thu nhập trong năm chưa khai MST/CCCD – cần cho quyết toán */
+function qttMissingNote(c, y){
+  const ids = aggregate(c, periodsInRange(y+'-01', y+'-12')).map(a => a.emp.id);
+  const miss = c.employees.filter(e => ids.includes(e.id) && !String(e.mst||'').trim() && String(e.code||'').replace(/\D/g,'').length < 9);
+  return miss.length ? `<p class="warnbox">⚠ ${miss.length}/${ids.length} người có thu nhập năm ${y} chưa khai MST / số CCCD: ${miss.slice(0,10).map(e => esc(e.name)).join(', ')}${miss.length>10?'…':''}. Vẫn xuất được dữ liệu; nên khai báo ở tab <a href="#" onclick="S.tab='emps';render();return false">Nhân viên</a> trước khi nộp quyết toán.</p>` : '';
 }
 function exportTaxReport(from, to){
   if(!needX()) return; const c = co(); const pers = periodsInRange(from, to);
