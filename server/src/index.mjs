@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { q, pool, migrate } from './db.mjs';
 import { hashPassword, randomPassword, weakPassword, newId } from './auth.mjs';
 import { handle, APP_HTML } from './app.mjs';
+import { pruneBackups } from './store.mjs';
 
 const PORT = +process.env.PORT || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -32,9 +33,11 @@ if (!fs.existsSync(APP_HTML)) console.warn('CẢNH BÁO: không thấy file app'
 
 // Dọn phiên hết hạn mỗi giờ
 setInterval(() => q(`DELETE FROM sessions WHERE expires_at < now() OR created_at < now() - interval '7 days'`).catch(e => console.error(e)), 3600e3).unref();
+// Bản sao công ty hằng ngày: chỉ giữ BACKUP_DAYS ngày gần nhất
+pruneBackups().catch(e => console.error(e)); setInterval(() => pruneBackups().catch(e => console.error(e)), 6 * 3600e3).unref();
 
 const server = http.createServer(handle);
-server.headersTimeout = 20e3; server.requestTimeout = 30e3;
+server.headersTimeout = 20e3; server.requestTimeout = 120e3;   // tải lên dữ liệu công ty lớn qua mạng chậm
 server.listen(PORT, HOST, () => console.log(`Bảng Lương AZ (máy chủ) đang chạy: http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  – app: ${APP_HTML}`));
 
 const stop = () => { server.close(); pool.end().finally(() => process.exit(0)); setTimeout(() => process.exit(0), 5e3).unref(); };

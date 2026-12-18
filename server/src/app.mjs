@@ -1,4 +1,5 @@
-// Bộ xử lý HTTP: đăng nhập/đăng xuất, đổi mật khẩu, quản lý tài khoản, phục vụ app (chỉ khi đã đăng nhập).
+// Bộ xử lý HTTP: đăng nhập/đăng xuất, đổi mật khẩu, quản lý tài khoản, dữ liệu bảng lương (/api/data, /api/companies, /api/settings),
+// phục vụ app (chỉ khi đã đăng nhập).
 // Không dùng framework: node:http + pg.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +10,7 @@ import {
   createSession, getSession, dropSession, dropUserSessions, locked, noteFail, clearFails,
 } from './auth.mjs';
 import { loginPage, passwordPage, accountsPage, injectUser } from './pages.mjs';
+import { loadAll, getCompany, saveCompany, deleteCompany, saveSettings, StoreError, ID_RE } from './store.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(HERE, '..', 'public');
@@ -48,10 +50,11 @@ const redirect = (res, to) => { res.writeHead(302, { ...SEC_HEADERS, Location: t
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 const bad = m => new HttpError(400, m);
 
-async function readJson(req) {
+const DATA_LIMIT = 30 * 1024 * 1024;   // 1 công ty (nhiều năm bảng lương) – nginx client_max_body_size phải ≥
+async function readJson(req, limit = 64 * 1024) {
   if (!/^application\/json/i.test(req.headers['content-type'] || '')) throw new HttpError(415, 'Cần Content-Type application/json');
   let n = 0; const chunks = [];
-  for await (const c of req) { n += c.length; if (n > 64 * 1024) throw new HttpError(413, 'Dữ liệu quá lớn'); chunks.push(c); }
+  for await (const c of req) { n += c.length; if (n > limit) throw new HttpError(413, 'Dữ liệu quá lớn'); chunks.push(c); }
   try { const v = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); return v && typeof v === 'object' ? v : {}; }
   catch { throw bad('JSON không hợp lệ'); }
 }
@@ -154,6 +157,27 @@ async function apiUsersPatch(req, res, me, id) {
   json(res, 200, { user: pubUser(r.rows[0]), ...(password ? { password } : {}) });
 }
 
+// ---------- dữ liệu bảng lương ----------
+const sendRaw = (res, status, text) => send(res, status, text, 'application/json; charset=utf-8');
+async function apiData(req, res, me, p, m) {
+  if (p === '/api/data' && m === 'GET') return sendRaw(res, 200, await loadAll());
+  if (p === '/api/settings' && m === 'PUT') {
+    if (me.role !== 'admin') throw new HttpError(403, 'Chỉ quản trị viên được sửa tham số luật');
+    const b = await readJson(req);
+    return json(res, 200, { version: await saveSettings(+b.version || 0, b.data, me.id) });
+  }
+  const mm = p.match(/^\/api\/companies\/([^/]+)$/);
+  if (!mm || !ID_RE.test(mm[1])) throw new HttpError(404, 'Không có API này');
+  const id = mm[1];
+  if (m === 'GET') { const t = await getCompany(id); return t ? sendRaw(res, 200, t) : json(res, 404, { error: 'Không có công ty này' }); }
+  if (m === 'PUT') { const b = await readJson(req, DATA_LIMIT); return json(res, 200, { version: await saveCompany(id, +b.version || 0, b.data, me.id) }); }
+  if (m === 'DELETE') {
+    if (me.role !== 'admin') throw new HttpError(403, 'Chỉ quản trị viên được xóa công ty');
+    return json(res, 200, { deleted: await deleteCompany(id) });
+  }
+  throw new HttpError(405, 'Method not allowed');
+}
+
 // ---------- định tuyến ----------
 export async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
@@ -176,6 +200,7 @@ export async function handle(req, res) {
       if (p === '/api/me' && m === 'GET') return json(res, 200, { user: { id: me.id, username: me.username, name: me.name, role: me.role, mustChange: me.mustChange } });
       if (p === '/api/password' && m === 'POST') return await apiPassword(req, res, me);
       if (me.mustChange) throw new HttpError(403, 'Cần đổi mật khẩu trước');
+      if (p === '/api/data' || p === '/api/settings' || p.startsWith('/api/companies/')) return await apiData(req, res, me, p, m);
       if (p.startsWith('/api/users')) {
         if (me.role !== 'admin') throw new HttpError(403, 'Chỉ quản trị viên');
         if (p === '/api/users' && m === 'GET') return await apiUsersList(res);
@@ -195,6 +220,7 @@ export async function handle(req, res) {
     if (p === '/' || p === '/index.html' || p === '/Bang_luong_AZ.html') return send(res, 200, injectUser(appHtml(), me));
     return send(res, 404, 'Không tìm thấy trang', 'text/plain; charset=utf-8');
   } catch (e) {
+    if (e instanceof StoreError) return json(res, e.status, { error: e.message, ...(e.extra || {}) });
     if (e instanceof HttpError) {
       return p.startsWith('/api/') ? json(res, e.status, { error: e.message }) : send(res, e.status, e.message, 'text/plain; charset=utf-8');
     }

@@ -78,3 +78,7 @@ table.hist .mu{color:var(--mu);font-size:12px}
 tr.bonus td{background:#fffbeb}
 /* Tờ khai 05/KK-TNCN */
 table.kk tr.kkb td{font-weight:700;background:#fff7ed}
+/* Trạng thái lưu lên máy chủ (ui/sync.js) */
+.syncst{font-size:12px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.2);white-space:nowrap}
+.syncst.w{background:#fde68a;color:#92400e}
+.syncst.err{background:#fee2e2;color:#991b1b;font-weight:700}

@@ -1,14 +1,15 @@
 /* features/data.js
  * Tab Dữ liệu: sao lưu, khôi phục, công ty mẫu, xóa toàn bộ.
- * Phụ thuộc: core/state, core/sample-data
+ * Có máy chủ (SYNC.on): dữ liệu lưu trên máy chủ, khôi phục = thêm/thay công ty trong file, không có "xóa toàn bộ".
+ * Phụ thuộc: core/state, core/sample-data, ui/sync (SYNC, syncMergeRestore)
  */
 /* ================= TAB DỮ LIỆU ================= */
 function vData(v){
   v.innerHTML = `<div class="card"><h3>Sao lưu & khôi phục</h3>
-    <p class="note">Dữ liệu được lưu ngay trên trình duyệt của máy này. Hãy sao lưu định kỳ ra file để không mất dữ liệu khi xóa lịch sử trình duyệt hoặc chuyển sang máy khác.</p>
+    <p class="note">${SYNC.on ? 'Dữ liệu được lưu trên <b>máy chủ</b> (tự lưu sau mỗi thay đổi, trạng thái ở góc trên bên phải), mọi máy đăng nhập đều dùng chung. Máy chủ tự giữ bản sao từng công ty mỗi ngày (30 ngày). Khôi phục từ file sẽ <b>thêm hoặc thay</b> các công ty có trong file, không xóa công ty khác.' : 'Dữ liệu được lưu ngay trên trình duyệt của máy này. Hãy sao lưu định kỳ ra file để không mất dữ liệu khi xóa lịch sử trình duyệt hoặc chuyển sang máy khác.'}</p>
     <div class="bar"><button class="btn pri" onclick="backup()">Tải file sao lưu (.json)</button>
     <label class="btn">Khôi phục từ file<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label>
-    <button class="btn" onclick="addSample()">Thêm công ty mẫu để dùng thử</button>${isAdmin()?`
+    <button class="btn" onclick="addSample()">Thêm công ty mẫu để dùng thử</button>${isAdmin() && !SYNC.on?`
     <button class="btn red" onclick="wipe()">Xóa toàn bộ dữ liệu</button>`:''}</div></div>
     <div class="card"><h3>Hướng dẫn nhanh</h3><ol class="note" style="font-size:13px">
     <li><b>Thiết lập công ty</b>: nhập tên, MST, vùng, ngày công chuẩn; khai danh mục phụ cấp (tính BH hay không, miễn thuế hay không) và đơn giá sản phẩm.</li>
@@ -23,8 +24,10 @@ function backup(){
 }
 function restore(inp){
   const f = inp.files[0]; if(!f) return; const rd = new FileReader();
-  rd.onload = e => { try{ const d = JSON.parse(e.target.result); if(!d.companies) throw 0; if(!confirm('Thay toàn bộ dữ liệu hiện tại bằng file sao lưu?')) return; S = d; load2(); render(); toast('Đã khôi phục'); }catch(x){ alert('File không hợp lệ'); } };
+  rd.onload = e => { try{ const d = JSON.parse(e.target.result); if(!d.companies) throw 0;
+    if(SYNC.on){ if(!syncMergeRestore(d)) return; S.tab = 'payroll'; load2(); render(); toast('Đã nạp ' + d.companies.length + ' công ty – đang lưu lên máy chủ'); return; }
+    if(!confirm('Thay toàn bộ dữ liệu hiện tại bằng file sao lưu?')) return; S = d; load2(); render(); toast('Đã khôi phục'); }catch(x){ alert('File không hợp lệ'); } };
   rd.readAsText(f);
 }
 function addSample(){ const c = sampleCompany(); S.companies.push(c); S.cur = c.id; S.per='2026-12'; S.tab='payroll'; render(); }
-function wipe(){ if(!needAdmin()) return; if(prompt('Gõ XOA để xóa toàn bộ dữ liệu')!=='XOA') return; S = {settings:defSettings(), companies:[], cur:null, per:S.per, tab:'company'}; render(); }
+function wipe(){ if(!needAdmin()) return; if(SYNC.on){ alert('Đang dùng dữ liệu trên máy chủ: xóa từng công ty ở Danh sách khách hàng.'); return; } if(prompt('Gõ XOA để xóa toàn bộ dữ liệu')!=='XOA') return; S = {settings:defSettings(), companies:[], cur:null, per:S.per, tab:'company'}; render(); }

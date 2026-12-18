@@ -230,6 +230,12 @@ function collect(env){
   S.cur = 'histco'; S.per = '2026-12'; S.tab = 'payroll'; render(); out.histView = document.querySelector('#view').innerHTML.split('<tr').filter(x => x.includes(ha.name)).join('<tr');
   out.histCheck = ccShort(crossCheck(hc, '2026')).items.filter(i => i[2] === 'err');
   S.companies = S.companies.filter(x => x.id !== 'histco'); S.cur = c.id;
+
+  // ---- 15. Khôi phục khi có máy chủ: thêm/thay công ty theo mã, không xóa công ty khác; không máy chủ thì save() ghi localStorage như cũ
+  const keep = S.companies.length, cRep = Object.assign(clone(c), {name: 'Thay bằng bản trong file'}), cNew = Object.assign(sampleCompany(), {id: 'moi1'});
+  const okMerge = syncMergeRestore({companies: [cRep, cNew]});
+  out.syncMerge = [okMerge, keep, S.companies.length, S.companies.find(x => x.id === c.id).name, S.cur, SYNC.on, saveHook === null];
+  S.companies = S.companies.filter(x => x.id !== 'moi1'); S.companies[S.companies.findIndex(x => x.id === c.id)] = c; S.cur = c.id;
   return JSON.stringify(out);
 })()`));
 }

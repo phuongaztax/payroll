@@ -41,7 +41,7 @@ services:
       - ./www:/app/www:ro
     depends_on:
       db: { condition: service_healthy }
-    mem_limit: 128m
+    mem_limit: 256m   # dữ liệu ~50 công ty nạp/lưu qua app (dùng thực tế thấp hơn nhiều)
     oom_score_adj: -600
     cpu_shares: 2048
     networks: [payroll]

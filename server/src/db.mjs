@@ -47,4 +47,8 @@ CREATE TABLE IF NOT EXISTS login_log (
 );
 `;
 
-export async function migrate() { await q(SCHEMA); }
+export async function migrate() {
+  await q(SCHEMA);
+  const { STORE_SCHEMA } = await import('./store.mjs');   // bảng dữ liệu bảng lương (công ty, tham số luật, bản sao)
+  await q(STORE_SCHEMA);
+}

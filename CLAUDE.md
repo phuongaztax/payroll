@@ -14,6 +14,8 @@ Phần mềm lập bảng lương – BHXH – thuế TNCN (luật VN 2026) cho 
 
 Máy chủ đăng nhập (chỉ dùng khi triển khai lên VPS, thư mục `server/`, Node ESM + PostgreSQL, có `node_modules` riêng): `cd server && npm test` (phần luồng HTTP cần `TEST_DATABASE_URL` trỏ tới DB test trống). Máy chủ chèn `window.__PAY` vào app; `src/js/ui/session.js` đọc nó để ẩn chức năng theo vai trò. Không có máy chủ thì app coi như quản trị.
 
+Có máy chủ thì **dữ liệu lưu trên PostgreSQL** (`server/src/store.mjs`: bảng `companies` mỗi công ty 1 bản ghi JSON có `version`, `app_state` tham số luật, `company_backups` bản sao hằng ngày 30 ngày). `src/js/ui/sync.js` tải `GET /api/data` lúc mở app, `save()` (qua `saveHook`) đẩy công ty đã đổi bằng `PUT /api/companies/:id` (sai phiên bản → 409, tải lại bản máy chủ). localStorage chỉ giữ trạng thái màn hình (`azPayroll.ui`). Không có máy chủ: lưu cả `S` vào localStorage như cũ.
+
 Hook `.claude/hooks/after-edit.js` **tự chạy test + build** sau mỗi lần Edit/Write vào `src/`, `tests/`, `scripts/`. Hook báo lỗi thì sửa ngay trước khi làm tiếp.
 
 ## Kiến trúc

@@ -74,7 +74,7 @@ describe('luồng HTTP (cần TEST_DATABASE_URL)', { skip: !DB && 'chưa đặt 
     return { status: r.status, loc: r.headers.get('location'), text: t, json: j };
   }
   before(async () => {
-    await db.q('DROP TABLE IF EXISTS login_log, sessions, users CASCADE');
+    await db.q('DROP TABLE IF EXISTS login_log, sessions, users, companies, company_backups, app_state CASCADE');
     await db.migrate();
     await db.q(`INSERT INTO users(id, username, name, password_hash, role, is_owner) VALUES('u_owner','chu','Chủ',$1,'admin',true)`, [await auth.hashPassword('ChuSoHuu123')]);
     srv = http.createServer(app.handle).listen(0, '127.0.0.1');
@@ -136,6 +136,47 @@ describe('luồng HTTP (cần TEST_DATABASE_URL)', { skip: !DB && 'chưa đặt 
     const rs = await call('chu', 'PATCH', '/api/users/' + nv.id, { active: true, resetPassword: true });
     assert.ok(rs.json.password);
     assert.equal((await call('nv3', 'POST', '/api/login', { username: 'nv1', password: rs.json.password })).json.next, '/doi-mat-khau');
+  });
+  test('dữ liệu bảng lương: tạo, sửa theo phiên bản, xung đột, xóa (chỉ quản trị), bản sao hằng ngày', async () => {
+    const co = (n, extra = {}) => ({ id: 'cty1', name: 'Công ty ' + n, mst: '0317329097', employees: [], payrolls: {}, ...extra });
+    let r = await call('chu', 'GET', '/api/data');
+    assert.equal(r.status, 200); assert.deepEqual(r.json, { settings: null, companies: [] });
+    assert.equal((await call('x', 'GET', '/api/data')).status, 401);
+    // tạo mới (version 0), lớn hơn 64KB vẫn nhận
+    const big = co('A', { employees: Array.from({ length: 800 }, (_, i) => ({ id: 'e' + i, name: 'Nhân viên số ' + i, note: 'x'.repeat(100) })) });
+    r = await call('chu', 'PUT', '/api/companies/cty1', { version: 0, data: big });
+    assert.equal(r.status, 200); assert.equal(r.json.version, 1);
+    assert.equal((await call('chu', 'PUT', '/api/companies/cty1', { version: 0, data: co('A') })).status, 409);
+    assert.equal((await call('chu', 'PUT', '/api/companies/cty1', { version: 1, data: { ...co('A'), id: 'khac' } })).status, 400);
+    assert.equal((await call('chu', 'PUT', '/api/companies/cty1', { version: 1, data: { id: 'cty1' } })).status, 400);
+    // sửa đúng phiên bản → 2; phiên bản cũ → 409 kèm phiên bản hiện tại
+    r = await call('chu', 'PUT', '/api/companies/cty1', { version: 1, data: co('B') });
+    assert.equal(r.json.version, 2);
+    r = await call('chu', 'PUT', '/api/companies/cty1', { version: 1, data: co('C') });
+    assert.equal(r.status, 409); assert.equal(r.json.version, 2);
+    r = await call('chu', 'GET', '/api/companies/cty1');
+    assert.equal(r.json.version, 2); assert.equal(r.json.data.name, 'Công ty B');
+    const bk = await db.q('SELECT name FROM company_backups WHERE company_id=$1', ['cty1']);
+    assert.equal(bk.rows.length, 1); assert.equal(bk.rows[0].name, 'Công ty A');   // bản sao trước lần sửa đầu tiên trong ngày
+    // tham số luật: chỉ quản trị
+    r = await call('chu', 'PUT', '/api/settings', { version: 0, data: { brackets: [], params: [] } });
+    assert.equal(r.json.version, 1);
+    assert.equal((await call('chu', 'PUT', '/api/settings', { version: 0, data: { brackets: [], params: [] } })).status, 409);
+    r = await call('chu', 'GET', '/api/data');
+    assert.equal(r.json.settings.version, 1); assert.equal(r.json.companies.length, 1); assert.equal(r.json.companies[0].data.name, 'Công ty B');
+    // nhân viên: sửa được, không xóa được, không sửa tham số luật
+    const { json: { users } } = await call('chu', 'GET', '/api/users');
+    const pw = (await call('chu', 'PATCH', '/api/users/' + users.find(u => u.username === 'nv1').id, { resetPassword: true })).json.password;
+    await call('nv9', 'POST', '/api/login', { username: 'nv1', password: pw });
+    await call('nv9', 'POST', '/api/password', { old: pw, password: 'NhanVien2027' });
+    assert.equal((await call('nv9', 'PUT', '/api/companies/cty1', { version: 2, data: co('D') })).json.version, 3);
+    assert.equal((await call('nv9', 'DELETE', '/api/companies/cty1', {})).status, 403);
+    assert.equal((await call('nv9', 'PUT', '/api/settings', { version: 1, data: { brackets: [], params: [] } })).status, 403);
+    // quản trị xóa → còn bản sao đánh dấu đã xóa
+    assert.equal((await call('chu', 'DELETE', '/api/companies/cty1', {})).json.deleted, 1);
+    assert.equal((await call('chu', 'GET', '/api/companies/cty1')).status, 404);
+    assert.equal((await db.q('SELECT deleted, name FROM company_backups WHERE company_id=$1', ['cty1'])).rows[0].deleted, true);
+    assert.equal((await call('chu', 'PUT', '/api/companies/cty1', { version: 3, data: co('E') })).status, 409);
   });
   test('đăng xuất', async () => {
     assert.equal((await call('chu', 'POST', '/api/logout', {})).status, 200);

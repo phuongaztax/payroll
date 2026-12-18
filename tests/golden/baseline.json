@@ -6974,5 +6974,14 @@
    "Không khớp",
    5
   ]
+ ],
+ "syncMerge": [
+  true,
+  1,
+  2,
+  "Thay bằng bản trong file",
+  "nl2v802",
+  false,
+  true
  ]
 }

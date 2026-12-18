@@ -3,4 +3,5 @@
  * Luôn là script CUỐI CÙNG trong index.html.
  */
 initShell();
-load(); render();
+if(sessUser()) syncBoot();   // chạy sau máy chủ đăng nhập: dữ liệu lưu trên máy chủ (ui/sync.js)
+else { load(); render(); }
