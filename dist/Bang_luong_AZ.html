@@ -130,6 +130,9 @@ table.inc td.mu{font-style:italic}
 table.hist td{vertical-align:top}
 table.hist .hch{color:#15803d;font-weight:600}
 table.hist .mu{color:var(--mu);font-size:12px}
+/* Tách bảng Lương / Thưởng */
+.bar.seg{gap:6px;align-items:center}
+tr.bonus td{background:#fffbeb}
 /* In phiếu lương */
 #printArea{display:none}
 @media print{
@@ -505,11 +508,46 @@ function contractExpiry(e, today, days){
   return left <= (days || 30) ? {to: last.to, left, no: last.no || ''} : null;
 }
 
+/* ===== js/engine/boards.js ===== */
+/* engine/boards.js
+ * Tách bảng Lương / Thưởng cho kỳ nhập từ file DN (pr.src==='import', giữ số DN).
+ * pr.split = [nhãn cột thu nhập chuyển sang Bảng thưởng]; pr.snap giữ nguyên dòng gốc → bỏ tách là gộp lại ngay.
+ * Mỗi dòng gốc có khoản thuộc bảng thưởng → 2 dòng:
+ *   Lương: thu nhập trừ phần thưởng, BH/giảm trừ/tạm ứng/khấu trừ giữ nguyên, thuế = thuế tính trên riêng phần lương (không quá thuế DN)
+ *   Thưởng (board:'bonus'): thuế = thuế DN cả tháng − thuế phần lương (lũy tiến phần tăng thêm), thực lĩnh = thưởng − thuế thưởng
+ *   Cộng 2 dòng = đúng số DN (tổng thu nhập, TNCT, TN tính thuế, thuế, thực lĩnh).
+ * Dòng lương giữ k.whole = {tax, net} của cả tháng để so với số tính theo luật (k.law).
+ * Phụ thuộc: law (progTax), utils (R)
+ */
+const BOARDS = {salary:'Bảng lương', bonus:'Bảng thưởng'};
+function boardOf(L){ return L.board || 'salary'; }
+
+function boardSplitLine(L, labels){
+  const k = L.k, inc = k.inc || [];
+  const bi = inc.filter(([lb, a]) => labels.includes(lb) && a);
+  const B = R(bi.reduce((a, [, x]) => a + x, 0));
+  if(!B) return [L];
+  const s = S.settings;
+  const tnctB = Math.min(B, k.tnct), tnctS = k.tnct - tnctB, grossS = k.gross - B;
+  let tnttS = 0, taxS = 0;
+  if(k.method === 'prog'){ tnttS = Math.max(0, tnctS - k.bhNLD - k.giamTru - (k.charity||0)); taxS = Math.min(k.tax, R(progTax(tnttS))); }
+  else if((k.method === 'flat' || k.method === 'nonres') && k.tax > 0){ const rate = k.method === 'flat' ? s.flat : s.nonres; taxS = Math.min(k.tax, R(tnctS*rate/100)); tnttS = taxS > 0 ? tnctS : 0; }
+  const taxB = k.tax - taxS, netB = B - taxB;
+  const ks = Object.assign({}, k, {inc: inc.filter(([lb]) => !labels.includes(lb)), allow: k.allow - B, gross: grossS, tnct: tnctS, exempt: Math.max(0, grossS - tnctS),
+    tntt: Math.min(k.tntt, tnttS), tax: taxS, net: k.net - netB, whole: {tax: k.tax, net: k.net}});
+  const kb = {days:0, leave:0, paid:0, main:0, prodAmt:0, ot:0, night:0, otTotal:0, items:{}, allow:B, kpi:0, comm:0, gross:B, exempt:B - tnctB, otEx:0, tnct:tnctB,
+    bhBase:0, baseXH:0, baseTN:0, nBHXH:0, nBHYT:0, nBHTN:0, bhNLD:0, dBHXH:0, dBHYT:0, dBHTN:0, bhDN:0, kpcd:0, union:0, method:k.method, giamTru:0, charity:0,
+    tntt: Math.max(0, k.tntt - ks.tntt), tax: taxB, note: 'Thuế thưởng = thuế cả tháng − thuế phần lương', advance:0, ded:0, net: netB, deps:k.deps, src:k.src, inc: bi};
+  return [Object.assign({}, L, {k: ks}), {emp: L.emp, r: {}, k: kb, board: 'bonus'}];
+}
+function boardSplit(lines, labels){ return lines.flatMap(L => boardSplitLine(L, labels)); }
+
 /* ===== js/engine/payroll-store.js ===== */
 /* engine/payroll-store.js
  * Truy xuất bảng lương: lấy/tạo kỳ, dòng tính sẵn (snapshot khi đã chốt), cộng tổng.
  * NV có mốc lương/HĐ giữa tháng (engine/history.js): mỗi đoạn một dòng, khóa rows: id NV (đoạn đầu), id NV~YYYY-MM-DD (đoạn sau).
- * Phụ thuộc: calc, law, period, history
+ * Kỳ nhập file có pr.split (nhãn cột sang Bảng thưởng): dòng chốt được tách Lương/Thưởng khi đọc (engine/boards.js), snap giữ nguyên.
+ * Phụ thuộc: calc, law, period, history, boards
  */
 function getPayroll(c, per, create){
   if(!c.payrolls[per] && create){
@@ -532,7 +570,7 @@ function getPayroll(c, per, create){
 }
 function payrollLines(c, per){
   const pr = c.payrolls[per]; if(!pr) return [];
-  if(pr.locked && pr.snap) return pr.snap;
+  if(pr.locked && pr.snap) return pr.split && pr.split.length ? boardSplit(pr.snap, pr.split) : pr.snap;
   return c.employees.filter(e => activeIn(e, per)).flatMap(e => {
     const segs = empSegs(e, per);
     if(segs.length === 1){ const r = pr.rows[e.id]; return r ? [{emp:snapEmp(segs[0].e), r, k:calc(c, segs[0].e, r, per)}] : []; }
@@ -805,23 +843,30 @@ function bhSheet(c, lines){
 /* features/payroll/imported.js
  * Tab Bảng lương – kỳ NHẬP TỪ FILE DN (pr.src==='import'): bảng chỉ đọc, giữ đúng số DN,
  * cột khoản thu nhập theo file, cột lệch so với luật (thuế, thực lĩnh) kèm nguyên nhân.
- * Phụ thuộc: engine/payroll-store (sumLines), ui/shell; dữ liệu do features/import/to-payroll.js tạo
+ * Tách bảng Lương / Thưởng: chọn cột thu nhập sang Bảng thưởng (pr.split, mẫu công ty c.boardSplit), xem theo S.board = all | salary | bonus.
+ * Phụ thuộc: engine/payroll-store (payrollLines, sumLines), engine/boards, ui/shell; dữ liệu do features/import/to-payroll.js tạo
  */
 function vPayrollImported(v, c, pr){
-  const lines = pr.snap || [];
+  const split = (pr.split||[]).length > 0, bd = split ? (S.board || 'all') : 'all';
+  const all = payrollLines(c, S.per);
+  const lines = bd === 'all' ? all : all.filter(L => boardOf(L) === bd);
   const tot = sumLines(lines);
   const labels = [];
   lines.forEach(L => (L.k.inc||[]).forEach(([lb]) => { if(!labels.includes(lb)) labels.push(lb); }));
   const incOf = (L, lb) => { const x = (L.k.inc||[]).find(y=>y[0]===lb); return x ? x[1] : 0; };
   const lawTax = lines.reduce((a,L)=>a+((L.k.law||{}).tax||0),0);
+  const W = L => L.k.whole || L.k;   // dòng lương đã tách: số cả tháng để so với luật
   const nDiff = lines.filter(L=>L.k.diffs && Object.keys(L.k.diffs).length).length;
   const dCell = (dn, law) => { const d = dn - (law||0); return Math.abs(d) > 1000 ? `<td class="n" style="background:#fee2e2;color:#991b1b" title="DN ${m0(dn)} • luật ${m0(law)}">${m0(d)}</td>` : '<td class="n" style="color:#aaa">0</td>'; };
   const missing = empsMissingId(c, lines.map(L=>L.emp.id));
   let h = `<div class="kpi">
-    <div>Số người<b>${lines.length}</b></div><div>Tổng thu nhập<b>${m0(tot.gross)}</b></div><div>BH NLĐ đóng<b>${m0(tot.bhNLD)}</b></div>
+    <div>Số ${bd==='all' && split ? 'dòng' : 'người'}<b>${lines.length}</b></div><div>Tổng thu nhập<b>${m0(tot.gross)}</b></div><div>BH NLĐ đóng<b>${m0(tot.bhNLD)}</b></div>
     <div>Thuế TNCN (DN)<b>${m0(tot.tax)}</b></div><div>Thuế theo luật<b style="${Math.abs(lawTax-tot.tax)>1000?'color:#b91c1c':''}">${m0(lawTax)}</b></div><div>Thực lĩnh<b>${m0(tot.net)}</b></div></div>
   <div class="card"><div class="bar"><h3 style="margin:0;flex:1">Bảng lương tháng ${perLabel(S.per)} <span class="tag w">Đã chốt</span> <span class="tag">Nhập từ file DN</span></h3>
+    <button class="btn" onclick="openBoardSplit()" title="Chọn các khoản thu nhập chuyển sang Bảng thưởng">Tách bảng Lương / Thưởng…</button>
     <button class="btn" onclick="exportPayroll()">Xuất Excel</button><button class="btn red" onclick="deletePayroll()">Xóa kỳ</button></div>
+    ${split ? `<div class="bar seg">${[['all','Cả tháng'],['salary',BOARDS.salary],['bonus',BOARDS.bonus]].map(([k,t]) => `<button class="btn ${bd===k?'pri':''}" onclick="S.board='${k}';render()">${t}</button>`).join('')}
+      <span class="note">Bảng thưởng gồm: <b>${pr.split.map(esc).join(', ')}</b> · thuế thưởng = thuế DN cả tháng − thuế tính riêng phần lương</span></div>` : ''}
     <p class="note">Số liệu giữ nguyên như file ${pr.file?'<b>'+esc(pr.file)+'</b>':'của doanh nghiệp'}. Muốn sửa: sửa file rồi nhập lại (tab Nhập &amp; kiểm tra mẫu DN). Cột <b>Lệch</b> = số DN − số tính theo luật hiện hành (đỏ khi lệch quá 1.000 đ); rê chuột vào ô ghi chú để xem nguyên nhân. ${nDiff?`<b>${nDiff}</b> người có chênh lệch.`:''}</p>
     ${missing.length?`<p class="note" style="color:#b91c1c">⚠ ${missing.length} nhân viên chưa khai báo MST / số CCCD (${missing.slice(0,8).map(e=>esc(e.name)).join(', ')}${missing.length>8?'…':''}). Cần khai báo trước khi lập tờ khai và quyết toán. <a href="#" onclick="S.tab='emps';render();return false">Mở danh sách nhân viên</a></p>`:''}
     <div class="tw"><table><thead><tr><th class="sticky">Họ tên</th><th>Loại HĐ</th><th>Công</th>
@@ -831,19 +876,53 @@ function vPayrollImported(v, c, pr){
   lines.forEach(L => {
     const e = L.emp, k = L.k, law = k.law || {};
     const why = (k.reasons||[]).join(' • ');
-    h += `<tr><td class="sticky"><b>${esc(e.name)}</b>${e.position?`<br><small style="color:#888">${esc(e.position)}</small>`:''}</td>
+    const bonus = L.board === 'bonus';
+    h += `<tr${bonus?' class="bonus"':''}><td class="sticky"><b>${esc(e.name)}</b>${bonus?' <span class="tag">Thưởng</span>':''}${e.position?`<br><small style="color:#888">${esc(e.position)}</small>`:''}</td>
       <td title="${esc((CONTRACTS[e.contract]||{}).t||'')}"><span class="tag">${esc(TAXM[k.method]||k.method)}</span></td><td class="n">${money(k.paid)}</td>
       ${labels.map(lb=>`<td class="n">${m0(incOf(L, lb))}</td>`).join('')}<td class="n">${m0(k.otTotal)}</td>
       <td class="n"><b>${m0(k.gross)}</b></td><td class="n">${m0(k.tnct)}</td><td class="n">${m0(k.bhBase)}</td><td class="n">${m0(k.bhNLD)}</td><td class="n">${m0(k.giamTru)}</td>
       <td class="n">${m0(k.tntt)}</td><td class="n"><b>${m0(k.tax)}</b></td><td class="n"><b>${m0(k.net)}</b></td><td class="n">${m0(k.bhDN+k.kpcd)}</td>
-      ${dCell(k.tax, law.tax)}${dCell(k.net, law.net)}
+      ${k.law ? dCell(W(L).tax, law.tax) + dCell(W(L).net, law.net) : '<td></td><td></td>'}
       <td style="white-space:normal;font-size:12px;max-width:340px" title="${esc(why)}">${esc(why.length>120?why.slice(0,120)+'…':why)}</td></tr>`;
   });
   h += `<tr class="tot"><td class="sticky">Cộng</td><td></td><td></td>${labels.map(lb=>`<td class="n">${m0(lines.reduce((a,L)=>a+incOf(L, lb),0))}</td>`).join('')}
     <td class="n">${m0(tot.otTotal)}</td><td class="n">${m0(tot.gross)}</td><td class="n">${m0(tot.tnct)}</td><td class="n">${m0(tot.bhBase)}</td><td class="n">${m0(tot.bhNLD)}</td><td class="n">${m0(tot.giamTru)}</td>
     <td class="n">${m0(tot.tntt)}</td><td class="n">${m0(tot.tax)}</td><td class="n">${m0(tot.net)}</td><td class="n">${m0(tot.bhDN+tot.kpcd)}</td>
-    <td class="n">${m0(tot.tax-lawTax)}</td><td class="n">${m0(tot.net-lines.reduce((a,L)=>a+((L.k.law||{}).net||0),0))}</td><td></td></tr></tbody></table></div></div>`;
+    <td class="n">${m0(lines.filter(L=>L.k.law).reduce((a,L)=>a+W(L).tax-L.k.law.tax,0))}</td><td class="n">${m0(lines.filter(L=>L.k.law).reduce((a,L)=>a+W(L).net-L.k.law.net,0))}</td><td></td></tr></tbody></table></div></div>`;
   v.innerHTML = h;
+}
+
+/* Hộp chọn cột sang Bảng thưởng – áp cho kỳ này hoặc mọi kỳ nhập file, lưu làm mẫu cho lần nhập sau */
+function openBoardSplit(){
+  const c = co(), pr = c.payrolls[S.per]; if(!pr) return;
+  const imp = Object.keys(c.payrolls).sort().filter(p => c.payrolls[p].src === 'import');
+  const sum = {};
+  imp.forEach(p => (c.payrolls[p].snap||[]).forEach(L => (L.k.inc||[]).forEach(([lb, a]) => sum[lb] = (sum[lb]||0) + a)));
+  const cur = (pr.split||[]).length ? pr.split : (c.boardSplit||[]);
+  const labels = Object.keys(sum);
+  if(!labels.length){ alert('Kỳ nhập này không có cột khoản thu nhập riêng để tách.'); return; }
+  openModal(`<h2>Tách bảng Lương / Thưởng</h2>
+    <p class="note">Tick các khoản chuyển sang <b>Bảng thưởng</b>. Số gốc của DN giữ nguyên: bảng lương + bảng thưởng luôn cộng đúng bằng số DN cả tháng.
+    Thuế bảng lương = thuế tính riêng trên phần lương; thuế bảng thưởng = thuế DN cả tháng − thuế bảng lương (thưởng chịu phần lũy tiến tăng thêm). Bỏ tick hết = gộp lại một bảng.</p>
+    <form id="bsf"><div class="tw"><table><thead><tr><th>Sang Bảng thưởng</th><th>Khoản thu nhập (cột trong file)</th><th>Tổng ${imp.length} kỳ nhập</th></tr></thead><tbody>
+    ${labels.map((lb, i) => `<tr><td class="c"><input type="checkbox" name="b${i}" style="width:auto" ${cur.includes(lb)?'checked':''}></td><td>${esc(lb)}</td><td class="n">${m0(sum[lb])}</td></tr>`).join('')}</tbody></table></div>
+    <div class="bar" style="margin-top:10px"><label class="ck"><input type="radio" name="sc" value="all" checked style="width:auto"> Áp dụng cho cả ${imp.length} kỳ nhập từ file</label>
+      <label class="ck"><input type="radio" name="sc" value="one" style="width:auto"> Chỉ kỳ ${perLabel(S.per)}</label>
+      <label class="ck"><input type="checkbox" name="tpl" checked style="width:auto"> Lưu làm mẫu cho các lần nhập sau</label></div>
+    <div class="bar" style="margin-top:12px"><button type="submit" class="btn pri">Áp dụng</button><button type="button" class="btn" onclick="closeModal()">Hủy</button></div></form>`);
+  const f = $('#bsf');
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const pick = labels.filter((lb, i) => f.elements['b'+i].checked);
+    const pers = f.elements.sc.value === 'one' ? [S.per] : imp;
+    boardApply(c, pers, pick, f.elements.tpl.checked);
+    S.board = pick.length ? 'all' : undefined; closeModal(); render();
+    toast(pick.length ? `Đã tách bảng thưởng (${pick.length} khoản) cho ${pers.length} kỳ` : `Đã gộp lại một bảng cho ${pers.length} kỳ`);
+  });
+}
+function boardApply(c, pers, labels, asTemplate){
+  pers.forEach(p => { const pr = c.payrolls[p]; if(!pr || pr.src !== 'import') return; if(labels.length) pr.split = labels.slice(); else delete pr.split; });
+  if(asTemplate) c.boardSplit = labels.slice();
 }
 
 /* ===== js/features/timesheet.js ===== */
@@ -1276,8 +1355,9 @@ function vIncome(v, c){
       if(!x.lines.length){ body += `<tr class="mu0"><td>${perLabel(x.per)}</td><td colspan="${INC_F.length+1}" class="mu">${x.has ? 'Không có thu nhập trong kỳ' : 'Chưa có bảng lương'}</td></tr>`; return; }
       x.lines.forEach((L, i) => {
         const ct = CONTRACTS[L.emp.contract], lawTax = L.k.law ? L.k.law.tax : null;
-        const flag = lawTax!=null && Math.abs(lawTax - L.k.tax) > 1 ? ` <span class="tag w" title="Thuế tính theo luật: ${m0(lawTax)}">lệch luật</span>` : '';
-        body += `<tr><td>${i ? '' : perLabel(x.per)}</td><td>${esc(ct ? ct.t : L.emp.contract||'')}${flag}</td>${cell(L.k)}</tr>`;
+        const flag = lawTax!=null && Math.abs(lawTax - (L.k.whole || L.k).tax) > 1 ? ` <span class="tag w" title="Thuế tính theo luật: ${m0(lawTax)}">lệch luật</span>` : '';
+        const bd = L.board === 'bonus' ? ' <span class="tag">Bảng thưởng</span>' : '';
+        body += `<tr><td>${i ? '' : perLabel(x.per)}</td><td>${esc(ct ? ct.t : L.emp.contract||'')}${bd}${flag}</td>${cell(L.k)}</tr>`;
       });
     });
     const ql = ms.flatMap(x => x.lines);
@@ -1394,11 +1474,12 @@ function crossCheck(c, y){
   const G3 = 'Số DN so với luật (kỳ nhập file)';
   const imp = lines.filter(({L}) => L.k.law);
   if(imp.length){
-    const dl = imp.filter(({L}) => Math.abs(L.k.tax - L.k.law.tax) > CC_TOL || Math.abs(L.k.net - L.k.law.net) > CC_TOL);
-    const dT = imp.reduce((a, {L}) => a + L.k.tax - L.k.law.tax, 0);
+    const W = L => L.k.whole || L.k;   // dòng lương đã tách bảng thưởng: so số cả tháng với luật
+    const dl = imp.filter(({L}) => Math.abs(W(L).tax - L.k.law.tax) > CC_TOL || Math.abs(W(L).net - L.k.law.net) > CC_TOL);
+    const dT = imp.reduce((a, {L}) => a + W(L).tax - L.k.law.tax, 0);
     add(G3, 'Thuế, thực lĩnh trên file DN so với tính theo luật', dl.length ? 'warn' : 'ok',
       dl.length ? `${dl.length}/${imp.length} dòng lệch · thuế DN ${dT>=0?'cao':'thấp'} hơn luật ${m0(Math.abs(dT))}` : `${imp.length} dòng khớp luật`,
-      dl.slice(0, 30).map(({per, L}) => `${who(per, L)}: thuế DN ${m0(L.k.tax)} / luật ${m0(L.k.law.tax)}; thực lĩnh DN ${m0(L.k.net)} / luật ${m0(L.k.law.net)}${(L.k.reasons||[]).length ? ' – '+L.k.reasons.slice(0,2).join('; ') : ''}`));
+      dl.slice(0, 30).map(({per, L}) => `${who(per, L)}: thuế DN ${m0(W(L).tax)} / luật ${m0(L.k.law.tax)}; thực lĩnh DN ${m0(W(L).net)} / luật ${m0(L.k.law.net)}${(L.k.reasons||[]).length ? ' – '+L.k.reasons.slice(0,2).join('; ') : ''}`));
   }
 
   // 4. Hồ sơ nhân viên và kỳ lương
@@ -2143,7 +2224,10 @@ function impPlan(c, rows, year, fallbackPer){
 /* Ghi kế hoạch vào công ty: thêm NV mới, mỗi tháng thành kỳ đã chốt giữ số DN */
 function impApply(c, plan, src){
   plan.newEmps.forEach(e => { delete e._new; if(!c.employees.some(x=>x.id===e.id)) c.employees.push(e); });
-  plan.pers.forEach(x => { c.payrolls[x.per] = {rows:{}, locked:true, snap:x.lines, src:'import', file:src||'', n:x.lines.length}; });
+  plan.pers.forEach(x => {
+    c.payrolls[x.per] = {rows:{}, locked:true, snap:x.lines, src:'import', file:src||'', n:x.lines.length};
+    if((c.boardSplit||[]).length) c.payrolls[x.per].split = c.boardSplit.slice();   // mẫu tách bảng Lương/Thưởng đã lưu của công ty
+  });
 }
 
 /* NV thiếu MST/CCCD (cần cho tờ khai, quyết toán) */

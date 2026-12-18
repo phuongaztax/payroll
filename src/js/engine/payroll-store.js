@@ -1,7 +1,8 @@
 /* engine/payroll-store.js
  * Truy xuất bảng lương: lấy/tạo kỳ, dòng tính sẵn (snapshot khi đã chốt), cộng tổng.
  * NV có mốc lương/HĐ giữa tháng (engine/history.js): mỗi đoạn một dòng, khóa rows: id NV (đoạn đầu), id NV~YYYY-MM-DD (đoạn sau).
- * Phụ thuộc: calc, law, period, history
+ * Kỳ nhập file có pr.split (nhãn cột sang Bảng thưởng): dòng chốt được tách Lương/Thưởng khi đọc (engine/boards.js), snap giữ nguyên.
+ * Phụ thuộc: calc, law, period, history, boards
  */
 function getPayroll(c, per, create){
   if(!c.payrolls[per] && create){
@@ -24,7 +25,7 @@ function getPayroll(c, per, create){
 }
 function payrollLines(c, per){
   const pr = c.payrolls[per]; if(!pr) return [];
-  if(pr.locked && pr.snap) return pr.snap;
+  if(pr.locked && pr.snap) return pr.split && pr.split.length ? boardSplit(pr.snap, pr.split) : pr.snap;
   return c.employees.filter(e => activeIn(e, per)).flatMap(e => {
     const segs = empSegs(e, per);
     if(segs.length === 1){ const r = pr.rows[e.id]; return r ? [{emp:snapEmp(segs[0].e), r, k:calc(c, segs[0].e, r, per)}] : []; }

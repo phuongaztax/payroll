@@ -42,8 +42,9 @@ function vIncome(v, c){
       if(!x.lines.length){ body += `<tr class="mu0"><td>${perLabel(x.per)}</td><td colspan="${INC_F.length+1}" class="mu">${x.has ? 'Không có thu nhập trong kỳ' : 'Chưa có bảng lương'}</td></tr>`; return; }
       x.lines.forEach((L, i) => {
         const ct = CONTRACTS[L.emp.contract], lawTax = L.k.law ? L.k.law.tax : null;
-        const flag = lawTax!=null && Math.abs(lawTax - L.k.tax) > 1 ? ` <span class="tag w" title="Thuế tính theo luật: ${m0(lawTax)}">lệch luật</span>` : '';
-        body += `<tr><td>${i ? '' : perLabel(x.per)}</td><td>${esc(ct ? ct.t : L.emp.contract||'')}${flag}</td>${cell(L.k)}</tr>`;
+        const flag = lawTax!=null && Math.abs(lawTax - (L.k.whole || L.k).tax) > 1 ? ` <span class="tag w" title="Thuế tính theo luật: ${m0(lawTax)}">lệch luật</span>` : '';
+        const bd = L.board === 'bonus' ? ' <span class="tag">Bảng thưởng</span>' : '';
+        body += `<tr><td>${i ? '' : perLabel(x.per)}</td><td>${esc(ct ? ct.t : L.emp.contract||'')}${bd}${flag}</td>${cell(L.k)}</tr>`;
       });
     });
     const ql = ms.flatMap(x => x.lines);

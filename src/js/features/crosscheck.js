@@ -78,11 +78,12 @@ function crossCheck(c, y){
   const G3 = 'Số DN so với luật (kỳ nhập file)';
   const imp = lines.filter(({L}) => L.k.law);
   if(imp.length){
-    const dl = imp.filter(({L}) => Math.abs(L.k.tax - L.k.law.tax) > CC_TOL || Math.abs(L.k.net - L.k.law.net) > CC_TOL);
-    const dT = imp.reduce((a, {L}) => a + L.k.tax - L.k.law.tax, 0);
+    const W = L => L.k.whole || L.k;   // dòng lương đã tách bảng thưởng: so số cả tháng với luật
+    const dl = imp.filter(({L}) => Math.abs(W(L).tax - L.k.law.tax) > CC_TOL || Math.abs(W(L).net - L.k.law.net) > CC_TOL);
+    const dT = imp.reduce((a, {L}) => a + W(L).tax - L.k.law.tax, 0);
     add(G3, 'Thuế, thực lĩnh trên file DN so với tính theo luật', dl.length ? 'warn' : 'ok',
       dl.length ? `${dl.length}/${imp.length} dòng lệch · thuế DN ${dT>=0?'cao':'thấp'} hơn luật ${m0(Math.abs(dT))}` : `${imp.length} dòng khớp luật`,
-      dl.slice(0, 30).map(({per, L}) => `${who(per, L)}: thuế DN ${m0(L.k.tax)} / luật ${m0(L.k.law.tax)}; thực lĩnh DN ${m0(L.k.net)} / luật ${m0(L.k.law.net)}${(L.k.reasons||[]).length ? ' – '+L.k.reasons.slice(0,2).join('; ') : ''}`));
+      dl.slice(0, 30).map(({per, L}) => `${who(per, L)}: thuế DN ${m0(W(L).tax)} / luật ${m0(L.k.law.tax)}; thực lĩnh DN ${m0(W(L).net)} / luật ${m0(L.k.law.net)}${(L.k.reasons||[]).length ? ' – '+L.k.reasons.slice(0,2).join('; ') : ''}`));
   }
 
   // 4. Hồ sơ nhân viên và kỳ lương

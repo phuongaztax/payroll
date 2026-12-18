@@ -116,7 +116,10 @@ function impPlan(c, rows, year, fallbackPer){
 /* Ghi kế hoạch vào công ty: thêm NV mới, mỗi tháng thành kỳ đã chốt giữ số DN */
 function impApply(c, plan, src){
   plan.newEmps.forEach(e => { delete e._new; if(!c.employees.some(x=>x.id===e.id)) c.employees.push(e); });
-  plan.pers.forEach(x => { c.payrolls[x.per] = {rows:{}, locked:true, snap:x.lines, src:'import', file:src||'', n:x.lines.length}; });
+  plan.pers.forEach(x => {
+    c.payrolls[x.per] = {rows:{}, locked:true, snap:x.lines, src:'import', file:src||'', n:x.lines.length};
+    if((c.boardSplit||[]).length) c.payrolls[x.per].split = c.boardSplit.slice();   // mẫu tách bảng Lương/Thưởng đã lưu của công ty
+  });
 }
 
 /* NV thiếu MST/CCCD (cần cho tờ khai, quyết toán) */

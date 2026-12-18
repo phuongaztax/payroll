@@ -6381,7 +6381,7 @@
    ]
   ]
  ],
- "impView": "<div class=\"kpi\">\n    <div>Số người<b>5</b></div><div>Tổng thu nhập<b>55.000.000</b></div><div>BH NLĐ đóng<b>2.310.000</b></div>\n    <div>Thuế TNCN (DN)<b>700.000</b></div><div>Thuế theo luật<b style=\"\">700.000</b></div><div>Thực lĩnh<b>51.990.000</b></div></div>\n  <div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Bảng lương tháng 02/2026 <span class=\"tag w\">Đã chốt</span> <span class=\"tag\">Nhập từ file DN</span></h3>\n    <button class=\"btn\" onclick=\"exportPayroll()\">Xuất Excel</button><button class=\"btn red\" onclick=\"deletePayroll()\">Xóa kỳ</button></div>\n    <p class=\"note\">Số liệu giữ nguyên như file <b>thu.xlsx</b>. Muốn sửa: sửa file rồi nhập lại (tab Nhập &amp; kiểm tra mẫu DN). Cột <b>Lệch</b> = số DN − số tính theo luật hiện hành (đỏ khi lệch quá 1.000 đ); rê chuột vào ô ghi chú để xem nguyên nhân. <b>1</b> người có chênh lệch.</p>\n    <p class=\"note\" style=\"color:#b91c1c\">⚠ 3 nhân viên chưa khai báo MST / số CCCD (Lê Thử Việc, Trần Nhiều Nơi, Phạm Dịch Vụ). Cần khai báo trước khi lập tờ khai và quyết toán. <a href=\"#\" onclick=\"S.tab='emps';render();return false\">Mở danh sách nhân viên</a></p>\n    <div class=\"tw\"><table><thead><tr><th class=\"sticky\">Họ tên</th><th>Loại HĐ</th><th>Công</th>\n      <th>Tăng ca</th><th class=\"grp\">Tổng thu nhập</th><th class=\"grp\">TN chịu thuế</th><th class=\"grp\">Lương đóng BH</th>\n      <th class=\"grp\">BH NLĐ</th><th class=\"grp\">Giảm trừ GC</th><th class=\"grp\">TN tính thuế</th><th class=\"grp\">Thuế TNCN</th><th class=\"grp\">Thực lĩnh</th>\n      <th class=\"grp\">DN đóng BH</th><th>Lệch thuế</th><th>Lệch thực lĩnh</th><th style=\"min-width:220px\">Ghi chú</th></tr></thead><tbody><tr><td class=\"sticky\"><b>Lê Thử Việc</b></td>\n      <td title=\"Thử việc (HĐ thử việc riêng)\"><span class=\"tag\">Khấu trừ 10%</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>4.000.000</b></td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">4.000.000</td><td class=\"n\"><b>400.000</b></td><td class=\"n\"><b>3.600.000</b></td><td class=\"n\">0</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Lê Thử Việc</b></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>6.000.000</b></td><td class=\"n\">6.000.000</td><td class=\"n\">10.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>4.950.000</b></td><td class=\"n\">2.350.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Trần Nhiều Nơi</b></td>\n      <td title=\"HĐLĐ làm nhiều nơi (đã đóng BH nơi khác)\"><span class=\"tag\">Khấu trừ 10%</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>3.000.000</b></td><td class=\"n\">3.000.000</td><td class=\"n\">10.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">3.000.000</td><td class=\"n\"><b>300.000</b></td><td class=\"n\"><b>2.700.000</b></td><td class=\"n\">50.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Phạm Dịch Vụ</b></td>\n      <td title=\"HĐ dịch vụ – cá nhân kinh doanh (cam kết DT &lt; 1 tỷ)\"><span class=\"tag\">Không khấu trừ</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>30.000.000</b></td><td class=\"n\">30.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>30.000.000</b></td><td class=\"n\">0</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Trần Thị Bình</b><br><small style=\"color:#888\">Kế toán</small></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>12.000.000</b></td><td class=\"n\">12.000.000</td><td class=\"n\">12.000.000</td><td class=\"n\">1.260.000</td><td class=\"n\">15.500.000</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>10.740.000</b></td><td class=\"n\">2.820.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"background:#fee2e2;color:#991b1b\" title=\"DN 10.740.000 • luật 10.620.000\">120.000</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)\">Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)</td></tr><tr class=\"tot\"><td class=\"sticky\">Cộng</td><td></td><td></td>\n    <td class=\"n\">0</td><td class=\"n\">55.000.000</td><td class=\"n\">55.000.000</td><td class=\"n\">32.000.000</td><td class=\"n\">2.310.000</td><td class=\"n\">31.000.000</td>\n    <td class=\"n\">7.000.000</td><td class=\"n\">700.000</td><td class=\"n\">51.990.000</td><td class=\"n\">5.220.000</td>\n    <td class=\"n\">0</td><td class=\"n\">120.000</td><td></td></tr></tbody></table></div></div>",
+ "impView": "<div class=\"kpi\">\n    <div>Số người<b>5</b></div><div>Tổng thu nhập<b>55.000.000</b></div><div>BH NLĐ đóng<b>2.310.000</b></div>\n    <div>Thuế TNCN (DN)<b>700.000</b></div><div>Thuế theo luật<b style=\"\">700.000</b></div><div>Thực lĩnh<b>51.990.000</b></div></div>\n  <div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Bảng lương tháng 02/2026 <span class=\"tag w\">Đã chốt</span> <span class=\"tag\">Nhập từ file DN</span></h3>\n    <button class=\"btn\" onclick=\"openBoardSplit()\" title=\"Chọn các khoản thu nhập chuyển sang Bảng thưởng\">Tách bảng Lương / Thưởng…</button>\n    <button class=\"btn\" onclick=\"exportPayroll()\">Xuất Excel</button><button class=\"btn red\" onclick=\"deletePayroll()\">Xóa kỳ</button></div>\n    \n    <p class=\"note\">Số liệu giữ nguyên như file <b>thu.xlsx</b>. Muốn sửa: sửa file rồi nhập lại (tab Nhập &amp; kiểm tra mẫu DN). Cột <b>Lệch</b> = số DN − số tính theo luật hiện hành (đỏ khi lệch quá 1.000 đ); rê chuột vào ô ghi chú để xem nguyên nhân. <b>1</b> người có chênh lệch.</p>\n    <p class=\"note\" style=\"color:#b91c1c\">⚠ 3 nhân viên chưa khai báo MST / số CCCD (Lê Thử Việc, Trần Nhiều Nơi, Phạm Dịch Vụ). Cần khai báo trước khi lập tờ khai và quyết toán. <a href=\"#\" onclick=\"S.tab='emps';render();return false\">Mở danh sách nhân viên</a></p>\n    <div class=\"tw\"><table><thead><tr><th class=\"sticky\">Họ tên</th><th>Loại HĐ</th><th>Công</th>\n      <th>Tăng ca</th><th class=\"grp\">Tổng thu nhập</th><th class=\"grp\">TN chịu thuế</th><th class=\"grp\">Lương đóng BH</th>\n      <th class=\"grp\">BH NLĐ</th><th class=\"grp\">Giảm trừ GC</th><th class=\"grp\">TN tính thuế</th><th class=\"grp\">Thuế TNCN</th><th class=\"grp\">Thực lĩnh</th>\n      <th class=\"grp\">DN đóng BH</th><th>Lệch thuế</th><th>Lệch thực lĩnh</th><th style=\"min-width:220px\">Ghi chú</th></tr></thead><tbody><tr><td class=\"sticky\"><b>Lê Thử Việc</b></td>\n      <td title=\"Thử việc (HĐ thử việc riêng)\"><span class=\"tag\">Khấu trừ 10%</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>4.000.000</b></td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">4.000.000</td><td class=\"n\"><b>400.000</b></td><td class=\"n\"><b>3.600.000</b></td><td class=\"n\">0</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Lê Thử Việc</b></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>6.000.000</b></td><td class=\"n\">6.000.000</td><td class=\"n\">10.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>4.950.000</b></td><td class=\"n\">2.350.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Trần Nhiều Nơi</b></td>\n      <td title=\"HĐLĐ làm nhiều nơi (đã đóng BH nơi khác)\"><span class=\"tag\">Khấu trừ 10%</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>3.000.000</b></td><td class=\"n\">3.000.000</td><td class=\"n\">10.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">3.000.000</td><td class=\"n\"><b>300.000</b></td><td class=\"n\"><b>2.700.000</b></td><td class=\"n\">50.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Phạm Dịch Vụ</b></td>\n      <td title=\"HĐ dịch vụ – cá nhân kinh doanh (cam kết DT &lt; 1 tỷ)\"><span class=\"tag\">Không khấu trừ</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>30.000.000</b></td><td class=\"n\">30.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>30.000.000</b></td><td class=\"n\">0</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"color:#aaa\">0</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr><td class=\"sticky\"><b>Trần Thị Bình</b><br><small style=\"color:#888\">Kế toán</small></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">22</td>\n      <td class=\"n\">0</td>\n      <td class=\"n\"><b>12.000.000</b></td><td class=\"n\">12.000.000</td><td class=\"n\">12.000.000</td><td class=\"n\">1.260.000</td><td class=\"n\">15.500.000</td>\n      <td class=\"n\">0</td><td class=\"n\"><b>0</b></td><td class=\"n\"><b>10.740.000</b></td><td class=\"n\">2.820.000</td>\n      <td class=\"n\" style=\"color:#aaa\">0</td><td class=\"n\" style=\"background:#fee2e2;color:#991b1b\" title=\"DN 10.740.000 • luật 10.620.000\">120.000</td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)\">Công thức thực lĩnh khác (kiểm tra tạm ứng, khấu trừ)</td></tr><tr class=\"tot\"><td class=\"sticky\">Cộng</td><td></td><td></td>\n    <td class=\"n\">0</td><td class=\"n\">55.000.000</td><td class=\"n\">55.000.000</td><td class=\"n\">32.000.000</td><td class=\"n\">2.310.000</td><td class=\"n\">31.000.000</td>\n    <td class=\"n\">7.000.000</td><td class=\"n\">700.000</td><td class=\"n\">51.990.000</td><td class=\"n\">5.220.000</td>\n    <td class=\"n\">0</td><td class=\"n\">120.000</td><td></td></tr></tbody></table></div></div>",
  "crossCheckImp": {
   "pers": [
    "2026-01",
@@ -6537,6 +6537,118 @@
   ]
  ],
  "incViewImp": "<div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Thu nhập theo nhân viên – năm 2026</h3>\n      <button class=\"btn\" onclick=\"incGo(-1)\" disabled title=\"Nhân viên trước\">◀</button>\n      <select id=\"incSel\" class=\"incsel\"><option value=\"scp12uq\" selected>Lê Thử Việc</option><option value=\"7isp2y3\" >Nguyễn Mới Một</option><option value=\"udt2ule\" >Phạm Dịch Vụ</option><option value=\"vd7o7ax\" >Trần Nhiều Nơi</option><option value=\"qmack0k\" >Trần Thị Bình – 079190002345</option><option value=\"kvihk42\" >Đỗ Minh Phúc – 079088006789 (không có TN năm 2026)</option><option value=\"6x3r4f4\" >Hoàng Văn Em – 079200005678 (không có TN năm 2026)</option><option value=\"c5pof1n\" >Lê Văn Cường – 079095003456 (không có TN năm 2026)</option><option value=\"tshga4r\" >Nguyễn Văn An – 079085001234 (không có TN năm 2026)</option><option value=\"skw0k1i\" >Phạm Thị Dung – 079198004567 (không có TN năm 2026)</option><option value=\"8eyefsn\" >Võ Thị Giang – 079092007890 (không có TN năm 2026)</option></select>\n      <button class=\"btn\" onclick=\"incGo(1)\"  title=\"Nhân viên sau\">▶</button>\n      <button class=\"btn\" onclick=\"exportIncome()\">Xuất Excel</button></div>\n    <p class=\"note\">Lê Thử Việc · MST/CCCD: chưa khai ·  · Số liệu lấy từ bảng lương từng kỳ (kỳ đã chốt lấy đúng số đã chốt), cùng nguồn với Báo cáo thuế và Quyết toán năm. Đổi năm bằng ô Kỳ lương phía trên.</p>\n    <div class=\"kpi\"><div>Số tháng có thu nhập<b>2</b></div><div>Tổng thu nhập<b>18.000.000</b></div><div>TN chịu thuế<b>18.000.000</b></div><div>Thuế TNCN đã khấu trừ<b>400.000</b></div><div>Thực lĩnh<b>16.550.000</b></div></div>\n    <div class=\"tw\"><table class=\"inc\"><thead><tr><th>Tháng</th><th>Loại HĐ</th><th>Tổng thu nhập</th><th>Miễn thuế</th><th>TN chịu thuế</th><th>BH NLĐ</th><th>Giảm trừ GC</th><th>TN tính thuế</th><th>Thuế TNCN</th><th>Thực lĩnh</th></tr></thead>\n    <tbody><tr><td>01/2026</td><td>Thử việc (HĐ thử việc riêng) <span class=\"tag w\" title=\"Thuế tính theo luật: 800.000\">lệch luật</span></td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td><td class=\"n\">0</td><td class=\"n\">8.000.000</td></tr><tr><td>02/2026</td><td>Thử việc (HĐ thử việc riêng)</td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">4.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">4.000.000</td><td class=\"n\">400.000</td><td class=\"n\">3.600.000</td></tr><tr><td></td><td>HĐLĐ xác định thời hạn (≥ 3 tháng)</td><td class=\"n\">6.000.000</td><td class=\"n\">0</td><td class=\"n\">6.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">4.950.000</td></tr><tr class=\"mu0\"><td>03/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"sub\"><td colspan=\"2\">Cộng quý I</td><td class=\"n\">18.000.000</td><td class=\"n\">0</td><td class=\"n\">18.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td><td class=\"n\">12.000.000</td><td class=\"n\">400.000</td><td class=\"n\">16.550.000</td></tr><tr class=\"mu0\"><td>04/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>05/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>06/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>07/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>08/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>09/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>10/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>11/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"mu0\"><td>12/2026</td><td colspan=\"9\" class=\"mu\">Chưa có bảng lương</td></tr><tr class=\"tot\"><td colspan=\"2\">Cả năm 2026</td><td class=\"n\">18.000.000</td><td class=\"n\">0</td><td class=\"n\">18.000.000</td><td class=\"n\">1.050.000</td><td class=\"n\">15.500.000</td><td class=\"n\">12.000.000</td><td class=\"n\">400.000</td><td class=\"n\">16.550.000</td></tr></tbody></table></div></div>",
+ "boardSplit": {
+  "before": [
+   33000000,
+   33000000,
+   15400000,
+   370000,
+   30530000,
+   2100000
+  ],
+  "after": [
+   33000000,
+   33000000,
+   15400000,
+   370000,
+   30530000,
+   2100000
+  ],
+  "tpl": [
+   "Thưởng"
+  ],
+  "split": [
+   "Thưởng"
+  ],
+  "lines": [
+   [
+    "Nguyễn Mới Một",
+    "salary",
+    20000000,
+    20000000,
+    2100000,
+    15500000,
+    2400000,
+    120000,
+    17780000,
+    [],
+    {
+     "tax": 370000,
+     "net": 22530000
+    }
+   ],
+   [
+    "Nguyễn Mới Một",
+    "bonus",
+    5000000,
+    5000000,
+    0,
+    0,
+    5000000,
+    250000,
+    4750000,
+    [
+     "Thưởng"
+    ],
+    null
+   ],
+   [
+    "Lê Thử Việc",
+    "salary",
+    8000000,
+    8000000,
+    0,
+    0,
+    8000000,
+    0,
+    8000000,
+    [],
+    null
+   ]
+  ]
+ },
+ "boardCheck": [
+  [
+   "Công thức từng dòng",
+   "Thực lĩnh = Tổng TN − BH NLĐ − đoàn phí − thuế − tạm ứng − khấu trừ",
+   "err",
+   "1 dòng không khớp",
+   1
+  ],
+  [
+   "Số DN so với luật (kỳ nhập file)",
+   "Thuế, thực lĩnh trên file DN so với tính theo luật",
+   "warn",
+   "2/7 dòng lệch · thuế DN thấp hơn luật 800.000",
+   2
+  ],
+  [
+   "Hồ sơ & kỳ lương",
+   "MST/CCCD của người có thu nhập (cần cho quyết toán)",
+   "warn",
+   "4 người chưa khai",
+   4
+  ]
+ ],
+ "boardView": "<div class=\"kpi\">\n    <div>Số người<b>1</b></div><div>Tổng thu nhập<b>5.000.000</b></div><div>BH NLĐ đóng<b>0</b></div>\n    <div>Thuế TNCN (DN)<b>250.000</b></div><div>Thuế theo luật<b style=\"color:#b91c1c\">0</b></div><div>Thực lĩnh<b>4.750.000</b></div></div>\n  <div class=\"card\"><div class=\"bar\"><h3 style=\"margin:0;flex:1\">Bảng lương tháng 01/2026 <span class=\"tag w\">Đã chốt</span> <span class=\"tag\">Nhập từ file DN</span></h3>\n    <button class=\"btn\" onclick=\"openBoardSplit()\" title=\"Chọn các khoản thu nhập chuyển sang Bảng thưởng\">Tách bảng Lương / Thưởng…</button>\n    <button class=\"btn\" onclick=\"exportPayroll()\">Xuất Excel</button><button class=\"btn red\" onclick=\"deletePayroll()\">Xóa kỳ</button></div>\n    <div class=\"bar seg\"><button class=\"btn \" onclick=\"S.board='all';render()\">Cả tháng</button><button class=\"btn \" onclick=\"S.board='salary';render()\">Bảng lương</button><button class=\"btn pri\" onclick=\"S.board='bonus';render()\">Bảng thưởng</button>\n      <span class=\"note\">Bảng thưởng gồm: <b>Thưởng</b> · thuế thưởng = thuế DN cả tháng − thuế tính riêng phần lương</span></div>\n    <p class=\"note\">Số liệu giữ nguyên như file <b>thu.xlsx</b>. Muốn sửa: sửa file rồi nhập lại (tab Nhập &amp; kiểm tra mẫu DN). Cột <b>Lệch</b> = số DN − số tính theo luật hiện hành (đỏ khi lệch quá 1.000 đ); rê chuột vào ô ghi chú để xem nguyên nhân. </p>\n    <p class=\"note\" style=\"color:#b91c1c\">⚠ 1 nhân viên chưa khai báo MST / số CCCD (Nguyễn Mới Một). Cần khai báo trước khi lập tờ khai và quyết toán. <a href=\"#\" onclick=\"S.tab='emps';render();return false\">Mở danh sách nhân viên</a></p>\n    <div class=\"tw\"><table><thead><tr><th class=\"sticky\">Họ tên</th><th>Loại HĐ</th><th>Công</th>\n      <th>Thưởng</th><th>Tăng ca</th><th class=\"grp\">Tổng thu nhập</th><th class=\"grp\">TN chịu thuế</th><th class=\"grp\">Lương đóng BH</th>\n      <th class=\"grp\">BH NLĐ</th><th class=\"grp\">Giảm trừ GC</th><th class=\"grp\">TN tính thuế</th><th class=\"grp\">Thuế TNCN</th><th class=\"grp\">Thực lĩnh</th>\n      <th class=\"grp\">DN đóng BH</th><th>Lệch thuế</th><th>Lệch thực lĩnh</th><th style=\"min-width:220px\">Ghi chú</th></tr></thead><tbody><tr class=\"bonus\"><td class=\"sticky\"><b>Nguyễn Mới Một</b> <span class=\"tag\">Thưởng</span></td>\n      <td title=\"HĐLĐ xác định thời hạn (≥ 3 tháng)\"><span class=\"tag\">Lũy tiến từng phần</span></td><td class=\"n\">–</td>\n      <td class=\"n\">5.000.000</td><td class=\"n\">0</td>\n      <td class=\"n\"><b>5.000.000</b></td><td class=\"n\">5.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n      <td class=\"n\">5.000.000</td><td class=\"n\"><b>250.000</b></td><td class=\"n\"><b>4.750.000</b></td><td class=\"n\">0</td>\n      <td></td><td></td>\n      <td style=\"white-space:normal;font-size:12px;max-width:340px\" title=\"\"></td></tr><tr class=\"tot\"><td class=\"sticky\">Cộng</td><td></td><td></td><td class=\"n\">5.000.000</td>\n    <td class=\"n\">0</td><td class=\"n\">5.000.000</td><td class=\"n\">5.000.000</td><td class=\"n\">0</td><td class=\"n\">0</td><td class=\"n\">0</td>\n    <td class=\"n\">5.000.000</td><td class=\"n\">250.000</td><td class=\"n\">4.750.000</td><td class=\"n\">0</td>\n    <td class=\"n\">0</td><td class=\"n\">0</td><td></td></tr></tbody></table></div></div>",
+ "boardTpl": [
+  [
+   "Thưởng"
+  ],
+  2
+ ],
+ "boardMerge": [
+  null,
+  1,
+  [
+   25000000,
+   25000000,
+   7400000,
+   370000,
+   22530000,
+   2100000
+  ]
+ ],
  "crossCheck": {
   "pers": [
    "2026-03",

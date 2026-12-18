@@ -73,3 +73,6 @@ table.inc td.mu{font-style:italic}
 table.hist td{vertical-align:top}
 table.hist .hch{color:#15803d;font-weight:600}
 table.hist .mu{color:var(--mu);font-size:12px}
+/* Tách bảng Lương / Thưởng */
+.bar.seg{gap:6px;align-items:center}
+tr.bonus td{background:#fffbeb}

@@ -190,6 +190,19 @@ function collect(env){
   const lv = ic.employees.find(e => e.name === 'Lê Thử Việc');
   out.incYearImp = incYear(ic, lv.id, '2026').filter(x => x.has || x.lines.length).map(x => [x.per, x.has, x.lines.map(L => [L.emp.contract, L.k.gross, L.k.tax])]);
   S.cur = 'impco'; S.per = '2026-02'; S.tab = 'income'; S.incEmp = lv.id; render(); out.incViewImp = document.querySelector('#view').innerHTML;
+
+  // ---- 14. Tách bảng Lương / Thưởng (kỳ nhập file): cộng 2 bảng = số DN, thuế thưởng = thuế cả tháng − thuế phần lương
+  const sumOf = per => { const t = sumLines(payrollLines(ic, per)); return [t.gross, t.tnct, t.tntt, t.tax, t.net, t.bhNLD]; };
+  const bsBefore = sumOf('2026-01');
+  boardApply(ic, ['2026-01', '2026-02'], ['Thưởng'], true);
+  out.boardSplit = {before: bsBefore, after: sumOf('2026-01'), tpl: ic.boardSplit, split: ic.payrolls['2026-01'].split,
+    lines: payrollLines(ic, '2026-01').map(L => [L.emp.name, L.board || 'salary', L.k.gross, L.k.tnct, L.k.bhNLD, L.k.giamTru, L.k.tntt, L.k.tax, L.k.net, (L.k.inc||[]).map(x => x[0]), L.k.whole || null])};
+  out.boardCheck = ccShort(crossCheck(ic, '2026')).items.filter(i => i[2] !== 'ok');
+  S.per = '2026-01'; S.tab = 'payroll'; S.board = 'bonus'; render(); out.boardView = document.querySelector('#view').innerHTML;
+  const plan2 = impPlan(ic, impRows.slice(0, 1), 2026, '2026-12'); impApply(ic, plan2, 'lan2.xlsx');
+  out.boardTpl = [ic.payrolls['2026-01'].split, payrollLines(ic, '2026-01').length];
+  boardApply(ic, ['2026-01'], [], false); out.boardMerge = [ic.payrolls['2026-01'].split || null, payrollLines(ic, '2026-01').length, sumOf('2026-01')];
+  S.board = undefined;
   S.companies = S.companies.filter(x => x.id !== 'impco'); S.cur = c.id;
   out.crossCheck = ccShort(crossCheck(c, '2026'));
   out.incSum = incSum(incYear(c, c.employees[0].id, '2026').flatMap(x => x.lines));
