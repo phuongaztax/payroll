@@ -189,7 +189,7 @@ table.kk tr.kkb td{font-weight:700;background:#fff7ed}
 <nav id="tabs"></nav>
 <div id="ctxBar" class="ctx">
   <div class="ctxco">Đang làm việc với: <b id="ctxName"></b> <span id="ctxMst" class="ctxmst"></span></div>
-  <label class="ctxper">Kỳ lương <input id="selPer" type="month" title="Kỳ lương"></label>
+  <label class="ctxper">Kỳ lương <select id="selPer" title="Kỳ lương"></select></label>
   <button id="bCheck" class="btn" title="Tự đối chiếu chéo bảng lương, báo cáo thuế quý, quyết toán năm">✓ Đối chiếu số liệu</button>
 </div>
 <main id="view"></main>
@@ -277,6 +277,10 @@ function money(v){ v = Math.round(+v||0); return v===0 ? '–' : v.toLocaleStrin
 function m0(v){ return Math.round(+v||0).toLocaleString('vi-VN'); }
 function pm(s){ if(typeof s==='number') return s; s = String(s||'').replace(/[^\d-]/g,''); return +s||0; }
 function pq(s){ if(typeof s==='number') return s; s = String(s||'').trim().replace(/\s/g,''); if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,''); s = s.replace(',', '.'); return parseFloat(s)||0; }
+/* Danh sách kỳ 'YYYY-MM' cho ô chọn, nhãn tiếng Việt (input type=month hiện chữ theo ngôn ngữ trình duyệt) */
+function perOpts(cur){ cur = cur || ''; const y = +String(cur).slice(0,4) || new Date().getFullYear(); let h = '';
+  for(let yy = y + 1; yy >= y - 3; yy--) for(let m = 12; m >= 1; m--){ const v = yy + '-' + String(m).padStart(2,'0'); h += '<option value="' + v + '"' + (v===cur?' selected':'') + '>Tháng ' + String(m).padStart(2,'0') + '/' + yy + '</option>'; }
+  return h; }
 function R(v){ return Math.round(v||0); }
 function fmtIn(v){ if(typeof v==='number') return Number.isInteger(v) && Math.abs(v)>=1000 ? v.toLocaleString('vi-VN') : String(v).replace('.', ','); return v; }
 function slug(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'_').slice(0,40); }
@@ -816,7 +820,7 @@ function renderHeader(){
   const c = co();
   $('#ctxName').textContent = c ? c.name : 'Chưa chọn công ty';
   $('#ctxMst').textContent = c && c.mst ? '· MST ' + c.mst : '';
-  $('#selPer').value = S.per;
+  $('#selPer').innerHTML = perOpts(S.per);
   $('#tabs').innerHTML = TABS.filter(([k]) => isAdmin() || !ADMIN_TABS.includes(k)).map(([k,t])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${t}</button>`).join('');
 }
 function render(){
@@ -1227,7 +1231,7 @@ function cmpHTML(c, per, base, tol){
   const show = d.rows.filter(r => r.st !== 'same');
   const dv = (a, b) => { const x = (b||0) - (a||0); return x ? `<span class="${x > 0 ? 'up' : 'dn'}">${x > 0 ? '+' : ''}${m0(x)}</span>` : '–'; };
   return `<h2>So sánh bảng lương ${perLabel(d.per)} với ${perLabel(d.base)}</h2>
-    <div class="bar"><label class="ck">So với kỳ <input id="cmpBase" type="month" value="${d.base}"></label>
+    <div class="bar"><label class="ck">So với kỳ <select id="cmpBase">${perOpts(d.base)}</select></label>
     <label class="ck">Ngưỡng thay đổi thực lĩnh <input id="cmpTol" type="number" min="1" max="100" value="${tol == null ? 20 : tol}" style="width:64px"> %</label></div>
     ${!c.payrolls[d.base] ? `<p class="warnbox">Chưa có bảng lương tháng ${perLabel(d.base)} để so sánh.</p>` : ''}
     <div class="tw"><table><thead><tr><th></th><th>${perLabel(d.base)}</th><th>${perLabel(d.per)}</th><th>Chênh lệch</th></tr></thead><tbody>
@@ -2094,7 +2098,7 @@ function vSettings(v){
   <div class="card"><h3>Tham số theo thời điểm áp dụng</h3>
     <p class="note">Kỳ lương dùng dòng có "Từ kỳ" gần nhất ≤ kỳ lương. Thêm dòng mới khi Nhà nước điều chỉnh (ví dụ lương tối thiểu vùng năm 2027).</p>
     <div class="tw"><table><thead><tr><th>Từ kỳ</th><th>Mức tham chiếu / lương cơ sở</th><th>Ăn ca miễn thuế tối đa</th><th>Ngưỡng khấu trừ 10%/lần</th><th>LTT vùng I</th><th>Vùng II</th><th>Vùng III</th><th>Vùng IV</th><th></th></tr></thead><tbody>
-    ${s.params.map((p,i)=>`<tr data-pi="${i}"><td><input type="month" data-k="from" value="${p.from}" style="min-width:130px"></td><td><input data-k="ref" value="${m0(p.ref)}"></td><td><input data-k="anCa" value="${m0(p.anCa)}"></td><td><input data-k="vangLai" value="${m0(p.vangLai)}"></td>
+    ${s.params.map((p,i)=>`<tr data-pi="${i}"><td><select data-k="from" style="min-width:130px">${perOpts(p.from)}</select></td><td><input data-k="ref" value="${m0(p.ref)}"></td><td><input data-k="anCa" value="${m0(p.anCa)}"></td><td><input data-k="vangLai" value="${m0(p.vangLai)}"></td>
       ${['I','II','III','IV'].map(r=>`<td><input data-k="min.${r}" value="${m0(p.min[r])}"></td>`).join('')}<td><button class="btn sm red" onclick="delParam(${i})">Xóa</button></td></tr>`).join('')}
     </tbody></table></div><button class="btn" style="margin-top:8px" onclick="addParam()">+ Thêm mốc mới</button></div>
   <div class="card"><h3>Tỷ lệ trích bảo hiểm (%)</h3><div class="grid">
@@ -2110,7 +2114,7 @@ function vSettings(v){
   }));
   v.querySelectorAll('[data-b]').forEach(el => el.addEventListener('change', () => { s.brackets[+el.dataset.b][+el.dataset.j] = +el.dataset.j ? pq(el.value) : pm(el.value); save(); toast('Đã lưu'); }));
   v.querySelectorAll('[data-r]').forEach(el => el.addEventListener('change', () => { const [a,b] = el.dataset.r.split('.'); s[a][b] = pq(el.value); save(); toast('Đã lưu'); }));
-  v.querySelectorAll('tr[data-pi] input').forEach(el => el.addEventListener('change', () => {
+  v.querySelectorAll('tr[data-pi] input, tr[data-pi] select').forEach(el => el.addEventListener('change', () => {
     const p = s.params[+el.closest('tr').dataset.pi], k = el.dataset.k;
     if(k==='from') p.from = el.value; else if(k.startsWith('min.')) p.min[k.slice(4)] = pm(el.value); else p[k] = pm(el.value);
     save(); toast('Đã lưu');
@@ -2420,7 +2424,7 @@ function vClients(v){
     ${cs.length ? `<div class="clisum"><div>Kỳ ${perLabel(per)}</div><div>Nhân viên đang làm<b>${m0(empAll)}</b></div><div>Tổng thực lĩnh các công ty<b>${m0(netAll)}</b></div></div>
     <div class="chips" id="cliF">${chip('all','Tất cả')}${chip('locked','Đã chốt')}${chip('open','Đang lập')}${chip('none','Chưa lập kỳ')}${chip('warn','Cần chú ý')}</div>` : ''}
     <div class="bar"><input id="cliQ" type="search" placeholder="Tìm kiếm tên, mã số thuế" class="cliq">
-      <label class="ck">Kỳ lương <input id="cliPer" type="month" value="${per}"></label><span class="mu" id="cliN">${cs.length}/${cs.length} khách hàng</span></div>
+      <label class="ck">Kỳ lương <select id="cliPer">${perOpts(per)}</select></label><span class="mu" id="cliN">${cs.length}/${cs.length} khách hàng</span></div>
     ${cs.length ? `<div class="tw"><table class="clist"><thead><tr><th>Khách hàng · tình trạng bảng lương</th><th>NV đang làm</th><th>Tổng thực lĩnh kỳ</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
       : `<p>Chưa có khách hàng nào. Bấm <b>+ Thêm khách hàng</b> hoặc dùng công ty mẫu để thử.</p>`}
   </div>`;
