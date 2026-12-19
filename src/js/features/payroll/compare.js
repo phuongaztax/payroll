@@ -7,7 +7,7 @@ function cmpHTML(c, per, base, tol){
   const show = d.rows.filter(r => r.st !== 'same');
   const dv = (a, b) => { const x = (b||0) - (a||0); return x ? `<span class="${x > 0 ? 'up' : 'dn'}">${x > 0 ? '+' : ''}${m0(x)}</span>` : '–'; };
   return `<h2>So sánh bảng lương ${perLabel(d.per)} với ${perLabel(d.base)}</h2>
-    <div class="bar"><label class="ck">So với kỳ <input id="cmpBase" type="month" value="${d.base}"></label>
+    <div class="bar"><label class="ck">So với kỳ <select id="cmpBase">${perOpts(d.base)}</select></label>
     <label class="ck">Ngưỡng thay đổi thực lĩnh <input id="cmpTol" type="number" min="1" max="100" value="${tol == null ? 20 : tol}" style="width:64px"> %</label></div>
     ${!c.payrolls[d.base] ? `<p class="warnbox">Chưa có bảng lương tháng ${perLabel(d.base)} để so sánh.</p>` : ''}
     <div class="tw"><table><thead><tr><th></th><th>${perLabel(d.base)}</th><th>${perLabel(d.per)}</th><th>Chênh lệch</th></tr></thead><tbody>

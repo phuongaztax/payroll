@@ -55,7 +55,7 @@ function vClients(v){
     ${cs.length ? `<div class="clisum"><div>Kỳ ${perLabel(per)}</div><div>Nhân viên đang làm<b>${m0(empAll)}</b></div><div>Tổng thực lĩnh các công ty<b>${m0(netAll)}</b></div></div>
     <div class="chips" id="cliF">${chip('all','Tất cả')}${chip('locked','Đã chốt')}${chip('open','Đang lập')}${chip('none','Chưa lập kỳ')}${chip('warn','Cần chú ý')}</div>` : ''}
     <div class="bar"><input id="cliQ" type="search" placeholder="Tìm kiếm tên, mã số thuế" class="cliq">
-      <label class="ck">Kỳ lương <input id="cliPer" type="month" value="${per}"></label><span class="mu" id="cliN">${cs.length}/${cs.length} khách hàng</span></div>
+      <label class="ck">Kỳ lương <select id="cliPer">${perOpts(per)}</select></label><span class="mu" id="cliN">${cs.length}/${cs.length} khách hàng</span></div>
     ${cs.length ? `<div class="tw"><table class="clist"><thead><tr><th>Khách hàng · tình trạng bảng lương</th><th>NV đang làm</th><th>Tổng thực lĩnh kỳ</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
       : `<p>Chưa có khách hàng nào. Bấm <b>+ Thêm khách hàng</b> hoặc dùng công ty mẫu để thử.</p>`}
   </div>`;

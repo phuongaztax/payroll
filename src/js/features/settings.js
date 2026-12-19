@@ -16,7 +16,7 @@ function vSettings(v){
   <div class="card"><h3>Tham số theo thời điểm áp dụng</h3>
     <p class="note">Kỳ lương dùng dòng có "Từ kỳ" gần nhất ≤ kỳ lương. Thêm dòng mới khi Nhà nước điều chỉnh (ví dụ lương tối thiểu vùng năm 2027).</p>
     <div class="tw"><table><thead><tr><th>Từ kỳ</th><th>Mức tham chiếu / lương cơ sở</th><th>Ăn ca miễn thuế tối đa</th><th>Ngưỡng khấu trừ 10%/lần</th><th>LTT vùng I</th><th>Vùng II</th><th>Vùng III</th><th>Vùng IV</th><th></th></tr></thead><tbody>
-    ${s.params.map((p,i)=>`<tr data-pi="${i}"><td><input type="month" data-k="from" value="${p.from}" style="min-width:130px"></td><td><input data-k="ref" value="${m0(p.ref)}"></td><td><input data-k="anCa" value="${m0(p.anCa)}"></td><td><input data-k="vangLai" value="${m0(p.vangLai)}"></td>
+    ${s.params.map((p,i)=>`<tr data-pi="${i}"><td><select data-k="from" style="min-width:130px">${perOpts(p.from)}</select></td><td><input data-k="ref" value="${m0(p.ref)}"></td><td><input data-k="anCa" value="${m0(p.anCa)}"></td><td><input data-k="vangLai" value="${m0(p.vangLai)}"></td>
       ${['I','II','III','IV'].map(r=>`<td><input data-k="min.${r}" value="${m0(p.min[r])}"></td>`).join('')}<td><button class="btn sm red" onclick="delParam(${i})">Xóa</button></td></tr>`).join('')}
     </tbody></table></div><button class="btn" style="margin-top:8px" onclick="addParam()">+ Thêm mốc mới</button></div>
   <div class="card"><h3>Tỷ lệ trích bảo hiểm (%)</h3><div class="grid">
@@ -32,7 +32,7 @@ function vSettings(v){
   }));
   v.querySelectorAll('[data-b]').forEach(el => el.addEventListener('change', () => { s.brackets[+el.dataset.b][+el.dataset.j] = +el.dataset.j ? pq(el.value) : pm(el.value); save(); toast('Đã lưu'); }));
   v.querySelectorAll('[data-r]').forEach(el => el.addEventListener('change', () => { const [a,b] = el.dataset.r.split('.'); s[a][b] = pq(el.value); save(); toast('Đã lưu'); }));
-  v.querySelectorAll('tr[data-pi] input').forEach(el => el.addEventListener('change', () => {
+  v.querySelectorAll('tr[data-pi] input, tr[data-pi] select').forEach(el => el.addEventListener('change', () => {
     const p = s.params[+el.closest('tr').dataset.pi], k = el.dataset.k;
     if(k==='from') p.from = el.value; else if(k.startsWith('min.')) p.min[k.slice(4)] = pm(el.value); else p[k] = pm(el.value);
     save(); toast('Đã lưu');

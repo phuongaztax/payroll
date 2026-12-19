@@ -9,7 +9,7 @@ function renderHeader(){
   const c = co();
   $('#ctxName').textContent = c ? c.name : 'Chưa chọn công ty';
   $('#ctxMst').textContent = c && c.mst ? '· MST ' + c.mst : '';
-  $('#selPer').value = S.per;
+  $('#selPer').innerHTML = perOpts(S.per);
   $('#tabs').innerHTML = TABS.filter(([k]) => isAdmin() || !ADMIN_TABS.includes(k)).map(([k,t])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${t}</button>`).join('');
 }
 function render(){
